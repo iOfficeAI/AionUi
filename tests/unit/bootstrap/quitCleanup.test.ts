@@ -144,4 +144,63 @@ describe('installQuitCleanup', () => {
 
     expect(preventDefault).not.toHaveBeenCalled();
   });
+
+  it('still quits when the backend shutdown fails', async () => {
+    // A rejected stopBackend must be logged, not propagated: the quit flow
+    // has to finish regardless, or the app would refuse to exit.
+    let beforeQuitHandler: ((event: BeforeQuitEvent) => void) | undefined;
+    const logError = vi.fn();
+    const quitApp = vi.fn();
+    const failure = new Error('backend already dead');
+
+    installQuitCleanup({
+      onBeforeQuit: (handler) => {
+        beforeQuitHandler = handler;
+      },
+      quitApp,
+      setIsQuitting: vi.fn(),
+      markExplicitQuit: vi.fn(),
+      destroyTray: vi.fn(),
+      disposeCronResumeListener: vi.fn(),
+      stopBackend: () => Promise.reject(failure),
+      destroyPetWindow: vi.fn(),
+      logInfo: vi.fn(),
+      logWarn: vi.fn(),
+      logError,
+    });
+
+    beforeQuitHandler?.({ preventDefault: vi.fn() });
+    await flushMicrotasks();
+
+    expect(logError).toHaveBeenCalledWith('[App] Failed to stop backend:', failure);
+    expect(quitApp).toHaveBeenCalledTimes(1);
+  });
+
+  it('still quits when the pet window was never initialized', async () => {
+    // destroyPetWindow rejects when the pet never started (no window to
+    // destroy). That must not block the quit flow.
+    let beforeQuitHandler: ((event: BeforeQuitEvent) => void) | undefined;
+    const quitApp = vi.fn();
+
+    installQuitCleanup({
+      onBeforeQuit: (handler) => {
+        beforeQuitHandler = handler;
+      },
+      quitApp,
+      setIsQuitting: vi.fn(),
+      markExplicitQuit: vi.fn(),
+      destroyTray: vi.fn(),
+      disposeCronResumeListener: vi.fn(),
+      stopBackend: async () => {},
+      destroyPetWindow: () => Promise.reject(new Error('pet not initialized')),
+      logInfo: vi.fn(),
+      logWarn: vi.fn(),
+      logError: vi.fn(),
+    });
+
+    beforeQuitHandler?.({ preventDefault: vi.fn() });
+    await flushMicrotasks();
+
+    expect(quitApp).toHaveBeenCalledTimes(1);
+  });
 });
