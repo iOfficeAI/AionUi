@@ -7,7 +7,7 @@
 import path from 'node:path';
 import { app, BrowserWindow, ipcMain, Menu, screen } from 'electron';
 import i18n from '@process/services/i18n';
-import { PetStateMachine } from './petStateMachine';
+import { PetStateMachine, clickReaction } from './petStateMachine';
 import { PetIdleTicker } from './petIdleTicker';
 import { PetEventBridge } from './petEventBridge';
 import { setPetNotifyHook } from '../../common/adapter/main';
@@ -418,25 +418,13 @@ function registerIpcHandlers(): void {
     endDrag();
   });
 
-  ipcMain.on('pet:click', (_event, data: { side: string; count: number }) => {
+  ipcMain.on('pet:click', (_event, data: { side: 'left' | 'right'; count: number }) => {
     if (!stateMachine || !idleTicker) return;
 
     idleTicker.resetIdle();
-
-    // Click reactions — optimistic escalation (the hit window sends every
-    // click immediately; see petHitRenderer). Keep `error` reserved for
-    // genuine AI errors so the user can distinguish "I poked the pet a lot"
-    // from "the agent just failed".
-    // 1st click → poke left/right (instant directional dodge)
-    // 2nd click → attention (small surprise, takes over the dodge)
-    // 3rd+      → juggling (overwhelmed / flustered)
-    if (data.count >= 3) {
-      stateMachine.requestState('juggling');
-    } else if (data.count === 2) {
-      stateMachine.requestState('attention');
-    } else {
-      stateMachine.requestState(data.side === 'left' ? 'poke-left' : 'poke-right');
-    }
+    // Optimistic escalation — the hit window sends every click immediately;
+    // see clickReaction for the 1st/2nd/3rd+ escalation policy.
+    stateMachine.requestState(clickReaction(data.count, data.side));
   });
 
   ipcMain.on('pet:context-menu', () => {

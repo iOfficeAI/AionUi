@@ -5,7 +5,7 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { PetStateMachine } from '@/process/pet/petStateMachine';
+import { PetStateMachine, clickReaction } from '@/process/pet/petStateMachine';
 
 describe('PetStateMachine user-interaction preemption', () => {
   beforeEach(() => {
@@ -99,5 +99,32 @@ describe('PetStateMachine user-interaction preemption', () => {
     expect(machine.getCurrentState()).toBe('waking');
     expect(states).toEqual(['thinking', 'waking']);
     machine.dispose();
+  });
+});
+
+describe('click reaction escalation policy', () => {
+  it('dodges on the clicked side for the first click', () => {
+    expect(clickReaction(1, 'left')).toBe('poke-left');
+    expect(clickReaction(1, 'right')).toBe('poke-right');
+  });
+
+  it('escalates to surprise on the second click', () => {
+    expect(clickReaction(2, 'left')).toBe('attention');
+    expect(clickReaction(2, 'right')).toBe('attention');
+  });
+
+  it('escalates to juggling from the third click onward', () => {
+    expect(clickReaction(3, 'left')).toBe('juggling');
+    expect(clickReaction(7, 'right')).toBe('juggling');
+  });
+
+  it('never escalates into the error state', () => {
+    // `error` is reserved for genuine AI failures — rapid poking must not
+    // look like the agent broke.
+    for (let count = 1; count <= 10; count += 1) {
+      for (const side of ['left', 'right'] as const) {
+        expect(clickReaction(count, side)).not.toBe('error');
+      }
+    }
   });
 });
