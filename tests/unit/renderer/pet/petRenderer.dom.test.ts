@@ -61,11 +61,11 @@ describe('petRenderer instant reaction rendering', () => {
   });
 
   it('preloads every interaction state at startup and drops the probes once loaded', async () => {
-    const mod = await importPetRenderer();
+    await importPetRenderer();
 
     const probes = objectElements();
     expect(probes.map((p) => p.getAttribute('data'))).toEqual(
-      INTERACTION_STATES.map((state) => `${mod.PET_STATES_BASE_PATH}/${state}.svg`)
+      INTERACTION_STATES.map((state) => `../pet-states/${state}.svg`)
     );
 
     // A probe without contentDocument (jsdom cannot parse it) must still be
@@ -78,12 +78,10 @@ describe('petRenderer instant reaction rendering', () => {
   });
 
   it('renders a preloaded interaction state from memory with no cross-fade', async () => {
-    const mod = await importPetRenderer();
+    await importPetRenderer();
 
     // Warm the cache through the startup probe for poke-left.
-    const probe = objectElements().find(
-      (p) => p.getAttribute('data') === `${mod.PET_STATES_BASE_PATH}/poke-left.svg`
-    );
+    const probe = objectElements().find((p) => p.getAttribute('data') === '../pet-states/poke-left.svg');
     if (!probe) throw new Error('poke-left probe missing');
     giveSvgContent(probe, '<svg>poke-left</svg>');
     fireLoad(probe);
@@ -99,11 +97,9 @@ describe('petRenderer instant reaction rendering', () => {
   });
 
   it('replaces the previous object immediately on a repeated interaction state', async () => {
-    const mod = await importPetRenderer();
+    await importPetRenderer();
 
-    const probe = objectElements().find(
-      (p) => p.getAttribute('data') === `${mod.PET_STATES_BASE_PATH}/poke-left.svg`
-    );
+    const probe = objectElements().find((p) => p.getAttribute('data') === '../pet-states/poke-left.svg');
     if (!probe) throw new Error('poke-left probe missing');
     giveSvgContent(probe, '<svg>poke-left</svg>');
     fireLoad(probe);
@@ -129,11 +125,11 @@ describe('petRenderer instant reaction rendering', () => {
   });
 
   it('keeps the cross-fade and disk path for non-interaction states', async () => {
-    const mod = await importPetRenderer();
+    await importPetRenderer();
 
     stateChangeHandler?.('done');
     const pet = objectElements().at(-1) as HTMLObjectElement;
-    expect(pet.getAttribute('data')).toBe(`${mod.PET_STATES_BASE_PATH}/done.svg`);
+    expect(pet.getAttribute('data')).toBe('../pet-states/done.svg');
     expect(pet.style.transition).toBe(`opacity ${FADE_MS}ms ease-out`);
 
     giveSvgContent(pet, '<svg>done</svg>');
