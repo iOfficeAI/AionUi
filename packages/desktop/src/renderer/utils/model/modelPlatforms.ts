@@ -148,6 +148,13 @@ export const MODEL_PLATFORMS: PlatformConfig[] = [
     base_url: 'https://openrouter.ai/api/v1',
   },
   {
+    name: 'Morse',
+    value: 'Morse',
+    logo: null,
+    platform: 'custom',
+    base_url: 'https://inference.trymorse.ai/v1',
+  },
+  {
     name: 'Dashscope',
     value: 'Dashscope',
     logo: buildLogoAssetUrl('ai-china/qwen.svg'),
