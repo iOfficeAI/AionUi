@@ -9,7 +9,12 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_PLATFORM_VALUE, MODEL_PLATFORMS } from '@renderer/utils/model/modelPlatforms';
+import {
+  DEFAULT_PLATFORM_VALUE,
+  getPlatformByValue,
+  getPresetProviders,
+  MODEL_PLATFORMS,
+} from '@renderer/utils/model/modelPlatforms';
 
 describe('MODEL_PLATFORMS ordering', () => {
   it('keeps Custom first and pins both Moonshot entries right after it', () => {
@@ -31,5 +36,18 @@ describe('MODEL_PLATFORMS ordering', () => {
       'https://api.moonshot.cn/v1',
       'https://api.moonshot.ai/v1',
     ]);
+  });
+});
+
+describe('Morse provider preset', () => {
+  it('offers the OpenAI-compatible endpoint once without changing Custom', () => {
+    const preset = getPlatformByValue('Morse');
+    expect(preset).toMatchObject({ name: 'Morse', platform: 'custom', base_url: 'https://inference.trymorse.ai/v1' });
+    expect(getPresetProviders().filter((p) => p.value === 'Morse')).toEqual([preset]);
+    expect(getPlatformByValue('custom')?.base_url).toBeUndefined();
+  });
+
+  it('does not resolve an unknown provider to the Morse endpoint', () => {
+    expect(getPlatformByValue('Morse-unknown')).toBeUndefined();
   });
 });
