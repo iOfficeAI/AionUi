@@ -106,6 +106,35 @@ bun run start
 
 Use `--force` when rebuilding local changes with the same AionCore package version; otherwise Cargo may keep the already installed binary.
 
+## Packaging AionUi with a Local AionCore Build on Windows
+
+Use this workflow to test changes across both repositories in the Windows desktop package. Run it from the AionUi
+checkout on a Windows host that matches the package architecture. The example assumes a sibling AionCore checkout.
+
+```powershell
+cargo build --manifest-path ../AionCore/Cargo.toml --release --locked -p aionui-app
+if ($LASTEXITCODE -ne 0) { throw 'AionCore build failed' }
+
+$backend = (Resolve-Path '../AionCore/target/release/aioncore.exe').Path
+$bundle = Join-Path $env:TEMP ("aioncore-bundle-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $bundle | Out-Null
+Copy-Item -LiteralPath $backend -Destination $bundle
+& $backend prepare-managed-resources --bundle-out (Join-Path $bundle 'managed-resources')
+if ($LASTEXITCODE -ne 0) { throw 'AionCore resource preparation failed' }
+
+$previousBundle = $env:AIONUI_BACKEND_LOCAL_BUNDLE_DIR
+try {
+    $env:AIONUI_BACKEND_LOCAL_BUNDLE_DIR = $bundle
+    bun run dist:win
+    if ($LASTEXITCODE -ne 0) { throw 'AionUi packaging failed' }
+} finally {
+    $env:AIONUI_BACKEND_LOCAL_BUNDLE_DIR = $previousBundle
+}
+```
+
+The packaging log should include `Using local aioncore bundle` and the path you staged. The generated
+`resources/bundled-aioncore/<platform>-<arch>/manifest.json` records `"sourceType": "local-bundle"` for that package.
+
 ## Backend Startup Troubleshooting
 
 ### `Cannot find "aioncore" binary`
