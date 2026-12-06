@@ -7,7 +7,7 @@
 /**
  * Layout direction for the app language.
  *
- * fa-IR is the only right-to-left language AionUi ships. Direction is derived
+ * fa-IR and ar-SA are the right-to-left languages AionUi ships. Direction is derived
  * from the app language (`i18n.language`), never from the host OS, for the same
  * reason number and date formatting is: the two must not disagree.
  *
@@ -18,7 +18,7 @@
 
 import { normalizeLanguageCode } from '@/common/config/i18n';
 
-const RTL_LANGUAGES: ReadonlySet<string> = new Set(['fa-IR']);
+const RTL_LANGUAGES: ReadonlySet<string> = new Set(['fa-IR', 'ar-SA']);
 
 export type LayoutDirection = 'ltr' | 'rtl';
 

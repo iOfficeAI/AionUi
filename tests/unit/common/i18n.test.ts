@@ -14,11 +14,13 @@ describe('i18n', () => {
       expect(normalizeLanguageCode('zh-CN')).toBe('zh-CN');
       expect(normalizeLanguageCode('de-DE')).toBe('de-DE');
       expect(normalizeLanguageCode('fa-IR')).toBe('fa-IR');
+      expect(normalizeLanguageCode('ar-SA')).toBe('ar-SA');
     });
 
     it('normalizes underscores to hyphens', () => {
       expect(normalizeLanguageCode('de_DE')).toBe('de-DE');
       expect(normalizeLanguageCode('fa_IR')).toBe('fa-IR');
+      expect(normalizeLanguageCode('ar_SA')).toBe('ar-SA');
       expect(normalizeLanguageCode('pt_BR')).toBe('pt-BR');
     });
 
@@ -44,6 +46,7 @@ describe('i18n', () => {
       expect(normalizeLanguageCode('es')).toBe('es-ES');
       expect(normalizeLanguageCode('fr')).toBe('fr-FR');
       expect(normalizeLanguageCode('fa')).toBe('fa-IR');
+      expect(normalizeLanguageCode('ar')).toBe('ar-SA');
     });
 
     it('resolves German regional variants to de-DE', () => {

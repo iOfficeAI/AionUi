@@ -1,0 +1,15 @@
+{
+  "selectFile": "تحديد ملف",
+  "selectDirectory": "تحديد مجلد",
+  "pleaseSelectFile": "يرجى تحديد ملف",
+  "pleaseSelectDirectory": "يرجى تحديد مجلد",
+  "webFsPicker": {
+    "loadFailed": "تعذّر فتح هذا المجلد",
+    "titleDirectory": "تحديد مجلد على الخادم",
+    "titleFile": "تحديد ملف على الخادم",
+    "selectedCount": "المحدد: {{count}}",
+    "up": "أعلى",
+    "go": "انتقال",
+    "empty": "لا يوجد شيء هنا"
+  }
+}

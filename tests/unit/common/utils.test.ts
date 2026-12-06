@@ -162,6 +162,8 @@ describe('utils', () => {
       expect(resolveLocaleKey('fr-FR')).toBe('fr-FR');
       expect(resolveLocaleKey('fa')).toBe('fa-IR');
       expect(resolveLocaleKey('fa-IR')).toBe('fa-IR');
+      expect(resolveLocaleKey('ar')).toBe('ar-SA');
+      expect(resolveLocaleKey('ar-SA')).toBe('ar-SA');
     });
 
     it('resolves unknown languages to en-US', () => {
@@ -181,6 +183,7 @@ describe('utils', () => {
       expect(resolveLocaleKey('ES')).toBe('es-ES');
       expect(resolveLocaleKey('FR')).toBe('fr-FR');
       expect(resolveLocaleKey('FA')).toBe('fa-IR');
+      expect(resolveLocaleKey('AR')).toBe('ar-SA');
     });
 
     it('handles empty string', () => {

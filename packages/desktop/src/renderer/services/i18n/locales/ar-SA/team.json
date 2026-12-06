@@ -1,0 +1,197 @@
+{
+  "sider": {
+    "title": "الفرق",
+    "createTeam": "فريق جديد",
+    "pin": "تثبيت",
+    "unpin": "إلغاء التثبيت",
+    "rename": "إعادة تسمية",
+    "delete": "حذف",
+    "renameTitle": "إعادة تسمية الفريق",
+    "renamePlaceholder": "اسم الفريق",
+    "deleteConfirm": "هل تريد حذف هذا الفريق؟",
+    "deleteConfirmContent": "لا يمكن التراجع عن هذا الإجراء.",
+    "deleteOk": "حذف",
+    "deleteCancel": "إلغاء",
+    "renameOk": "حفظ",
+    "renameCancel": "إلغاء",
+    "renameSuccess": "تمت إعادة تسمية الفريق",
+    "deleteSuccess": "تم حذف الفريق",
+    "archive": "أرشفة",
+    "archiveSuccess": "تمت أرشفة الفريق",
+    "archiveFailed": "تعذّر أرشفة الفريق"
+  },
+  "newAgent": "مساعد جديد",
+  "noMessages": "لا توجد رسائل بعد.",
+  "agentNotConfigured": "المساعد غير مهيأ بعد.",
+  "stopAgentFailed": "تعذّر إيقاف هذا المساعد. يرجى المحاولة مرة أخرى.",
+  "work": {
+    "processingWithQueued": "جارٍ المعالجة… قائمة الانتظار: {{count}}",
+    "queued": "في قائمة الانتظار: {{count}}",
+    "runtimeStarting": "في انتظار بدء هذا المساعد…",
+    "runtimeFailed": "تعذّر بدء هذا المساعد.",
+    "removing": "جارٍ إزالة هذا المساعد…",
+    "sessionStopped": "توقفت جلسة الفريق.",
+    "retryStart": "إعادة محاولة البدء"
+  },
+  "sendBox": {
+    "placeholder": "أرسل رسالة إلى مساعد قائد الفريق..."
+  },
+  "create": {
+    "title": "فريق جديد",
+    "namePlaceholder": "اسم الفريق",
+    "dispatchAgentPlaceholder": "اختر مساعد قائد الفريق",
+    "subAgentsPlaceholder": "اختر مساعدي الفريق",
+    "confirm": "تأكيد الإنشاء",
+    "noSupportedAgents": "لا يوجد مساعدون مدعومون متاحون",
+    "supportedAgentsHint": "يدعم حاليًا المساعدين من نوع Claude و Aion CLI. ويتوفر المزيد من المساعدين قريبًا.",
+    "leaderDesc": "يفهم أهدافك وينسّق بين المساعدين لإنجاز المهام",
+    "searchPlaceholder": "بحث",
+    "noSearchResults": "لم يُعثر على نتائج",
+    "step": {
+      "dispatch": "قائد الفريق",
+      "subAgents": "أعضاء الفريق",
+      "workspace": "المشروع"
+    },
+    "nameRequired": "يرجى إدخال اسم الفريق",
+    "leaderRequired": "يرجى اختيار قائد الفريق",
+    "selectFolder": "تحديد المجلد",
+    "recentLabel": "الأخيرة",
+    "chooseDifferentFolder": "اختيار مجلد آخر",
+    "error": "تعذّر إنشاء الفريق",
+    "selectedMembers": "الأعضاء المحددون",
+    "teamLeader": "قائد الفريق",
+    "currentLeader": "القائد الحالي",
+    "setAsLeader": "تعيين كقائد",
+    "teammate": "عضو الفريق",
+    "selectAtLeastOneMember": "اختر مساعدًا واحدًا على الأقل ليكون قائد الفريق.",
+    "selectOneLeader": "اختر قائدًا واحدًا للفريق",
+    "subtitle": "دع عدة مساعدين للذكاء الاصطناعي يعملون كفريق ويتعاونون. نقترح أن يركز كل فريق على هدف واحد، وأن تُنشأ فرق منفصلة للمهام المختلفة.",
+    "nameLabel": "اسم الفريق",
+    "workspaceLabel": "المشروع",
+    "allAssistantsWithCount": "جميع المساعدين ({{count}})",
+    "selectedMembersWithCount": "الأعضاء المحددون: {{count}} · ⚑ = قائد",
+    "selectedMembersTitleWithCount": "الأعضاء المحددون: {{count}}",
+    "leaderLegend": "= قائد",
+    "membersHelper": "اختر أعضاء الفريق وعيّن قائدًا واحدًا. يمكن اختيار المساعد نفسه أكثر من مرة.",
+    "memberHint": "لا يوجد مساعد مناسب كعضو؟ بعد الإنشاء، اطلب من القائد إنشاء أعضاء مؤقتين للفريق في المحادثة."
+  },
+  "removeAgent": {
+    "confirmTitle": "إزالة عضو الفريق",
+    "confirmContent": "هل تريد إزالة هذا العضو من الفريق؟",
+    "confirmContentActive": "هذا العضو يعمل حاليًا. هل تريد إزالته على أي حال؟ سيُقاطَع عمله الحالي."
+  },
+  "emptyState": {
+    "subtitle": "صِف هدفك وسأجعل الفريق يعمل عليه",
+    "suggestions": {
+      "debate": "نظّم مناظرة بين مساعدين يتبنّون وجهات نظر مختلفة",
+      "interview": "خطّط لمقابلة متعمقة بين المساعدين",
+      "expert_review": "اطلب من عدة خبراء تحليل المشكلة نفسها",
+      "add_member": "ساعدني في إضافة عضو يُجيد ___ إلى الفريق"
+    },
+    "leaderGreeting": "مرحبًا، أنا القائد. أفهم هدفك وأنسّق الفريق، صِف ما تريده وسأرتّب الأمر.",
+    "memberGreeting": "مرحبًا، أنا عضو في الفريق. أتلقى التوجيه من القائد ومنك."
+  },
+  "addMember": {
+    "title": "إضافة عضو",
+    "subtitle": "يمكن إضافة المساعد نفسه أكثر من مرة",
+    "searchAssistants": "بحث عن المساعدين...",
+    "addFailed": "تعذّر إضافة العضو",
+    "noSearchResults": "لم يُعثر على نتائج",
+    "tellLeaderHint": "لا يناسبك أي خيار؟ يمكنك أيضًا أن تطلب من القائد ترتيب ذلك.",
+    "tellLeaderCta": "أخبر القائد ←",
+    "tellLeaderPrefill": "ساعدني في إضافة عضو يُجيد ___ إلى الفريق"
+  },
+  "view": {
+    "label": "طريقة العرض",
+    "parallel": "متوازٍ",
+    "single": "فردي",
+    "board": "اللوحة"
+  },
+  "warmup": {
+    "title": "جارٍ تنشيط الفريق…",
+    "subtitle": "جارٍ تجهيز الأعضاء",
+    "memberFailedTitle": "تعذّر بدء العضو {{name}}",
+    "leaderFailedTitle": "تعذّر بدء القائد {{name}}",
+    "genericFailedTitle": "تعذّر بدء الفريق",
+    "multiFailedTitle": "عدد الأعضاء الذين تعذّر بدؤهم: {{count}}",
+    "leaderSuffix": " (القائد)",
+    "unknownError": "تعذّر البدء",
+    "memberFailedHint": "بدّل نموذجه أعلاه، أو أزِله من الشريط العلوي، ثم أعِد المحاولة.",
+    "leaderFailedHint": "بدّل نموذجه أعلاه، ثم أعِد المحاولة.",
+    "retry": "إعادة المحاولة"
+  },
+  "reorderMember": "اسحب لإعادة ترتيب العضو",
+  "interruptAndSend": "مقاطعة وإرسال",
+  "interruptAgentFailed": "تعذّر مقاطعة هذا الوكيل. يرجى المحاولة مرة أخرى.",
+  "agentActions": {
+    "label": "إجراءات الوكيل",
+    "reconnectDescription": "أعِد تشغيل عملية الوكيل مع الاحتفاظ بالسياق الحالي.",
+    "disabled": {
+      "initializing": "يجري تشغيل الوكيل.",
+      "busy": "انتظر حتى ينتهي الرد الحالي والأعمال الموجودة في قائمة الانتظار.",
+      "dormant": "نشّط هذا العضو أولًا.",
+      "failed": "أعِد محاولة بدء هذا العضو أولًا.",
+      "removing": "جارٍ إزالة هذا العضو.",
+      "sessionStopped": "توقفت جلسة الفريق.",
+      "unsupported": "لا يدعم هذا الوكيل بدء سياق جديد.",
+      "leaderNotTargetable": "لا يمكن لقائد الفريق بدء سياق جديد."
+    },
+    "contextReset": {
+      "title": "بدء سياق جديد",
+      "description": "إنشاء جلسة خلفية جديدة. يُحفظ سجل المحادثة والمهام.",
+      "confirmTitle": "هل تريد بدء سياق جديد لـ {{memberName}}؟",
+      "confirmContent": "سيؤدي ذلك إلى إيقاف جلسة الوكيل الحالية وإنشاء جلسة خلفية جديدة للرسالة التالية. سيُحفظ سجل المحادثة والمهام والملفات والنموذج وإعدادات العضو، لكن الوكيل لن يحتفظ بسياق الاستدلال من الجلسة السابقة.",
+      "confirm": "بدء سياق جديد",
+      "success": "تم بدء سياق جديد لـ {{memberName}}.",
+      "partialSuccess": "أُعيد تعيين السياق لـ {{memberName}}، لكن تعذّر إعادة تشغيل الوكيل. استخدم «إعادة محاولة البدء».",
+      "notApplied": "تعذّر بدء سياق جديد. تم الاحتفاظ بالسياق الحالي.",
+      "failed": "تعذّر بدء سياق جديد. يرجى المحاولة مرة أخرى."
+    }
+  },
+  "systemNotice": {
+    "sender": "الفريق",
+    "contextResetSuccess": "تم بدء سياق جديد لـ {{memberName}}.",
+    "contextResetRuntimeFailed": "أُعيد تعيين السياق لـ {{memberName}}، لكن تعذّر إعادة تشغيل الوكيل."
+  },
+  "activity": {
+    "control": {
+      "sortNewest": "الأحدث",
+      "sortOldest": "الأقدم",
+      "filterAll": "الكل",
+      "filterMessages": "الرسائل",
+      "filterTasks": "المهام",
+      "allMembers": "جميع الأعضاء",
+      "showSystem": "رسائل النظام",
+      "showTerminal": "المهام المنتهية"
+    },
+    "fallbackLane": "غير مسند / خارجي",
+    "empty": "لا يوجد نشاط بعد",
+    "userIdentity": "المستخدم / خارجي",
+    "broadcast": "بث للجميع",
+    "read": "مقروء",
+    "unread": "غير مقروء",
+    "attachments": "عدد الملفات: {{count}}",
+    "attachments_zero": "لا توجد ملفات",
+    "attachments_one": "ملف واحد",
+    "attachments_two": "ملفان",
+    "attachments_few": "{{count}} ملفات",
+    "attachments_many": "{{count}} ملفًا",
+    "attachments_other": "{{count}} ملف",
+    "expand": "توسيع",
+    "collapse": "طي",
+    "blockedBy": "محجوبة بواسطة #{{id}}",
+    "blockedByNamed": "محجوبة بواسطة {{name}}",
+    "blockerUnknown": "المهمة غير متاحة",
+    "status": {
+      "pending": "قيد الانتظار",
+      "in_progress": "قيد التنفيذ",
+      "completed": "مكتمل",
+      "deleted": "محذوف"
+    },
+    "msgType": {
+      "message": "رسالة",
+      "idle_notification": "إشعار الخمول",
+      "shutdown_request": "طلب الإيقاف"
+    }
+  }
+}
