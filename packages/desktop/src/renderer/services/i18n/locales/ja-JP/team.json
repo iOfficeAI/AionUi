@@ -1,5 +1,7 @@
 {
   "sider": {
+    "sidebarColor": "サイドバーの色",
+    "sidebarColorHint": "6 桁の16進数カラーコードを入力するか、欄を空にしてリセットします。",
     "title": "Teams",
     "createTeam": "New Team",
     "pin": "ピン留め",

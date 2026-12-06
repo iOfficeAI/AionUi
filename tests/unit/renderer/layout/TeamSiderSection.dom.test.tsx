@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { TTeam } from '@/common/types/team/teamTypes';
@@ -57,14 +57,25 @@ vi.mock('@renderer/components/layout/Sider/useSiderTeamRunning', () => ({
 vi.mock('@renderer/components/layout/Sider/SiderItem', async () => {
   const ReactModule = await vi.importActual<typeof import('react')>('react');
   return {
-    default: ({ icon, name, pinned }: { icon: React.ReactNode; name: string; pinned?: boolean }) =>
+    default: ({
+      icon,
+      name,
+      pinned,
+      onMenuAction,
+    }: {
+      icon: React.ReactNode;
+      name: string;
+      pinned?: boolean;
+      onMenuAction: (key: string) => void;
+    }) =>
       ReactModule.createElement(
         'div',
         {
           'data-testid': `sider-item-${name}`,
           'data-pinned': String(Boolean(pinned)),
         },
-        icon
+        icon,
+        ReactModule.createElement('button', { onClick: () => onMenuAction('color') }, `Color ${name}`)
       ),
   };
 });
@@ -85,11 +96,34 @@ vi.mock('@/common', () => ({
 
 vi.mock('@arco-design/web-react', async () => {
   const ReactModule = await vi.importActual<typeof import('react')>('react');
-  const Modal = ({ children }: { children?: React.ReactNode }) => ReactModule.createElement('div', null, children);
+  const Modal = ({
+    children,
+    visible,
+    onOk,
+    okButtonProps,
+  }: {
+    children?: React.ReactNode;
+    visible: boolean;
+    onOk: () => void;
+    okButtonProps?: { disabled?: boolean };
+  }) =>
+    visible
+      ? ReactModule.createElement(
+          'div',
+          null,
+          children,
+          ReactModule.createElement('button', { onClick: onOk, disabled: okButtonProps?.disabled }, 'Save')
+        )
+      : null;
   Modal.confirm = vi.fn();
 
   return {
-    Input: () => null,
+    Input: (props: { 'aria-label'?: string; value: string; onChange: (value: string) => void }) =>
+      ReactModule.createElement('input', {
+        'aria-label': props['aria-label'],
+        value: props.value,
+        onChange: (event: React.ChangeEvent<HTMLInputElement>) => props.onChange(event.target.value),
+      }),
     Message: { success: vi.fn(), error: vi.fn() },
     Modal,
     Spin: ({ size }: { size?: number }) =>
@@ -175,5 +209,38 @@ describe('TeamSiderSection running state', () => {
 
     expect(screen.getByTestId('collapsed-team-icon-idle-team')).toHaveAttribute('data-mock-icon', 'Peoples');
     expect(screen.queryByTestId('collapsed-team-spinner-idle-team')).not.toBeInTheDocument();
+  });
+  it('saves a sidebar color, displays it after remount, and clears it', () => {
+    localStorage.setItem('team-section-expanded', 'true');
+    const expanded = renderSection(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Color Idle team' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'team.sider.sidebarColor' }), {
+      target: { value: '#336699' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(screen.getByTestId('team-color-marker')).toHaveStyle({ backgroundColor: 'rgb(51, 102, 153)' });
+    expanded.unmount();
+
+    const collapsed = renderSection(true);
+    expect(within(screen.getByTestId('collapsed-team-item-idle-team')).getByTestId('team-color-marker')).toBeVisible();
+    collapsed.unmount();
+
+    renderSection(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Color Idle team' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'team.sider.sidebarColor' }), { target: { value: '' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(screen.queryByTestId('team-color-marker')).not.toBeInTheDocument();
+  });
+
+  it('rejects invalid color values', () => {
+    localStorage.setItem('team-section-expanded', 'true');
+    localStorage.setItem('team-sidebar-color-idle-team', 'invalid');
+    renderSection(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Color Idle team' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'team.sider.sidebarColor' }), {
+      target: { value: '#12345' },
+    });
+    expect(screen.queryByTestId('team-color-marker')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
   });
 });

@@ -23,6 +23,29 @@ import type { SiderMenuItem } from './SiderItem';
 import { useSiderTeamRunning } from './useSiderTeamRunning';
 
 const TEAM_PINNED_KEY = 'team-pinned-ids';
+const TEAM_COLOR_PREFIX = 'team-sidebar-color-';
+const TEAM_COLOR_PATTERN = /^#[0-9a-f]{6}$/i;
+
+function readTeamColor(id: string): string | undefined {
+  try {
+    const color = localStorage.getItem(TEAM_COLOR_PREFIX + id);
+    return color && TEAM_COLOR_PATTERN.test(color) ? color : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function TeamColorMarker({ color }: { color?: string }) {
+  if (!color) return null;
+  return (
+    <span
+      aria-hidden='true'
+      data-testid='team-color-marker'
+      className='absolute start-2px top-1/2 -translate-y-1/2 w-3px h-16px rd-2px pointer-events-none z-10'
+      style={{ backgroundColor: color }}
+    />
+  );
+}
 
 type SiderTooltipProps = React.ComponentProps<typeof Tooltip>;
 
@@ -67,6 +90,26 @@ const TeamSiderSection: React.FC<TeamSiderSectionProps> = ({
       return next;
     });
   }, []);
+
+  const [editingColorId, setEditingColorId] = useState<string | null>(null);
+  const [colorDraft, setColorDraft] = useState('');
+  const nextColor = colorDraft.trim();
+  const colorValid = nextColor === '' || TEAM_COLOR_PATTERN.test(nextColor);
+
+  const saveTeamColor = () => {
+    if (!editingColorId || !colorValid) return;
+    const key = TEAM_COLOR_PREFIX + editingColorId;
+    try {
+      if (nextColor) {
+        localStorage.setItem(key, nextColor);
+      } else {
+        localStorage.removeItem(key);
+      }
+      setEditingColorId(null);
+    } catch {
+      Message.error(t('common.saveFailed'));
+    }
+  };
 
   const [renameVisible, setRenameVisible] = useState(false);
   const [renameId, setRenameId] = useState<string | null>(null);
@@ -146,6 +189,7 @@ const TeamSiderSection: React.FC<TeamSiderSectionProps> = ({
                     )}
                     onClick={() => handleTeamClick(team.id)}
                   >
+                    <TeamColorMarker color={readTeamColor(team.id)} />
                     {isRunning ? (
                       <span
                         data-testid={`collapsed-team-spinner-${team.id}`}
@@ -231,6 +275,11 @@ const TeamSiderSection: React.FC<TeamSiderSectionProps> = ({
                   label: t('team.sider.rename'),
                 },
                 {
+                  key: 'color',
+                  icon: <EditOne theme='outline' size='14' />,
+                  label: t('team.sider.sidebarColor'),
+                },
+                {
                   key: 'archive',
                   icon: <FolderClose theme='outline' size='14' />,
                   label: t('team.sider.archive'),
@@ -240,6 +289,7 @@ const TeamSiderSection: React.FC<TeamSiderSectionProps> = ({
               const isRunning = isTeamRunning(team.id);
               return (
                 <div key={team.id} className='relative group'>
+                  <TeamColorMarker color={readTeamColor(team.id)} />
                   <SiderItem
                     icon={
                       isRunning ? (
@@ -267,6 +317,9 @@ const TeamSiderSection: React.FC<TeamSiderSectionProps> = ({
                         setRenameId(team.id);
                         setRenameName(team.name);
                         setRenameVisible(true);
+                      } else if (key === 'color') {
+                        setColorDraft(readTeamColor(team.id) ?? '');
+                        setEditingColorId(team.id);
                       } else if (key === 'archive') {
                         void handleArchiveTeam(team.id);
                       }
@@ -294,6 +347,27 @@ const TeamSiderSection: React.FC<TeamSiderSectionProps> = ({
           Promise.resolve(navigate(`/team/${team.id}`)).catch(console.error);
         }}
       />
+      <Modal
+        title={t('team.sider.sidebarColor')}
+        visible={editingColorId !== null}
+        onOk={saveTeamColor}
+        onCancel={() => setEditingColorId(null)}
+        okText={t('common.save')}
+        cancelText={t('common.cancel')}
+        okButtonProps={{ disabled: !colorValid }}
+        alignCenter
+      >
+        <Input
+          aria-label={t('team.sider.sidebarColor')}
+          placeholder='#4D7CFE'
+          value={colorDraft}
+          onChange={setColorDraft}
+          onPressEnter={saveTeamColor}
+          status={colorValid ? undefined : 'error'}
+          allowClear
+        />
+        <p className='text-t-secondary'>{t('team.sider.sidebarColorHint')}</p>
+      </Modal>
       <Modal
         title={t('team.sider.renameTitle')}
         visible={renameVisible}

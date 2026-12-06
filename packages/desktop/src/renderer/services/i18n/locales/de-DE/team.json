@@ -1,5 +1,7 @@
 {
   "sider": {
+    "sidebarColor": "Seitenleistenfarbe",
+    "sidebarColorHint": "Gib einen sechsstelligen Hex-Farbcode ein oder leere das Feld zum Zurücksetzen.",
     "title": "Teams",
     "createTeam": "Neues Team",
     "pin": "Anheften",

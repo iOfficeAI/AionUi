@@ -1,5 +1,7 @@
 {
   "sider": {
+    "sidebarColor": "侧边栏颜色",
+    "sidebarColorHint": "输入六位十六进制颜色值，或清空此字段以重置。",
     "title": "团队",
     "createTeam": "新建团队",
     "pin": "置顶",

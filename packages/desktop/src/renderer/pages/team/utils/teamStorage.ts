@@ -8,6 +8,7 @@
 export const TEAM_STORAGE_PREFIXES = [
   'team-view-mode-',
   'team-member-colors-',
+  'team-sidebar-color-',
   'team-active-slot-',
   'team-assistant-order-',
   'team-pending-permissions-',

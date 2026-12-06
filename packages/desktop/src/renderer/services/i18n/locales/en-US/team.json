@@ -1,5 +1,7 @@
 {
   "sider": {
+    "sidebarColor": "Sidebar color",
+    "sidebarColorHint": "Enter a six-digit hex color, or clear the field to reset.",
     "title": "Teams",
     "createTeam": "New Team",
     "pin": "Pin",

@@ -2873,6 +2873,8 @@ export type I18nKey =
   | 'team.sider.renamePlaceholder'
   | 'team.sider.renameSuccess'
   | 'team.sider.renameTitle'
+  | 'team.sider.sidebarColor'
+  | 'team.sider.sidebarColorHint'
   | 'team.sider.title'
   | 'team.sider.unpin'
   | 'team.stopAgentFailed'
