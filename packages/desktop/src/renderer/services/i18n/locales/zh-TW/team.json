@@ -1,5 +1,7 @@
 {
   "sider": {
+    "sidebarColor": "側邊欄顏色",
+    "sidebarColorHint": "輸入六位十六進位色碼，或清空此欄位以重設。",
     "title": "Teams",
     "createTeam": "New Team",
     "pin": "置頂",

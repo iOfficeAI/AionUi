@@ -1,5 +1,7 @@
 {
   "sider": {
+    "sidebarColor": "Color de la barra lateral",
+    "sidebarColorHint": "Introduce un color hexadecimal de seis dígitos o borra el campo para restablecerlo.",
     "title": "Equipos",
     "createTeam": "Nuevo equipo",
     "pin": "Fijar",

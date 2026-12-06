@@ -1,5 +1,7 @@
 {
   "sider": {
+    "sidebarColor": "Couleur de la barre latérale",
+    "sidebarColorHint": "Saisissez une couleur hexadécimale à six chiffres ou effacez le champ pour réinitialiser.",
     "title": "Équipes",
     "createTeam": "Nouvelle équipe",
     "pin": "Épingler",

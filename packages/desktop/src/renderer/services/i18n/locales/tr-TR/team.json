@@ -1,5 +1,7 @@
 {
   "sider": {
+    "sidebarColor": "Kenar çubuğu rengi",
+    "sidebarColorHint": "Altı haneli bir onaltılık renk girin veya sıfırlamak için alanı temizleyin.",
     "title": "Teams",
     "createTeam": "New Team",
     "pin": "Sabitle",

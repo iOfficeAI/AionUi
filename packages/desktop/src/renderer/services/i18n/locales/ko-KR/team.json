@@ -1,5 +1,7 @@
 {
   "sider": {
+    "sidebarColor": "사이드바 색상",
+    "sidebarColorHint": "6자리 16진수 색상 코드를 입력하거나 필드를 비워 초기화하세요.",
     "title": "Teams",
     "createTeam": "New Team",
     "pin": "고정",
