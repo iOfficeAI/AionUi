@@ -1,0 +1,32 @@
+{
+  "auth": {
+    "failed": "تعذّر مصادقة {{backend}}:\n\n{{error}}\n\nيرجى التحقق من حالة مصادقة أداة CLI المحلية",
+    "console_error": "تفاصيل خطأ مصادقة ACP:",
+    "failed_confirm": "تعذّر مصادقة ACP مع {{backend}}:\n\n{{error}}\n\nهل تريد الانتقال إلى صفحة الإعدادات للتهيئة الآن؟"
+  },
+  "send": {
+    "failed": "تعذّر إرسال الرسالة: {{error}}"
+  },
+  "sendbox": {
+    "placeholder": "أرسل رسالة إلى {{backend}}..."
+  },
+  "image": {
+    "download": "تنزيل",
+    "download_aria": "تنزيل الصورة",
+    "download_success": "تم التنزيل بنجاح",
+    "download_error": "تعذّر التنزيل",
+    "generated_alt": "صورة مُنشأة"
+  },
+  "status": {
+    "connecting": "جارٍ الاتصال بالوكيل {{agent}}...",
+    "connected": "متصل بالوكيل {{agent}}",
+    "authenticated": "تمت المصادقة مع {{agent}}",
+    "session_active": "جلسة نشطة مع {{agent}}",
+    "error": "خطأ في الاتصال",
+    "unknown": "حالة غير معروفة"
+  },
+  "config": {
+    "reasoning_effort": "مستوى الاستدلال",
+    "default": "الافتراضي"
+  }
+}

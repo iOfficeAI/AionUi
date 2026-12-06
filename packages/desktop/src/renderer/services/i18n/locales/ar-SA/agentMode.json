@@ -1,0 +1,22 @@
+{
+  "plan": "وضع التخطيط",
+  "default": "الافتراضي",
+  "acceptEdits": "قبول التعديلات",
+  "autoEdit": "التعديل التلقائي",
+  "auto_edit": "التعديل التلقائي",
+  "read-only": "للقراءة فقط",
+  "full-access": "وصول كامل",
+  "yolo": "YOLO",
+  "yoloNoSandbox": "تلقائي بالكامل (بدون بيئة معزولة)",
+  "auto": "تلقائي",
+  "dontAsk": "عدم السؤال",
+  "bypass": "تجاوز (YOLO)",
+  "bypassPermissions": "YOLO",
+  "smart": "ذكي",
+  "build": "وضع البناء",
+  "permission": "الصلاحية",
+  "switchMode": "وضع الصلاحيات",
+  "switchSuccess": "تم تبديل الوضع بنجاح",
+  "switchPendingNextTurn": "تُطبَّق في الجولة التالية",
+  "switchFailed": "تعذّر تبديل الوضع"
+}

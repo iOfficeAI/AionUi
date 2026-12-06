@@ -1,0 +1,7 @@
+{
+  "mode": {
+    "autoGemini3Desc": "دع Gemini CLI يختار أفضل نموذج للمهمة: gemini-3-pro، gemini-3-flash",
+    "autoGemini25Desc": "دع Gemini CLI يختار أفضل نموذج للمهمة: gemini-2.5-pro، gemini-2.5-flash",
+    "manualDesc": "اختر نموذجًا يدويًا"
+  }
+}
