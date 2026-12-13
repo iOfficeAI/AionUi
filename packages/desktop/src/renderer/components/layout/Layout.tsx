@@ -15,12 +15,12 @@ import { useTranslation } from 'react-i18next';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { setGlobalNavigate } from '@/renderer/utils/navigation';
 import { usePreviewContext } from '@renderer/pages/conversation/Preview';
-import { ProjectPanelHost } from '@renderer/components/layout/ProjectPanelHost';
+import { ProjectRightPanel, useProjectRightPanelWidth } from '@renderer/components/projects/ProjectRightPanel';
+import { ProjectWorkspaceView } from '@renderer/components/projects/ProjectWorkspaceView';
 import { ProjectPanelMobileOverlay } from '@renderer/components/layout/ProjectPanelMobileOverlay';
 import { setCurrentProject, useCurrentProject } from '@renderer/pages/conversation/explorer/currentProjectStore';
 import { setCurrentConversation } from '@renderer/pages/conversation/explorer/currentConversationStore';
 import { useContainerWidth } from '@renderer/pages/conversation/hooks/useContainerWidth';
-import { useProjectExplorerColumnWidth } from '@renderer/hooks/ui/useProjectExplorerColumnWidth';
 import { useResizableSplit } from '@renderer/hooks/ui/useResizableSplit';
 import { useProjectPreviewRegionWidth } from '@renderer/hooks/ui/useProjectPreviewRegionWidth';
 import { useProjectPanelCollapse } from '@renderer/hooks/ui/useProjectPanelCollapse';
@@ -182,11 +182,10 @@ const Layout: React.FC<{
   // their reserve. Active only when a project is bound and on desktop.
   const currentProject = useCurrentProject();
   const { containerRef: mainRowRef, containerWidth: mainRowWidth } = useContainerWidth();
-  const explorerActive = Boolean(currentProject) && !isMobile;
-  const { widthPx: explorerWidthPx, createDragHandle: createExplorerDragHandle } = useProjectExplorerColumnWidth(
+  // Project view right panel (Threads | Context) width: default 352px, resizable.
+  const { widthPx: explorerWidthPx, createDragHandle: createExplorerDragHandle } = useProjectRightPanelWidth(
     mainRowWidth,
-    isPreviewOpen,
-    explorerActive
+    isPreviewOpen
   );
   // P3: host-level collapse (project-scoped on desktop; overlay on mobile). The
   // explorer stays mounted (width 0) on collapse, so it is not remounted.
@@ -507,7 +506,11 @@ const Layout: React.FC<{
                       : undefined
                 }
               >
-                <Outlet />
+                {/* Always mounted so the Outlet never remounts; adds the project
+                    header + model line only while a project is active. */}
+                <ProjectWorkspaceView projectId={isMobile ? null : currentProject}>
+                  <Outlet />
+                </ProjectWorkspaceView>
                 <PwaPullToRefresh />
                 <Suspense fallback={null}>
                   <UpdateModal />
@@ -557,8 +560,9 @@ const Layout: React.FC<{
                   </div>
                 </div>
               )}
-              {!isMobile && (
-                <ProjectPanelHost
+              {!isMobile && currentProject && (
+                <ProjectRightPanel
+                  projectId={currentProject}
                   widthPx={explorerWidthPx}
                   collapsed={explorerCollapsed}
                   dragHandle={createExplorerDragHandle({
