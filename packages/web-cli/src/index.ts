@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openBrowserUrl, shouldAutoOpenBrowser } from './browser.js';
 import { ensureAdminPassword } from './ensureAdminPassword.js';
+import { resolveMcpCatalog, resolveMcpPolicy, resolvePublicOrigin } from './mcpOptions.js';
 
 // tarball layout:
 //   aionui-web/
@@ -139,6 +140,15 @@ async function runStart(flags: Map<string, string | true>): Promise<void> {
   fs.mkdirSync(logDir, { recursive: true });
   const port = resolvePort(flags);
   const allowRemote = resolveAllowRemote(flags);
+  const publicOrigin = resolvePublicOrigin(flags);
+  let mcpPolicy;
+  try {
+    mcpPolicy = resolveMcpPolicy(flags);
+  } catch (error) {
+    console.error(`[aionui-web] ${error instanceof Error ? error.message : String(error)}`);
+    process.exit(1);
+  }
+  const mcpCatalog = resolveMcpCatalog(flags);
   const version = readPackageVersion();
   const autoOpenBrowser = shouldAutoOpenBrowser({
     allowRemote,
@@ -208,6 +218,9 @@ async function runStart(flags: Map<string, string | true>): Promise<void> {
       allowRemote,
       dataDir,
       logDir,
+      publicOrigin,
+      mcpPolicy,
+      mcpCatalog,
       dirs: {
         cacheDir: dataDir,
         workDir: dataDir,
@@ -389,6 +402,9 @@ Options for start:
   --log-dir <path>        Override log dir (default: <data-dir>/logs)
   --static-dir <path>     Override static assets dir
   --backend-bin <path>    Override backend binary path
+  --public-origin <url>   External public origin for OAuth callbacks
+  --mcp-policy <mode>     MCP policy mode ("standard" or "managed-only")
+  --mcp-catalog <path>    Path to managed MCP server catalog JSON
 
 Options for resetpass:
   --data-dir <path>       Which data dir to reset (default: ~/.aionui-web)
@@ -396,7 +412,8 @@ Options for resetpass:
 
 Environment variables:
   AIONUI_PORT, AIONUI_ALLOW_REMOTE, AIONUI_DATA_DIR, AIONUI_LOG_DIR,
-  AIONUI_BACKEND_BIN, AIONUI_OPEN_BROWSER
+  AIONUI_BACKEND_BIN, AIONUI_OPEN_BROWSER, AIONUI_PUBLIC_ORIGIN,
+  AIONUI_MCP_POLICY, AIONUI_MCP_CATALOG
 `);
     return;
   }

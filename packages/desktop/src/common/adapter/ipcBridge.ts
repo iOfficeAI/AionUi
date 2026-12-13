@@ -22,6 +22,7 @@ import type {
   IMcpServer,
   IProvider,
   ISessionMcpServer,
+  McpPolicyMode,
   TChatConversation,
   TConversationRuntimeSummary,
   TProviderWithModel,
@@ -1201,8 +1202,83 @@ export const acpConversation = {
 // MCP Service — routed to /api/mcp/*
 // ---------------------------------------------------------------------------
 
+export type McpOAuthMode = 'web' | 'desktop';
+
+export type McpOAuthLoginRequest = {
+  server_url: string;
+  serverId?: string;
+  server_id?: string;
+  mode?: McpOAuthMode;
+  returnOrigin?: string;
+  return_origin?: string;
+};
+
+export type McpOAuthLoginResponse = {
+  success?: boolean;
+  error?: string;
+  authorizeUrl?: string;
+  authorize_url?: string;
+  state?: string;
+  expiresAt?: number | string;
+  expires_at?: number | string;
+};
+
+export type McpOAuthStatusRequest = {
+  server_url: string;
+  serverId?: string;
+  server_id?: string;
+};
+
+export type McpOAuthStatusResponse = {
+  authenticated: boolean;
+  connected?: boolean;
+  needsReauth?: boolean;
+  needs_reauth?: boolean;
+  restarting?: boolean;
+  status?: 'connected' | 'disconnected' | 'needs_reauth' | 'reloading';
+};
+
+export type McpOAuthLogoutRequest = {
+  server_url: string;
+  serverId?: string;
+  server_id?: string;
+};
+
+export type McpRuntimeReloadEvent = {
+  server_id?: string;
+  serverId?: string;
+  conversation_id?: string;
+  conversationId?: string;
+  restarting?: boolean;
+  reloaded?: boolean;
+  status?: 'reloading' | 'reloaded' | 'connected' | 'disconnected' | 'needs_reauth';
+};
+
+export type McpServerCatalogEnvelope = {
+  servers: IMcpServer[];
+  mcpPolicy?: McpPolicyMode;
+  mcp_policy?: McpPolicyMode;
+};
+
+export type McpConfigResponse = {
+  mcpPolicy?: McpPolicyMode;
+  mcp_policy?: McpPolicyMode;
+};
+
+const extractMcpServerArray = (raw: IMcpServer[] | McpServerCatalogEnvelope): IMcpServer[] => {
+  if (Array.isArray(raw)) {
+    return raw;
+  }
+  return Array.isArray(raw?.servers) ? raw.servers : [];
+};
+
 export const mcpService = {
-  listServers: httpGet<IMcpServer[], void>('/api/mcp/servers'),
+  listServers: withResponseMap(
+    httpGet<IMcpServer[] | McpServerCatalogEnvelope, void>('/api/mcp/servers'),
+    extractMcpServerArray
+  ),
+  listServersWithMeta: httpGet<IMcpServer[] | McpServerCatalogEnvelope, void>('/api/mcp/servers'),
+  getConfig: httpGet<McpConfigResponse, void>('/api/config', { silentStatuses: [404] }),
   createServer: httpPost<
     IMcpServer,
     Pick<IMcpServer, 'name' | 'description' | 'transport' | 'original_json' | 'builtin'>
@@ -1263,10 +1339,13 @@ export const mcpService = {
     },
     IMcpServer & { runtime_scope_id?: string }
   >('/api/mcp/test-connection'),
-  checkOAuthStatus: httpPost<{ authenticated: boolean }, { server_url: string }>('/api/mcp/oauth/check-status'),
-  loginMcpOAuth: httpPost<{ success: boolean; error?: string }, { server_url: string }>('/api/mcp/oauth/login'),
-  logoutMcpOAuth: httpPost<void, { server_url: string }>('/api/mcp/oauth/logout'),
+  checkOAuthStatus: httpPost<McpOAuthStatusResponse, McpOAuthStatusRequest>('/api/mcp/oauth/check-status'),
+  loginMcpOAuth: httpPost<McpOAuthLoginResponse, McpOAuthLoginRequest>('/api/mcp/oauth/login'),
+  logoutMcpOAuth: httpPost<void, McpOAuthLogoutRequest>('/api/mcp/oauth/logout'),
   getAuthenticatedServers: httpGet<string[], void>('/api/mcp/oauth/authenticated'),
+  runtimeReloading: wsEmitter<McpRuntimeReloadEvent>('mcp.runtime_reloading'),
+  runtimeReloaded: wsEmitter<McpRuntimeReloadEvent>('mcp.runtime_reloaded'),
+  stateChanged: wsEmitter<McpRuntimeReloadEvent>('mcp.state_changed'),
 };
 
 export const openclawConversation = {

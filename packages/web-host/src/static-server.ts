@@ -76,13 +76,28 @@ function getLanIP(): string | null {
   return pickLanIP(networkInterfaces());
 }
 
+export function buildForwardedHeaders(req: IncomingMessage, backendPort: number): http.OutgoingHttpHeaders {
+  const headers: http.OutgoingHttpHeaders = {
+    ...req.headers,
+    host: `127.0.0.1:${backendPort}`,
+  };
+  if (!headers['x-forwarded-host'] && req.headers.host) {
+    headers['x-forwarded-host'] = req.headers.host;
+  }
+  if (!headers['x-forwarded-proto']) {
+    const isEncrypted = Boolean((req.socket as { encrypted?: boolean } | undefined)?.encrypted);
+    headers['x-forwarded-proto'] = isEncrypted ? 'https' : 'http';
+  }
+  return headers;
+}
+
 function forwardToBackend(req: IncomingMessage, res: ServerResponse, backendPort: number): void {
   const options: http.RequestOptions = {
     hostname: '127.0.0.1',
     port: backendPort,
     path: req.url,
     method: req.method,
-    headers: { ...req.headers, host: `127.0.0.1:${backendPort}` },
+    headers: buildForwardedHeaders(req, backendPort),
   };
   const proxy = http.request(options, (proxyRes) => {
     res.writeHead(proxyRes.statusCode ?? 502, proxyRes.headers);

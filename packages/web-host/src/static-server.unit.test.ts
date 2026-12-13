@@ -4,7 +4,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import type { AddressInfo } from 'node:net';
-import { startStaticServer, type StaticServerHandle } from './static-server.js';
+import { buildForwardedHeaders, startStaticServer, type StaticServerHandle } from './static-server.js';
 
 async function mkRendererFixture(): Promise<string> {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'ws-static-'));
@@ -419,5 +419,70 @@ describe('static-server', () => {
     // may still be undefined on CI machines without a LAN interface
     expect(typeof h2.networkUrl === 'string' || h2.networkUrl === undefined).toBe(true);
     await h2.stop();
+  });
+
+  it('/api/* reverse-proxy forwards x-forwarded-host and x-forwarded-proto to backend', async () => {
+    const backend = await startMockBackend((req, res) => {
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end(
+        JSON.stringify({
+          forwardedHost: req.headers['x-forwarded-host'],
+          forwardedProto: req.headers['x-forwarded-proto'],
+        })
+      );
+    });
+    stopBackend = backend.close;
+    handle = await startStaticServer({ staticDir, backendPort: backend.port, port: 0 });
+
+    const r1 = await fetch(`${handle.localUrl}/api/mcp/oauth/login`);
+    const j1 = (await r1.json()) as { forwardedHost?: string; forwardedProto?: string };
+    expect(j1.forwardedHost).toBe(`127.0.0.1:${handle.port}`);
+    expect(j1.forwardedProto).toBe('http');
+
+    const r2 = await fetch(`${handle.localUrl}/api/mcp/oauth/login`, {
+      headers: {
+        'x-forwarded-host': 'ai.corp.example.com',
+        'x-forwarded-proto': 'https',
+      },
+    });
+    const j2 = (await r2.json()) as { forwardedHost?: string; forwardedProto?: string };
+    expect(j2.forwardedHost).toBe('ai.corp.example.com');
+    expect(j2.forwardedProto).toBe('https');
+  });
+});
+
+describe('buildForwardedHeaders', () => {
+  const makeReq = (headers: http.IncomingHttpHeaders, encrypted = false): http.IncomingMessage =>
+    ({ headers, socket: { encrypted } }) as unknown as http.IncomingMessage;
+
+  it('sets x-forwarded-host from Host and x-forwarded-proto from socket TLS state', () => {
+    const plain = buildForwardedHeaders(makeReq({ host: '127.0.0.1:25808' }, false), 19000);
+    expect(plain['x-forwarded-host']).toBe('127.0.0.1:25808');
+    expect(plain['x-forwarded-proto']).toBe('http');
+
+    const tls = buildForwardedHeaders(makeReq({ host: 'ai.example.com' }, true), 19000);
+    expect(tls['x-forwarded-proto']).toBe('https');
+  });
+
+  it('preserves existing upstream x-forwarded-host and x-forwarded-proto headers', () => {
+    const headers = buildForwardedHeaders(
+      makeReq(
+        {
+          host: '127.0.0.1:25808',
+          'x-forwarded-host': 'ai.corp.example.com',
+          'x-forwarded-proto': 'https',
+        },
+        false
+      ),
+      19000
+    );
+    expect(headers['x-forwarded-host']).toBe('ai.corp.example.com');
+    expect(headers['x-forwarded-proto']).toBe('https');
+  });
+
+  it('omits x-forwarded-host when neither x-forwarded-host nor Host is present', () => {
+    const headers = buildForwardedHeaders(makeReq({}, false), 19000);
+    expect(headers['x-forwarded-host']).toBeUndefined();
+    expect(headers['x-forwarded-proto']).toBe('http');
   });
 });

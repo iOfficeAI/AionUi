@@ -9,8 +9,8 @@ import { removeImageGenerationEnvKeys, resolveImageGenerationMcpEnv } from '@/co
 import { mcpService } from '@/common/adapter/ipcBridge';
 import { type IMcpServer, BUILTIN_IMAGE_GEN_ID, BUILTIN_IMAGE_GEN_NAME } from '@/common/config/storage';
 import { isImageGenSupported } from '@/common/utils/imageModelAllowlist';
-import { Divider, Form, Tooltip, Message, Modal, Switch } from '@arco-design/web-react';
-import { Help } from '@icon-park/react';
+import { Divider, Form, Tooltip, Message, Modal, Switch, Tag } from '@arco-design/web-react';
+import { Help, LoadingOne } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useConfigModelListWithImage from '@/renderer/hooks/agent/useConfigModelListWithImage';
@@ -48,12 +48,24 @@ const ModalMcpManagementSection: React.FC<{
   message: MessageInstance;
   mcpServers: IMcpServer[];
   extensionMcpServers: IMcpServer[];
+  isManagedOnly?: boolean;
   setMcpServers: React.Dispatch<React.SetStateAction<IMcpServer[]>>;
   saveMcpServers: (serversOrUpdater: IMcpServer[] | ((prev: IMcpServer[]) => IMcpServer[])) => Promise<void>;
   isPageMode?: boolean;
-}> = ({ message, mcpServers, extensionMcpServers, setMcpServers, saveMcpServers, isPageMode }) => {
+}> = ({ message, mcpServers, extensionMcpServers, isManagedOnly, setMcpServers, saveMcpServers, isPageMode }) => {
   const { t } = useTranslation();
-  const { oauthStatus, loggingIn, checkOAuthStatus, markLoginRequired, clearLoginRequired, login } = useMcpOAuth();
+  const {
+    oauthStatus,
+    loggingIn,
+    loggingOut = {},
+    isRuntimeReloading = false,
+    checkOAuthStatus,
+    cancelLogin,
+    markLoginRequired,
+    clearLoginRequired,
+    login,
+    logout,
+  } = useMcpOAuth();
   const visibleMcpServers = useMemo(
     () => mcpServers.filter((server) => !isBuiltinImageGenServer(server)),
     [mcpServers]
@@ -91,12 +103,20 @@ const ModalMcpManagementSection: React.FC<{
     hideDeleteConfirm,
     toggleServerCollapse,
   } = useMcpModal();
-  const { handleAddMcpServer, handleBatchImportMcpServers, handleEditMcpServer, handleDeleteMcpServer } =
-    useMcpServerCRUD(saveMcpServers);
+  const {
+    handleAddMcpServer,
+    handleBatchImportMcpServers,
+    handleEditMcpServer,
+    handleDeleteMcpServer,
+    handleToggleMcpServer,
+  } = useMcpServerCRUD(saveMcpServers);
 
   const handleOAuthLogin = useCallback(
     async (server: IMcpServer) => {
       const result = await login(server);
+      if (result.cancelled) {
+        return;
+      }
 
       if (result.success) {
         message.success(`${server.name}: ${t('settings.mcpOAuthLoginSuccess') || 'Login successful'}`);
@@ -106,6 +126,18 @@ const ModalMcpManagementSection: React.FC<{
       }
     },
     [login, message, t, handleTestMcpConnection]
+  );
+
+  const handleOAuthLogout = useCallback(
+    async (server: IMcpServer) => {
+      const result = await logout(server);
+      if (result.success) {
+        message.success(`${server.name}: ${t('settings.mcpOAuthLogoutSuccess')}`);
+      } else {
+        message.error(`${server.name}: ${result.error || t('settings.mcpOAuthLogoutFailed')}`);
+      }
+    },
+    [logout, message, t]
   );
 
   const wrappedHandleAddMcpServer = useCallback(
@@ -189,9 +221,26 @@ const ModalMcpManagementSection: React.FC<{
   return (
     <div className='flex flex-col gap-16px min-h-0'>
       <div className='flex gap-8px items-center justify-between'>
-        <div className='text-14px text-t-primary'>{t('settings.mcpSettings')}</div>
-        <div>{renderAddButton()}</div>
+        <div className='flex items-center gap-8px'>
+          <div className='text-14px text-t-primary'>{t('settings.mcpSettings')}</div>
+          {isManagedOnly && (
+            <Tag size='small' color='arcoblue'>
+              {t('settings.mcpManagedOnlyBadge')}
+            </Tag>
+          )}
+        </div>
+        {!isManagedOnly && <div>{renderAddButton()}</div>}
       </div>
+
+      {isRuntimeReloading && (
+        <div
+          className='px-12px py-8px rd-8px bg-fill-2 border border-border-2 flex items-center gap-8px text-12px text-t-secondary'
+          data-testid='mcp-runtime-reloading-banner'
+        >
+          <LoadingOne size='14' spin />
+          <span>{t('settings.mcpOAuthReloadingChat')}</span>
+        </div>
+      )}
 
       <div className='flex-1 min-h-0'>
         {visibleMcpServers.length === 0 && extensionMcpServers.length === 0 ? (
@@ -212,11 +261,16 @@ const ModalMcpManagementSection: React.FC<{
                   isTestingConnection={testingServers[server.id] || false}
                   oauthStatus={oauthStatus[server.id]}
                   isLoggingIn={loggingIn[server.id]}
+                  isLoggingOut={loggingOut[server.id]}
+                  isManagedOnly={isManagedOnly}
                   onToggleCollapse={() => toggleServerCollapse(server.id)}
                   onTestConnection={handleTestMcpConnection}
                   onEditServer={showEditMcpModal}
                   onDeleteServer={showDeleteConfirm}
                   onOAuthLogin={handleOAuthLogin}
+                  onOAuthLogout={handleOAuthLogout}
+                  onCancelOAuthLogin={cancelLogin}
+                  onToggleServer={handleToggleMcpServer}
                 />
               ))}
               {extensionMcpServers.map((server) => (
@@ -237,31 +291,35 @@ const ModalMcpManagementSection: React.FC<{
         )}
       </div>
 
-      <AddMcpServerModal
-        visible={showMcpModal}
-        server={editingMcpServer}
-        existingServerNames={mcpServers.map((server) => server.name)}
-        onCancel={hideMcpModal}
-        onSubmit={
-          editingMcpServer
-            ? (serverData) => wrappedHandleEditMcpServer(editingMcpServer, serverData)
-            : wrappedHandleAddMcpServer
-        }
-        onBatchImport={wrappedHandleBatchImportMcpServers}
-        importMode={importMode}
-      />
+      {!isManagedOnly && (
+        <>
+          <AddMcpServerModal
+            visible={showMcpModal}
+            server={editingMcpServer}
+            existingServerNames={mcpServers.map((server) => server.name)}
+            onCancel={hideMcpModal}
+            onSubmit={
+              editingMcpServer
+                ? (serverData) => wrappedHandleEditMcpServer(editingMcpServer, serverData)
+                : wrappedHandleAddMcpServer
+            }
+            onBatchImport={wrappedHandleBatchImportMcpServers}
+            importMode={importMode}
+          />
 
-      <Modal
-        title={t('settings.mcpDeleteServer')}
-        visible={deleteConfirmVisible}
-        onCancel={hideDeleteConfirm}
-        onOk={handleConfirmDelete}
-        okButtonProps={{ status: 'danger' }}
-        okText={t('common.confirm')}
-        cancelText={t('common.cancel')}
-      >
-        <p>{t('settings.mcpDeleteConfirm')}</p>
-      </Modal>
+          <Modal
+            title={t('settings.mcpDeleteServer')}
+            visible={deleteConfirmVisible}
+            onCancel={hideDeleteConfirm}
+            onOk={handleConfirmDelete}
+            okButtonProps={{ status: 'danger' }}
+            okText={t('common.confirm')}
+            cancelText={t('common.cancel')}
+          >
+            <p>{t('settings.mcpDeleteConfirm')}</p>
+          </Modal>
+        </>
+      )}
     </div>
   );
 };
@@ -275,7 +333,8 @@ const ToolsModalContent: React.FC = () => {
   const [imageGenerationModel, setImageGenerationModel] = useState<ImageGenerationModelSetting | undefined>();
   const [isUpdatingImageGeneration, setIsUpdatingImageGeneration] = useState(false);
   const { modelListWithImage: data } = useConfigModelListWithImage();
-  const { mcpServers, extensionMcpServers, saveMcpServers, setMcpServers, isMcpServersLoading } = useMcpServers();
+  const { mcpServers, extensionMcpServers, isManagedOnly, saveMcpServers, setMcpServers, isMcpServersLoading } =
+    useMcpServers();
   const builtinImageGenServer = useMemo(() => mcpServers.find(isBuiltinImageGenServer), [mcpServers]);
   const isImageGenerationServerLoading = isMcpServersLoading && !builtinImageGenServer;
 
@@ -501,6 +560,7 @@ const ToolsModalContent: React.FC = () => {
                   message={mcpMessage}
                   mcpServers={mcpServers}
                   extensionMcpServers={extensionMcpServers}
+                  isManagedOnly={isManagedOnly}
                   setMcpServers={setMcpServers}
                   saveMcpServers={saveMcpServers}
                   isPageMode={isPageMode}

@@ -209,6 +209,42 @@ describe('buildSpawnArgs', () => {
     expect(args).toContain('--recover-corrupted-database');
   });
 
+  it('forwards publicOrigin, mcpPolicy, and mcpCatalog flags when provided', () => {
+    const args = buildSpawnArgs({
+      port: 1,
+      dbPath: '/d',
+      local: false,
+      appVersion: '0.0.1',
+      isPackaged: true,
+      publicOrigin: 'https://ai.corp.example.com',
+      mcpPolicy: 'managed-only',
+      mcpCatalog: '/etc/aionui/mcp-catalog.json',
+    });
+
+    expect(args).toContain('--public-origin');
+    expect(args[args.indexOf('--public-origin') + 1]).toBe('https://ai.corp.example.com');
+    expect(args).toContain('--mcp-policy');
+    expect(args[args.indexOf('--mcp-policy') + 1]).toBe('managed-only');
+    expect(args).toContain('--mcp-catalog');
+    expect(args[args.indexOf('--mcp-catalog') + 1]).toBe('/etc/aionui/mcp-catalog.json');
+  });
+
+  it('omits publicOrigin, mcpPolicy, and mcpCatalog flags when blank or undefined', () => {
+    const args = buildSpawnArgs({
+      port: 1,
+      dbPath: '/d',
+      local: false,
+      appVersion: '0.0.1',
+      isPackaged: true,
+      publicOrigin: '   ',
+      mcpCatalog: '',
+    });
+
+    expect(args).not.toContain('--public-origin');
+    expect(args).not.toContain('--mcp-policy');
+    expect(args).not.toContain('--mcp-catalog');
+  });
+
   it('respects AIONUI_LOG_LEVEL override', () => {
     const prev = process.env.AIONUI_LOG_LEVEL;
     process.env.AIONUI_LOG_LEVEL = 'trace';

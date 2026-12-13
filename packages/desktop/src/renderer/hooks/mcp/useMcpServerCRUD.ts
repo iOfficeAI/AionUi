@@ -26,8 +26,13 @@ const replaceUserServer = (servers: IMcpServer[], nextServer: IMcpServer) => {
   return remainingServers;
 };
 
-const getMcpRequestErrorMessage = (error: unknown, fallback: string): string => {
-  if (isBackendHttpError(error) && error.backendMessage.trim()) return error.backendMessage;
+const getMcpRequestErrorMessage = (error: unknown, fallback: string, policyFallback?: string): string => {
+  if (isBackendHttpError(error)) {
+    if (error.status === 403 && policyFallback) {
+      return error.backendMessage.trim() || policyFallback;
+    }
+    if (error.backendMessage.trim()) return error.backendMessage;
+  }
   if (error instanceof Error && error.message.trim()) return error.message;
   if (typeof error === 'string' && error.trim()) return error;
   return fallback;
@@ -55,7 +60,9 @@ export const useMcpServerCRUD = (
         await saveMcpServers((prevServers) => replaceUserServer(prevServers, nextServer));
         return nextServer;
       } catch (error) {
-        Message.error(getMcpRequestErrorMessage(error, t('settings.mcpImportFailed')));
+        Message.error(
+          getMcpRequestErrorMessage(error, t('settings.mcpImportFailed'), t('settings.mcpPolicyForbidden'))
+        );
         return undefined;
       }
     },
@@ -95,7 +102,9 @@ export const useMcpServerCRUD = (
 
         return finalServers;
       } catch (error) {
-        Message.error(getMcpRequestErrorMessage(error, t('settings.mcpImportFailed')));
+        Message.error(
+          getMcpRequestErrorMessage(error, t('settings.mcpImportFailed'), t('settings.mcpPolicyForbidden'))
+        );
         return [];
       }
     },
@@ -129,7 +138,9 @@ export const useMcpServerCRUD = (
         Message.success(t('settings.mcpImportSuccess'));
         return nextServer;
       } catch (error) {
-        Message.error(getMcpRequestErrorMessage(error, t('settings.mcpImportFailed')));
+        Message.error(
+          getMcpRequestErrorMessage(error, t('settings.mcpImportFailed'), t('settings.mcpPolicyForbidden'))
+        );
         return undefined;
       }
     },
@@ -138,9 +149,31 @@ export const useMcpServerCRUD = (
 
   const handleDeleteMcpServer = useCallback(
     async (serverId: string) => {
-      await mcpService.deleteServer.invoke({ id: serverId });
-      await saveMcpServers((prevServers) => prevServers.filter((server) => server.id !== serverId));
-      Message.success(t('settings.mcpDeleted'));
+      try {
+        await mcpService.deleteServer.invoke({ id: serverId });
+        await saveMcpServers((prevServers) => prevServers.filter((server) => server.id !== serverId));
+        Message.success(t('settings.mcpDeleted'));
+      } catch (error) {
+        Message.error(getMcpRequestErrorMessage(error, t('settings.mcpDeleteError'), t('settings.mcpPolicyForbidden')));
+      }
+    },
+    [saveMcpServers, t]
+  );
+
+  const handleToggleMcpServer = useCallback(
+    async (serverId: string): Promise<IMcpServer | undefined> => {
+      try {
+        const updated = await mcpService.toggleServer.invoke({ id: serverId });
+        await saveMcpServers((prevServers) =>
+          prevServers.map((server) => (server.id === serverId ? mergeServerState(updated, server) : server))
+        );
+        return updated;
+      } catch (error) {
+        Message.error(
+          getMcpRequestErrorMessage(error, t('settings.mcpImportFailed'), t('settings.mcpPolicyForbidden'))
+        );
+        return undefined;
+      }
     },
     [saveMcpServers, t]
   );
@@ -150,5 +183,6 @@ export const useMcpServerCRUD = (
     handleBatchImportMcpServers,
     handleEditMcpServer,
     handleDeleteMcpServer,
+    handleToggleMcpServer,
   };
 };

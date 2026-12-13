@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ipcBridge } from '@/common';
-import type { IMcpServer } from '@/common/config/storage';
+import type { IMcpServer, McpPolicyMode } from '@/common/config/storage';
 import { ensureBackendMcpCatalog } from './catalog';
 
 /**
@@ -10,16 +10,19 @@ import { ensureBackendMcpCatalog } from './catalog';
 export const useMcpServers = () => {
   const [mcpServers, setMcpServers] = useState<IMcpServer[]>([]);
   const [extensionMcpServers, setExtensionMcpServers] = useState<IMcpServer[]>([]);
+  const [mcpPolicy, setMcpPolicy] = useState<McpPolicyMode>('standard');
   const [isMcpServersLoading, setIsMcpServersLoading] = useState(true);
 
   useEffect(() => {
     void ensureBackendMcpCatalog()
-      .then(({ allServers }) => {
+      .then(({ allServers, mcpPolicy: resolvedPolicy }) => {
         setMcpServers(allServers);
+        setMcpPolicy(resolvedPolicy ?? 'standard');
       })
       .catch((error) => {
         console.error('[useMcpServers] Failed to load MCP catalog:', error);
         setMcpServers([]);
+        setMcpPolicy('standard');
       })
       .finally(() => {
         setIsMcpServersLoading(false);
@@ -61,6 +64,8 @@ export const useMcpServers = () => {
 
   return {
     mcpServers,
+    mcpPolicy,
+    isManagedOnly: mcpPolicy === 'managed-only',
     isMcpServersLoading,
     allMcpServers: [...mcpServers, ...extensionMcpServers],
     extensionMcpServers,

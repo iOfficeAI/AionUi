@@ -28,6 +28,11 @@ export type BackendSystemDirs = {
 };
 
 /**
+ * Enterprise MCP server policy mode forwarded to aioncore.
+ */
+export type McpPolicyMode = 'standard' | 'managed-only';
+
+/**
  * Options for starting WebHost
  */
 export type WebHostOptions = {
@@ -38,6 +43,12 @@ export type WebHostOptions = {
   dataDir?: string;
   logDir?: string;
   dirs?: BackendSystemDirs;
+  /** External public origin (e.g. https://aionui.example.com) forwarded via --public-origin */
+  publicOrigin?: string;
+  /** MCP server policy mode forwarded via --mcp-policy */
+  mcpPolicy?: McpPolicyMode;
+  /** Path to managed MCP server catalog JSON forwarded via --mcp-catalog */
+  mcpCatalog?: string;
   backend: { kind: 'ownBackend'; resolveBackend: BackendBinaryResolver } | { kind: 'useExistingBackend'; port: number };
 };
 

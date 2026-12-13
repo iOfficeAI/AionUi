@@ -1,7 +1,7 @@
 import type { WebHostOptions, WebHostHandle } from './types.js';
 
-export type { AppMetadata, BackendBinaryResolver, WebHostOptions, WebHostHandle } from './types.js';
-export { startStaticServer, stopStaticServer } from './static-server.js';
+export type { AppMetadata, BackendBinaryResolver, McpPolicyMode, WebHostOptions, WebHostHandle } from './types.js';
+export { buildForwardedHeaders, startStaticServer, stopStaticServer } from './static-server.js';
 export type { StaticServerOptions, StaticServerHandle } from './static-server.js';
 
 // Backend launcher exports (M4)
@@ -37,6 +37,9 @@ export async function startWebHost(opts: WebHostOptions): Promise<WebHostHandle>
       dataDir: opts.dataDir,
       logDir: opts.logDir,
       dirs: opts.dirs,
+      publicOrigin: opts.publicOrigin,
+      mcpPolicy: opts.mcpPolicy,
+      mcpCatalog: opts.mcpCatalog,
     });
   } else {
     // useExistingBackend: create a fake handle
