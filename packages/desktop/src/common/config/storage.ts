@@ -623,6 +623,8 @@ export type IMcpServerTransport =
   | IMcpServerTransportHTTP
   | IMcpServerTransportStreamableHTTP;
 
+export type McpPolicyMode = 'standard' | 'managed-only';
+
 export interface IMcpServer {
   id: string;
   name: string;
@@ -637,6 +639,14 @@ export interface IMcpServer {
   original_json: string; // 存储原始JSON配置，用于编辑时的准确显示
   /** Built-in MCP server managed by AionUi (hide edit/delete in UI) */
   builtin?: boolean;
+  /** Enterprise catalog-managed server (read-only configuration, OAuth login/logout allowed) */
+  managed?: boolean;
+  /** Read-only catalog flag emitted by backend policy enforcement */
+  builtin_readonly?: boolean;
+  /** Optional declarative auth mode from managed MCP catalog */
+  auth_mode?: 'oauth2' | 'none';
+  /** Whether users can toggle this server in managed-only mode (defaults to true) */
+  allow_user_toggle?: boolean;
 }
 
 export type ISessionMcpServer = Pick<IMcpServer, 'id' | 'name' | 'transport'>;

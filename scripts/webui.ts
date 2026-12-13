@@ -17,6 +17,9 @@
  *   AIONUI_BACKEND_BIN    : absolute path to aioncore binary (else PATH lookup)
  *   AIONUI_BACKEND_BUNDLED_DIR : dir containing bundled-aioncore/<plat-arch>/binary
  *   AIONUI_OPEN_BROWSER   : "1"/"true" to force open, "0"/"false" to disable
+ *   AIONUI_PUBLIC_ORIGIN  : external public origin for OAuth callbacks (--public-origin)
+ *   AIONUI_MCP_POLICY     : "standard" | "managed-only" (--mcp-policy)
+ *   AIONUI_MCP_CATALOG    : path to managed MCP catalog JSON (--mcp-catalog)
  */
 
 import { execSync } from 'child_process';
@@ -25,6 +28,7 @@ import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { startWebHost } from '@aionui/web-host';
+import type { McpPolicyMode } from '@aionui/web-host';
 import { openBrowserUrl, shouldAutoOpenBrowser } from '../packages/web-cli/src/browser.js';
 
 // Aligned with packages/desktop/src/common/config/constants.ts WEBUI_DEFAULT_PORT.
@@ -110,6 +114,28 @@ function resolveAllowRemote(): boolean {
   const host = process.env.AIONUI_HOST?.trim();
   if (host && ['0.0.0.0', '::', '::0'].includes(host)) return true;
   return parseBoolean(process.env.AIONUI_ALLOW_REMOTE ?? process.env.AIONUI_REMOTE);
+}
+
+function resolvePublicOrigin(): string | undefined {
+  const raw = getFlag('--public-origin') ?? process.env.AIONUI_PUBLIC_ORIGIN;
+  const trimmed = raw?.trim();
+  return trimmed ? trimmed : undefined;
+}
+
+function resolveMcpPolicy(): McpPolicyMode | undefined {
+  const raw = getFlag('--mcp-policy') ?? process.env.AIONUI_MCP_POLICY;
+  const trimmed = raw?.trim();
+  if (!trimmed) return undefined;
+  if (trimmed === 'standard' || trimmed === 'managed-only') {
+    return trimmed;
+  }
+  throw new Error(`Invalid --mcp-policy value "${trimmed}" (expected "standard" or "managed-only")`);
+}
+
+function resolveMcpCatalog(): string | undefined {
+  const raw = getFlag('--mcp-catalog') ?? process.env.AIONUI_MCP_CATALOG;
+  const trimmed = raw?.trim();
+  return trimmed ? path.resolve(trimmed) : undefined;
 }
 
 function resolveStaticDir(): string {
@@ -204,6 +230,9 @@ async function main(): Promise<void> {
   runPackageIfNeeded();
   const port = resolvePort();
   const allowRemote = resolveAllowRemote();
+  const publicOrigin = resolvePublicOrigin();
+  const mcpPolicy = resolveMcpPolicy();
+  const mcpCatalog = resolveMcpCatalog();
   const autoOpenBrowser = shouldAutoOpenBrowser({
     allowRemote,
     env: process.env,
@@ -235,6 +264,9 @@ async function main(): Promise<void> {
     allowRemote,
     dataDir: workDir,
     logDir,
+    publicOrigin,
+    mcpPolicy,
+    mcpCatalog,
     // Surface the same work dir on /api/system/info so the browser UI shows
     // where standalone webui is actually persisting data. Without this the
     // backend inherits process.env and may report the parent shell's cwd.

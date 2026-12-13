@@ -1,5 +1,5 @@
-import { mcpService } from '@/common/adapter/ipcBridge';
-import type { IMcpServer, IMcpServerTransport, ISessionMcpServer } from '@/common/config/storage';
+import { mcpService, type McpServerCatalogEnvelope } from '@/common/adapter/ipcBridge';
+import type { IMcpServer, IMcpServerTransport, ISessionMcpServer, McpPolicyMode } from '@/common/config/storage';
 import { getClientBusinessSetting } from '@/renderer/services/clientBusinessSettings';
 
 type BackendMcpTransport = Exclude<IMcpServerTransport, { type: 'streamable_http' }>;
@@ -67,15 +67,62 @@ export const toSessionMcpServer = (server: Pick<IMcpServer, 'id' | 'name' | 'tra
   transport: server.transport,
 });
 
+const parseMcpPolicyMode = (value: unknown): McpPolicyMode | undefined => {
+  if (value === 'standard' || value === 'managed-only') {
+    return value;
+  }
+  return undefined;
+};
+
+/**
+ * Normalize `/api/mcp/servers` responses from both legacy array payloads and
+ * policy-aware `{ servers, mcpPolicy }` envelopes.
+ */
+export const normalizeMcpCatalogResponse = (
+  raw: IMcpServer[] | McpServerCatalogEnvelope | null | undefined
+): { servers: IMcpServer[]; mcpPolicy?: McpPolicyMode } => {
+  if (Array.isArray(raw)) {
+    return { servers: raw };
+  }
+  if (raw && typeof raw === 'object') {
+    const servers = Array.isArray(raw.servers) ? raw.servers : [];
+    const mcpPolicy = parseMcpPolicyMode(raw.mcpPolicy ?? raw.mcp_policy);
+    return { servers, mcpPolicy };
+  }
+  return { servers: [] };
+};
+
+export const isMcpServerReadOnly = (server: IMcpServer, mcpPolicy: McpPolicyMode = 'standard'): boolean =>
+  mcpPolicy === 'managed-only' ||
+  server.builtin === true ||
+  server.managed === true ||
+  server.builtin_readonly === true;
+
 export const ensureBackendMcpCatalog = async (): Promise<{
   userServers: IMcpServer[];
   builtinServers: IMcpServer[];
   allServers: IMcpServer[];
+  mcpPolicy: McpPolicyMode;
 }> => {
   const localServers = ((await getClientBusinessSetting('mcp.config').catch((): IMcpServer[] => [])) ||
     []) as IMcpServer[];
   const builtinServers = dedupeServers(localServers.filter(isBuiltinServer));
-  const userServers = dedupeServers(await mcpService.listServers.invoke());
+
+  const rawCatalog = mcpService.listServersWithMeta
+    ? await mcpService.listServersWithMeta.invoke()
+    : await mcpService.listServers.invoke();
+  const normalized = normalizeMcpCatalogResponse(rawCatalog);
+  const userServers = dedupeServers(normalized.servers);
+
+  let mcpPolicy: McpPolicyMode | undefined = normalized.mcpPolicy;
+  if (!mcpPolicy && mcpService.getConfig) {
+    try {
+      const config = await mcpService.getConfig.invoke();
+      mcpPolicy = parseMcpPolicyMode(config?.mcpPolicy ?? config?.mcp_policy);
+    } catch {
+      // Legacy backends without /api/config default to standard policy.
+    }
+  }
 
   const allServers = dedupeServers([...userServers, ...builtinServers]);
 
@@ -83,5 +130,6 @@ export const ensureBackendMcpCatalog = async (): Promise<{
     userServers,
     builtinServers,
     allServers,
+    mcpPolicy: mcpPolicy ?? 'standard',
   };
 };

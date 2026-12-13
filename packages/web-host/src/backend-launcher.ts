@@ -12,7 +12,7 @@ import { type ChildProcess, spawn } from 'node:child_process';
 import { mkdirSync, statSync } from 'node:fs';
 import { connect, createServer, type Socket } from 'node:net';
 import { cleanupRegisteredAgentProcesses } from './agent-process-registry.js';
-import type { AppMetadata, BackendBinaryResolver } from './types.js';
+import type { AppMetadata, BackendBinaryResolver, McpPolicyMode } from './types.js';
 
 type BackendStatus = 'stopped' | 'starting' | 'running' | 'error';
 type BackendStartupStage =
@@ -71,10 +71,16 @@ type SpawnConfig = {
   appVersion: string;
   isPackaged: boolean;
   recoverCorruptedDatabase?: boolean;
+  publicOrigin?: string;
+  mcpPolicy?: McpPolicyMode;
+  mcpCatalog?: string;
 };
 
 export type BackendLaunchFlags = {
   recoverCorruptedDatabase?: boolean;
+  publicOrigin?: string;
+  mcpPolicy?: McpPolicyMode;
+  mcpCatalog?: string;
 };
 
 export type BackendDirConfig = {
@@ -95,6 +101,9 @@ export type BackendLaunchOptions = {
    * process.env and will likely report wrong/empty dirs.
    */
   dirs?: BackendDirConfig;
+  publicOrigin?: string;
+  mcpPolicy?: McpPolicyMode;
+  mcpCatalog?: string;
 };
 
 export type BackendHandle = {
@@ -212,6 +221,11 @@ export function buildSpawnArgs(config: SpawnConfig): string[] {
   if (config.workDir) args.push('--work-dir', config.workDir);
   if (config.local) args.push('--local');
   if (config.recoverCorruptedDatabase) args.push('--recover-corrupted-database');
+  const publicOrigin = config.publicOrigin?.trim();
+  if (publicOrigin) args.push('--public-origin', publicOrigin);
+  if (config.mcpPolicy) args.push('--mcp-policy', config.mcpPolicy);
+  const mcpCatalog = config.mcpCatalog?.trim();
+  if (mcpCatalog) args.push('--mcp-catalog', mcpCatalog);
   return args;
 }
 
@@ -520,6 +534,7 @@ export class BackendLifecycleManager {
   private _lastLogDir?: string;
   private _lastDirs?: BackendDirConfig;
   private _lastOptions?: BackendStartOptions;
+  private _lastPersistentFlags?: Omit<BackendLaunchFlags, 'recoverCorruptedDatabase'>;
   private restartCount = 0;
   private restartWindowStart = 0;
   private readonly maxRestarts = 3;
@@ -614,6 +629,11 @@ export class BackendLifecycleManager {
     this._lastLogDir = logDir;
     this._lastDirs = dirs;
     this._lastOptions = options;
+    this._lastPersistentFlags = {
+      publicOrigin: launchFlags.publicOrigin,
+      mcpPolicy: launchFlags.mcpPolicy,
+      mcpCatalog: launchFlags.mcpCatalog,
+    };
     let stdoutTail = '';
     let stderrTail = '';
     let startupSettled = false;
@@ -672,6 +692,9 @@ export class BackendLifecycleManager {
       appVersion,
       isPackaged: this.appMeta.isPackaged,
       recoverCorruptedDatabase: launchFlags.recoverCorruptedDatabase === true,
+      publicOrigin: launchFlags.publicOrigin,
+      mcpPolicy: launchFlags.mcpPolicy,
+      mcpCatalog: launchFlags.mcpCatalog,
     });
     console.log(`[aioncore] starting: ${binaryPath} ${args.join(' ')}`);
 
@@ -1050,7 +1073,14 @@ export class BackendLifecycleManager {
     setTimeout(() => {
       if (this._status === 'stopped') return;
       this._status = 'starting';
-      this.start(this._lastDbPath, this._lastLogDir, this._lastDirs, this._lastOptions, this._port)
+      this.start(
+        this._lastDbPath,
+        this._lastLogDir,
+        this._lastDirs,
+        this._lastOptions,
+        this._port,
+        this._lastPersistentFlags
+      )
         .then(async (port) => {
           if (this._status === 'running') {
             await this._lastOptions?.onReady?.(port);
@@ -1081,7 +1111,11 @@ export async function startBackend(opts: BackendLaunchOptions): Promise<BackendH
   if (!dataDir) {
     throw new Error('startBackend: dataDir is required');
   }
-  const port = await manager.start(dataDir, opts.logDir, opts.dirs);
+  const port = await manager.start(dataDir, opts.logDir, opts.dirs, undefined, opts.port, {
+    publicOrigin: opts.publicOrigin,
+    mcpPolicy: opts.mcpPolicy,
+    mcpCatalog: opts.mcpCatalog,
+  });
   return {
     port,
     stop: () => manager.stop(),

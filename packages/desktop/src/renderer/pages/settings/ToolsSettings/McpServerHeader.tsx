@@ -1,6 +1,17 @@
 import type { IMcpServer } from '@/common/config/storage';
-import { Button, Dropdown, Menu, Popover, Tooltip } from '@arco-design/web-react';
-import { Check, CloseSmall, Info, LoadingOne, Refresh, Write, DeleteFour, SettingOne, Login } from '@icon-park/react';
+import { Button, Dropdown, Menu, Popover, Switch, Tag, Tooltip } from '@arco-design/web-react';
+import {
+  Check,
+  CloseSmall,
+  Info,
+  LoadingOne,
+  Refresh,
+  Write,
+  DeleteFour,
+  SettingOne,
+  Login,
+  Logout,
+} from '@icon-park/react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { McpOAuthStatus } from '@/renderer/hooks/mcp/useMcpOAuth';
@@ -8,25 +19,30 @@ import FeedbackButton from '@/renderer/components/base/FeedbackButton';
 import { iconColors } from '@/renderer/styles/colors';
 import { formatDateTime } from '@/renderer/services/i18n/format';
 
-interface McpServerHeaderProps {
+type McpServerHeaderProps = {
   server: IMcpServer;
   isTestingConnection: boolean;
   oauthStatus?: McpOAuthStatus;
   isLoggingIn?: boolean;
-  /** Extension-contributed servers are read-only */
+  isLoggingOut?: boolean;
+  /** Extension-contributed servers are completely read-only */
   isReadOnly?: boolean;
+  /** Enterprise managed-only policy: hide edit/delete while allowing auth and toggles */
+  isManagedOnly?: boolean;
   onTestConnection: (server: IMcpServer) => void;
   onEditServer: (server: IMcpServer) => void;
   onDeleteServer: (serverId: string) => void;
   onOAuthLogin?: (server: IMcpServer) => void;
-}
+  onOAuthLogout?: (server: IMcpServer) => void;
+  onToggleServer?: (serverId: string) => void;
+};
 
 const getStatusIcon = (
   last_test_status?: IMcpServer['last_test_status'],
   oauthStatus?: McpOAuthStatus,
   isTestingConnection?: boolean
 ) => {
-  if (isTestingConnection || last_test_status === 'testing' || oauthStatus?.isChecking) {
+  if (isTestingConnection || last_test_status === 'testing' || oauthStatus?.isChecking || oauthStatus?.isReloading) {
     return <LoadingOne fill={iconColors.primary} className='h-[24px]' />;
   }
 
@@ -34,7 +50,7 @@ const getStatusIcon = (
     return <CloseSmall fill={iconColors.danger} className='h-[24px]' />;
   }
 
-  if (oauthStatus?.needsLogin) {
+  if (oauthStatus?.needsLogin || oauthStatus?.needsReauth) {
     return <span className='text-orange-500 text-xl font-bold leading-none'>△</span>;
   }
 
@@ -111,6 +127,10 @@ const getStatusText = (
   isTestingConnection?: boolean,
   t?: (key: string, options?: Record<string, unknown>) => string
 ) => {
+  if (oauthStatus?.isReloading) {
+    return t?.('settings.mcpOAuthReloadingChat') || 'Reloading chat…';
+  }
+
   if (isTestingConnection || last_test_status === 'testing' || oauthStatus?.isChecking) {
     return t?.('settings.mcpTesting') || 'testing';
   }
@@ -124,6 +144,10 @@ const getStatusText = (
       );
     }
     return t?.('settings.mcpCheckFailedSimple') || 'Failed';
+  }
+
+  if (oauthStatus?.needsReauth) {
+    return t?.('settings.mcpOAuthNeedsReconnect') || 'Needs reconnect';
   }
 
   if (oauthStatus?.needsLogin) {
@@ -149,16 +173,32 @@ const McpServerHeader: React.FC<McpServerHeaderProps> = ({
   isTestingConnection,
   oauthStatus,
   isLoggingIn,
+  isLoggingOut,
   isReadOnly,
+  isManagedOnly,
   onTestConnection,
   onEditServer,
   onDeleteServer,
   onOAuthLogin,
+  onOAuthLogout,
+  onToggleServer,
 }) => {
   const { t, i18n } = useTranslation();
 
   const oauthCapable = supportsOAuth(server);
-  const needsLogin = oauthCapable && oauthStatus?.needsLogin;
+  const isAuthenticated = Boolean(oauthCapable && oauthStatus?.isAuthenticated && !oauthStatus?.needsReauth);
+  const needsReconnect = Boolean(oauthCapable && oauthStatus?.needsReauth);
+  const needsLogin = Boolean(
+    oauthCapable && !isAuthenticated && (oauthStatus?.needsLogin || needsReconnect || server.auth_mode === 'oauth2')
+  );
+  const isReloading = Boolean(oauthStatus?.isReloading);
+  const isConfigLocked = Boolean(
+    isReadOnly || isManagedOnly || server.builtin || server.managed || server.builtin_readonly
+  );
+  const canToggle = Boolean(
+    !isReadOnly && (isManagedOnly || server.managed) && server.allow_user_toggle !== false && onToggleServer
+  );
+
   const statusText = getStatusText(server, server.last_test_status, oauthStatus, isTestingConnection, t);
   const statusIcon = getStatusIcon(server.last_test_status, oauthStatus, isTestingConnection);
   const statusPopoverContent = getStatusPopoverContent(server, i18n.language, t);
@@ -166,8 +206,8 @@ const McpServerHeader: React.FC<McpServerHeaderProps> = ({
   const isError = server.last_test_status === 'error';
 
   return (
-    <div className='flex items-center justify-between group'>
-      <div className='flex items-center gap-2'>
+    <div className='flex items-center justify-between gap-2 group'>
+      <div className='flex items-center gap-2 flex-wrap'>
         <span>{server.name}</span>
         {statusPopoverContent ? (
           <Popover content={statusPopoverContent} trigger='hover' position='top'>
@@ -178,17 +218,49 @@ const McpServerHeader: React.FC<McpServerHeaderProps> = ({
             <span className='flex items-center cursor-default'>{statusIcon}</span>
           </Tooltip>
         )}
+        {isReloading && (
+          <Tag size='small' color='arcoblue'>
+            {t('settings.mcpOAuthReloadingChat')}
+          </Tag>
+        )}
+        {!isReloading && needsReconnect && (
+          <Tag size='small' color='orangered'>
+            {t('settings.mcpOAuthNeedsReconnect')}
+          </Tag>
+        )}
+        {!isReloading && isAuthenticated && (
+          <Tag size='small' color='green'>
+            {t('settings.mcpOAuthConnected')}
+          </Tag>
+        )}
         {isError && <FeedbackButton module='mcp-tools' />}
         {!isReadOnly && needsLogin && onOAuthLogin && (
           <Button
             size='mini'
             type='primary'
             icon={<Login size={'14'} />}
-            title={t('settings.mcpLogin') || 'Login'}
+            title={needsReconnect ? t('settings.mcpOAuthReconnect') : t('settings.mcpLogin')}
             loading={isLoggingIn}
-            onClick={() => onOAuthLogin(server)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onOAuthLogin(server);
+            }}
           >
-            {t('settings.mcpLogin') || 'Login'}
+            {needsReconnect ? t('settings.mcpOAuthReconnect') : t('settings.mcpLogin')}
+          </Button>
+        )}
+        {!isReadOnly && isAuthenticated && onOAuthLogout && (
+          <Button
+            size='mini'
+            icon={<Logout size={'14'} />}
+            title={t('settings.mcpOAuthDisconnect')}
+            loading={isLoggingOut}
+            onClick={(e) => {
+              e.stopPropagation();
+              onOAuthLogout(server);
+            }}
+          >
+            {t('settings.mcpOAuthDisconnect')}
           </Button>
         )}
         {!isReadOnly && !needsLogin && (
@@ -197,13 +269,17 @@ const McpServerHeader: React.FC<McpServerHeaderProps> = ({
             icon={<Refresh size={'14'} />}
             title={t('settings.mcpTestConnection')}
             loading={isTestingConnection}
-            onClick={() => onTestConnection(server)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onTestConnection(server);
+            }}
           />
         )}
       </div>
-      {!isReadOnly && (
-        <div className='flex items-center gap-2 invisible group-hover:visible' onClick={(e) => e.stopPropagation()}>
-          {!server.builtin && (
+      <div className='flex items-center gap-2' onClick={(e) => e.stopPropagation()}>
+        {canToggle && <Switch size='small' checked={server.enabled} onChange={() => onToggleServer?.(server.id)} />}
+        {!isConfigLocked && (
+          <div className='flex items-center gap-2 invisible group-hover:visible'>
             <Dropdown
               trigger='hover'
               droplist={
@@ -225,9 +301,9 @@ const McpServerHeader: React.FC<McpServerHeaderProps> = ({
             >
               <Button size='mini' icon={<SettingOne size={'14'} />} />
             </Dropdown>
-          )}
-        </div>
-      )}
+          </div>
+        )}
+      </div>
     </div>
   );
 };
