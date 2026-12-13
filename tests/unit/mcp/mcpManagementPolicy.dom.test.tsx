@@ -24,6 +24,7 @@ const mockState = vi.hoisted(() => ({
   copyText: vi.fn(),
   messageSuccess: vi.fn(),
   messageError: vi.fn(),
+  arcoMessageError: vi.fn(),
 }));
 
 vi.mock('react-i18next', () => ({
@@ -187,7 +188,7 @@ vi.mock('@arco-design/web-react', () => {
   const Popover = ({ children }: { children?: React.ReactNode }) => <>{children}</>;
   const Message = {
     success: vi.fn(),
-    error: vi.fn(),
+    error: (...args: unknown[]) => mockState.arcoMessageError(...args),
   };
   const Collapse = Object.assign(({ children }: { children?: React.ReactNode }) => <div>{children}</div>, {
     Item: ({ header, children }: { header?: React.ReactNode; children?: React.ReactNode }) => (
@@ -335,5 +336,56 @@ describe('McpManagement policy gating and OAuth UI', () => {
     fireEvent.click(screen.getByText('settings.mcpOAuthDisconnect'));
 
     await waitFor(() => expect(mockState.messageError).toHaveBeenCalledWith('Atlassian Rovo: token revoke failed'));
+  });
+
+  it('shows success toast on Disconnect and renders Reconnect state when needsReauth is true', async () => {
+    mockState.isManagedOnly = true;
+    mockState.oauthStatus = {
+      [managedOAuthServer.id]: {
+        isChecking: false,
+        needsLogin: true,
+        needsReauth: true,
+        isAuthenticated: false,
+      },
+    };
+
+    const { rerender } = render(<McpManagement message={messageApi} />);
+    expect(screen.getByText('settings.mcpOAuthNeedsReconnect')).toBeTruthy();
+
+    fireEvent.click(screen.getByText('settings.mcpOAuthReconnect'));
+    await waitFor(() => expect(mockState.login).toHaveBeenCalledWith(managedOAuthServer));
+
+    mockState.oauthStatus = {
+      [managedOAuthServer.id]: {
+        isChecking: false,
+        needsLogin: false,
+        isAuthenticated: true,
+      },
+    };
+    rerender(<McpManagement message={messageApi} />);
+    fireEvent.click(screen.getByText('settings.mcpOAuthDisconnect'));
+
+    await waitFor(() =>
+      expect(mockState.messageSuccess).toHaveBeenCalledWith('Atlassian Rovo: settings.mcpOAuthLogoutSuccess')
+    );
+  });
+
+  it('shows copy error feedback when copying the pending authorization URL fails', async () => {
+    mockState.copyText.mockRejectedValueOnce(new Error('clipboard unavailable'));
+    mockState.oauthStatus = {
+      [managedOAuthServer.id]: {
+        isChecking: false,
+        needsLogin: true,
+        isAuthenticated: false,
+        pendingAuthorizeUrl: 'https://auth.atlassian.com/authorize?state=copy-fail',
+        popupBlocked: false,
+      },
+    };
+
+    render(<McpManagement message={messageApi} />);
+    expect(screen.getByText('settings.mcpOAuthWaitingForCallback')).toBeTruthy();
+
+    fireEvent.click(screen.getByText('common.copy'));
+    await waitFor(() => expect(mockState.arcoMessageError).toHaveBeenCalledWith('common.copyFailed'));
   });
 });

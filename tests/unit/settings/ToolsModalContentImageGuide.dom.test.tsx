@@ -12,6 +12,8 @@ import { SettingsTabNavigateProvider } from '@/renderer/components/settings/Sett
 const hooks = vi.hoisted(() => ({
   modelListWithImage: [] as unknown[],
   mcpServers: [] as unknown[],
+  isManagedOnly: false,
+  isRuntimeReloading: false,
   getClientBusinessSetting: vi.fn(() => Promise.resolve(undefined)),
 }));
 
@@ -48,6 +50,8 @@ vi.mock('@/renderer/hooks/mcp', () => ({
   useMcpServers: () => ({
     mcpServers: hooks.mcpServers,
     extensionMcpServers: [],
+    mcpPolicy: hooks.isManagedOnly ? 'managed-only' : 'standard',
+    isManagedOnly: hooks.isManagedOnly,
     saveMcpServers: vi.fn(() => Promise.resolve()),
     setMcpServers: vi.fn(),
     isMcpServersLoading: false,
@@ -75,10 +79,14 @@ vi.mock('@/renderer/hooks/mcp', () => ({
   useMcpOAuth: () => ({
     oauthStatus: {},
     loggingIn: {},
+    loggingOut: {},
+    isRuntimeReloading: hooks.isRuntimeReloading,
     checkOAuthStatus: vi.fn(),
+    cancelLogin: vi.fn(),
     markLoginRequired: vi.fn(),
     clearLoginRequired: vi.fn(),
     login: vi.fn(),
+    logout: vi.fn(),
   }),
   useMountedMessage: (m: unknown) => m,
 }));
@@ -99,6 +107,8 @@ describe('ToolsModalContent image model guide', () => {
   beforeEach(() => {
     hooks.modelListWithImage = [];
     hooks.mcpServers = [];
+    hooks.isManagedOnly = false;
+    hooks.isRuntimeReloading = false;
     hooks.getClientBusinessSetting.mockClear();
     Object.defineProperty(window, 'matchMedia', {
       writable: true,
@@ -144,5 +154,20 @@ describe('ToolsModalContent image model guide', () => {
       (a) => a.textContent === 'settings.goToModelSettings'
     );
     expect(links).toHaveLength(0);
+  });
+
+  it('shows the managed-only badge and hides the add button when MCP policy is managed-only', async () => {
+    hooks.isManagedOnly = true;
+    render(<ToolsModalContent />);
+
+    expect(await screen.findByText('settings.mcpManagedOnlyBadge')).toBeTruthy();
+    expect(screen.queryByText('settings.mcpAddServer')).toBeNull();
+  });
+
+  it('shows the live runtime-reloading banner when MCP runtime reload is active', async () => {
+    hooks.isRuntimeReloading = true;
+    render(<ToolsModalContent />);
+
+    expect(await screen.findByTestId('mcp-runtime-reloading-banner')).toBeTruthy();
   });
 });

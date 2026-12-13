@@ -277,9 +277,37 @@ describe('useMcpOAuth web-first OAuth flow', () => {
     expect(window.open).not.toHaveBeenCalled();
     expect(stdioOutcome.success).toBe(false);
   });
+
+  it('opens authorizeUrl via openExternalUrl in Electron desktop mode and surfaces backend error responses', async () => {
+    vi.useFakeTimers();
+    isElectronDesktopMock.mockReturnValue(true);
+    mcpServiceMock.loginMcpOAuth.invoke.mockResolvedValueOnce({
+      success: true,
+      authorizeUrl: 'https://auth.atlassian.com/authorize?state=desktop',
+      expiresAt: new Date(Date.now() + 60_000).toISOString(),
+    });
+    mcpServiceMock.checkOAuthStatus.invoke.mockResolvedValueOnce({ authenticated: true, restarting: false });
+
+    const { result } = renderHook(() => useMcpOAuth());
+
+    let desktopPromise!: Promise<{ success: boolean }>;
+    act(() => {
+      desktopPromise = result.current.login(httpServer);
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1_600);
+    });
+
+    expect(await desktopPromise).toMatchObject({ success: true });
+    expect(openExternalUrlMock).toHaveBeenCalledWith('https://auth.atlassian.com/authorize?state=desktop');
+
+    mcpServiceMock.loginMcpOAuth.invoke.mockResolvedValueOnce({ success: false, error: 'OAuth disabled' });
+    const failedOutcome = await act(async () => result.current.login(httpServer));
+    expect(failedOutcome).toEqual({ success: false, error: 'OAuth disabled' });
+  });
 });
 
-describe('useMcpOAuth logout and live reload state', () => {
+describe('useMcpOAuth status checks, logout, and live reload state', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     reloadStartListeners.clear();
@@ -287,7 +315,43 @@ describe('useMcpOAuth logout and live reload state', () => {
     stateChangedListeners.clear();
   });
 
-  it('clears authentication state on logout and surfaces backend failure when logout rejects', async () => {
+  it('updates authenticated, needsReauth, and reloading status from checkOAuthStatus and handles errors', async () => {
+    mcpServiceMock.checkOAuthStatus.invoke.mockResolvedValueOnce({
+      authenticated: false,
+      needsReauth: true,
+      restarting: true,
+    });
+
+    const { result } = renderHook(() => useMcpOAuth());
+    await act(async () => result.current.checkOAuthStatus(httpServer));
+
+    expect(result.current.oauthStatus[httpServer.id]).toMatchObject({
+      isChecking: false,
+      isAuthenticated: false,
+      needsReauth: true,
+      isReloading: true,
+    });
+
+    mcpServiceMock.checkOAuthStatus.invoke.mockRejectedValueOnce(new Error('status failed'));
+    await act(async () => result.current.checkOAuthStatus(httpServer));
+    expect(result.current.oauthStatus[httpServer.id]?.error).toBe('status failed');
+  });
+
+  it('checks only HTTP/SSE servers in checkMultipleServers and supports manual login-required markers', async () => {
+    mcpServiceMock.checkOAuthStatus.invoke.mockResolvedValueOnce({ authenticated: true });
+    const { result } = renderHook(() => useMcpOAuth());
+
+    await act(async () => result.current.checkMultipleServers([httpServer, stdioServer]));
+    expect(mcpServiceMock.checkOAuthStatus.invoke).toHaveBeenCalledTimes(1);
+
+    act(() => result.current.markLoginRequired(httpServer.id));
+    expect(result.current.oauthStatus[httpServer.id]?.needsLogin).toBe(true);
+
+    act(() => result.current.clearLoginRequired(httpServer.id));
+    expect(result.current.oauthStatus[httpServer.id]?.isAuthenticated).toBe(true);
+  });
+
+  it('clears authentication state on logout, rejects stdio servers, and surfaces backend failures', async () => {
     mcpServiceMock.logoutMcpOAuth.invoke.mockResolvedValueOnce({ success: true });
     const { result } = renderHook(() => useMcpOAuth());
 
@@ -295,12 +359,15 @@ describe('useMcpOAuth logout and live reload state', () => {
     expect(ok).toEqual({ success: true });
     expect(result.current.oauthStatus[httpServer.id]?.needsLogin).toBe(true);
 
+    const stdioResult = await act(async () => result.current.logout(stdioServer));
+    expect(stdioResult.success).toBe(false);
+
     mcpServiceMock.logoutMcpOAuth.invoke.mockRejectedValueOnce(new Error('network error'));
     const failed = await act(async () => result.current.logout(httpServer));
     expect(failed).toEqual({ success: false, error: 'network error' });
   });
 
-  it('tracks runtimeReloading and runtimeReloaded WebSocket events', () => {
+  it('tracks runtimeReloading, broadcast runtimeReloaded, and stateChanged WebSocket events', () => {
     const { result } = renderHook(() => useMcpOAuth());
 
     act(() => {
@@ -308,17 +375,32 @@ describe('useMcpOAuth logout and live reload state', () => {
         listener({ server_id: httpServer.id });
       }
     });
-
     expect(result.current.isRuntimeReloading).toBe(true);
     expect(result.current.oauthStatus[httpServer.id]?.isReloading).toBe(true);
 
     act(() => {
       for (const listener of reloadDoneListeners) {
-        listener({ server_id: httpServer.id });
+        listener({});
       }
     });
-
     expect(result.current.isRuntimeReloading).toBe(false);
     expect(result.current.oauthStatus[httpServer.id]?.isReloading).toBe(false);
+
+    act(() => {
+      for (const listener of stateChangedListeners) {
+        listener({ server_id: httpServer.id, status: 'needs_reauth' });
+      }
+    });
+    expect(result.current.oauthStatus[httpServer.id]).toMatchObject({
+      needsReauth: true,
+      isAuthenticated: false,
+    });
+
+    act(() => {
+      for (const listener of stateChangedListeners) {
+        listener({ server_id: httpServer.id, status: 'connected' });
+      }
+    });
+    expect(result.current.oauthStatus[httpServer.id]?.isAuthenticated).toBe(true);
   });
 });
