@@ -843,7 +843,44 @@ function fromBackendFileMetadata(raw: RawFileMetadata): IFileMetadata {
   };
 }
 
+export function resolveSkillLink(current: string, href: string): string | null {
+  let link: string;
+  try {
+    link = decodeURIComponent(href.split(/[?#]/)[0]);
+  } catch {
+    return null;
+  }
+  if (!/\.md$/i.test(link) || link.startsWith('/') || link.includes('\0') || /[\\:]/.test(link)) return null;
+  const parts = current.split('/').slice(0, -1);
+  for (const part of link.split('/')) {
+    if (part === '..') {
+      if (!parts.pop()) return null;
+    } else if (part && part !== '.') parts.push(part);
+  }
+  return parts.join('/');
+}
+
+export async function readSkillPreview(skillPath: string) {
+  const content = await fs.readProjectMarkdown.invoke(skillPath);
+  return { content, metadata: { skillPath, file_name: skillPath.split('/').pop(), editable: false } };
+}
+
+export function skillBreadcrumbs(path: string) {
+  const crumbs = [{ title: 'AGENTS.md', path: 'AGENTS.md' }];
+  if (path === 'AGENTS.md') return crumbs;
+  const parts = path.split('/');
+  const name = parts.pop()!;
+  const start = path.startsWith('agents/skills/') ? 2 : 0;
+  parts.forEach((title, i) => {
+    if (i >= start) crumbs.push({ title, path: parts.slice(0, i + 1).join('/') + '/INDEX.md' });
+  });
+  if (crumbs.at(-1)?.path !== path) crumbs.push({ title: name, path });
+  return crumbs;
+}
+
 export const fs = {
+  listProjectSkills: bridge.buildProvider<SkillFileNode[], void>('skills.project.list'),
+  readProjectMarkdown: bridge.buildProvider<string, string>('skills.project.read'),
   getFilesByDir: httpPost<Array<IDirOrFile>, { dir: string; root: string }>('/api/fs/dir'),
   // Reveal a project-scoped entry in the OS file manager (Finder/Explorer).
   // The backend resolves the pe-ref to an absolute path (resolve_reference) and

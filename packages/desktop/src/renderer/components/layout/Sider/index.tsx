@@ -1,4 +1,10 @@
 import classNames from 'classnames';
+import { Button, Message, Tree } from '@arco-design/web-react';
+import type { TreeProps } from '@arco-design/web-react';
+import { Down, Folder, Right, FileText } from '@icon-park/react';
+import { useTranslation } from 'react-i18next';
+import { ipcBridge } from '@/common';
+import { isElectronDesktop } from '@renderer/utils/platform';
 import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { usePreviewContext } from '@renderer/pages/conversation/Preview/context/PreviewContext';
@@ -14,6 +20,85 @@ import siderStyles from './Sider.module.css';
 
 const WorkspaceGroupedHistory = React.lazy(() => import('@renderer/pages/conversation/GroupedHistory'));
 const SettingsSider = React.lazy(() => import('@renderer/pages/settings/components/SettingsSider'));
+
+function skillNodes(files: ipcBridge.SkillFileNode[]): TreeProps['treeData'] {
+  return files.map(({ name, relativePath, type, children }) => ({
+    key: relativePath,
+    title: (
+      <span className='inline-flex items-center gap-8px max-w-full align-middle text-left text-t-primary' title={name}>
+        {type === 'directory' ? <Folder className='shrink-0' /> : <FileText className='shrink-0' />}
+        <span className='truncate'>{name}</span>
+      </span>
+    ),
+    isLeaf: type === 'file',
+    children: children && skillNodes(children),
+  }));
+}
+
+function SkillsSection() {
+  const { t } = useTranslation();
+  const { openPreview } = usePreviewContext();
+  const [expanded, setExpanded] = useState(false);
+  const [nodes, setNodes] = useState<TreeProps['treeData']>();
+
+  useEffect(() => {
+    if (!expanded) return;
+    let disposed = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const refresh = async () => {
+      try {
+        const files = await ipcBridge.fs.listProjectSkills.invoke();
+        if (!disposed) setNodes(skillNodes(files));
+      } catch {
+        if (!disposed) Message.error(t('fileSelection.webFsPicker.loadFailed'));
+        return;
+      }
+      if (!disposed) timer = setTimeout(refresh, 3000);
+    };
+    void refresh();
+    return () => {
+      disposed = true;
+      clearTimeout(timer);
+    };
+  }, [expanded, t]);
+
+  const Arrow = expanded ? Down : Right;
+  return (
+    <>
+      <Button
+        type='text'
+        aria-expanded={expanded}
+        onClick={() => setExpanded(!expanded)}
+        className='w-full !h-34px !flex !justify-start gap-8px !ps-10px !pe-8px !rd-8px !text-t-primary hover:!bg-fill-3'
+      >
+        <Folder size={16} className='size-22px flex items-center justify-center' />
+        <span className='text-14px font-[500]'>{t('common.skills')}</span>
+        <Arrow className='ms-auto' />
+      </Button>
+      {expanded &&
+        nodes &&
+        (nodes.length ? (
+          <Tree
+            blockNode
+            treeData={nodes}
+            actionOnClick={['select', 'expand']}
+            onSelect={(_, { node }) => {
+              if (!node.props.isLeaf) return;
+              const path = String(node.props.dataRef.key);
+              void ipcBridge
+                .readSkillPreview(path)
+                .then(({ content, metadata }) => {
+                  openPreview(content, 'markdown', metadata, { replace: true });
+                })
+                .catch(() => Message.error(t('common.failed')));
+            }}
+          />
+        ) : (
+          <div className='ps-10px text-t-secondary text-12px'>{t('fileSelection.webFsPicker.empty')}</div>
+        ))}
+    </>
+  );
+}
 
 interface SiderProps {
   onSessionClick?: () => void;
@@ -230,6 +315,7 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
                   {...workspaceHistoryProps}
                   afterPinnedContent={
                     <>
+                      {!collapsed && isElectronDesktop() && <SkillsSection />}
                       <TeamSiderSection
                         collapsed={collapsed}
                         pathname={pathname}

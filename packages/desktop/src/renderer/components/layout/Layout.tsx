@@ -173,6 +173,7 @@ const Layout: React.FC<{
   // never updated), which would leave the panel open.
   const {
     closePreview: closePreviewOnRouteChange,
+    activeTab: previewTab,
     isOpen: isPreviewOpen,
     isMaximized: isPreviewMaximized,
   } = usePreviewContext();
@@ -202,7 +203,10 @@ const Layout: React.FC<{
   // P4 (②B): hoist the preview region to the Layout host for project
   // conversations so it is structurally persistent (no remount on same-project
   // switches). ChatLayout renders chat only in that case (previewHosted).
-  const previewRegionActive = Boolean(currentProject) && !isMobile && isPreviewOpen;
+  const previewRegionActive =
+    (Boolean(currentProject) || (!workspaceAvailable && previewTab?.metadata && 'skillPath' in previewTab.metadata)) &&
+    !isMobile &&
+    isPreviewOpen;
   // 最大化：隐藏聊天区、让预览铺满它腾出的空间；左侧边栏与右侧资源管理器列均不动。
   // Maximized: hide the chat area and let the preview fill the space it vacated;
   // the left sidebar and the right explorer column are both left untouched.

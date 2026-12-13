@@ -6,6 +6,11 @@
 
 import { joinPath } from '@/common/chat/chatLib';
 import { ipcBridge } from '@/common';
+import { Breadcrumb, Button, Message } from '@arco-design/web-react';
+import { useTranslation } from 'react-i18next';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { copyText } from '@/renderer/utils/ui/clipboard';
+import { usePreviewContext } from '../../context/PreviewContext';
 import type { ChatFileRef } from '@/common/types/chatFile';
 import CodeBlock from '@/renderer/components/Markdown/CodeBlock';
 import LocalFileLink from '@/renderer/components/Markdown/LocalFileLink';
@@ -283,6 +288,24 @@ const MarkdownPreview: React.FC<MarkdownPreviewProps> = ({
   const internalContainerRef = useRef<HTMLDivElement>(null);
   const containerRef = externalContainerRef || internalContainerRef; // 使用外部 ref 或内部 ref / Use external ref or internal ref
   const handleLocalFileLink = useLocalFilePreview(workspace);
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const { activeTab, openPreview, addToSendBox } = usePreviewContext();
+  const meta = activeTab?.metadata;
+  const skillPath = meta && 'skillPath' in meta && typeof meta.skillPath === 'string' ? meta.skillPath : null;
+  const navigateSkill = useCallback(
+    async (path: string) => {
+      try {
+        const next = await ipcBridge.readSkillPreview(path);
+        openPreview(next.content, 'markdown', next.metadata, { replace: true });
+        if (containerRef.current) containerRef.current.scrollTop = 0;
+      } catch {
+        Message.error(t('common.failed'));
+      }
+    },
+    [containerRef, openPreview, t]
+  );
 
   // 使用滚动同步 Hooks / Use scroll sync hooks
   useContainerScroll(containerRef, externalOnScroll);
@@ -319,6 +342,21 @@ const MarkdownPreview: React.FC<MarkdownPreviewProps> = ({
         <CodeBlock {...(props as Parameters<typeof CodeBlock>[0])} diagramPanZoom />
       ),
       a({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
+        if (skillPath && href && !/^https?:/i.test(href)) {
+          const target = ipcBridge.resolveSkillLink(skillPath, href);
+          if (!target) return <span>{children}</span>;
+          return (
+            <a
+              href={href}
+              onClick={(event) => {
+                event.preventDefault();
+                void navigateSkill(target);
+              }}
+            >
+              {children}
+            </a>
+          );
+        }
         const localFileReference = resolveLocalFileLinkReference(typeof href === 'string' ? href : '');
         if (localFileReference) {
           return (
@@ -341,11 +379,51 @@ const MarkdownPreview: React.FC<MarkdownPreviewProps> = ({
       table: MarkdownTable,
       td: MarkdownTd,
     }),
-    [handleLocalFileLink, baseDir, workspace, fileRef]
+    [handleLocalFileLink, baseDir, workspace, fileRef, skillPath, navigateSkill]
   );
 
   return (
     <div className='flex flex-col w-full h-full overflow-hidden'>
+      {skillPath && (
+        <div className='flex flex-wrap items-center gap-8px px-12px py-8px shrink-0'>
+          <Breadcrumb separator='>' className='w-full min-w-0 overflow-x-auto !flex-nowrap'>
+            {ipcBridge.skillBreadcrumbs(skillPath).map(({ title, path }) => (
+              <Breadcrumb.Item key={path}>
+                {path === skillPath ? (
+                  title
+                ) : (
+                  <Button type='text' size='mini' className='!px-0' onClick={() => void navigateSkill(path)}>
+                    {title}
+                  </Button>
+                )}
+              </Breadcrumb.Item>
+            ))}
+          </Breadcrumb>
+          <Button
+            size='mini'
+            onClick={() => {
+              if (pathname.startsWith('/conversation/')) addToSendBox(content);
+              else
+                void navigate('/guid', {
+                  replace: pathname === '/guid',
+                  state: { prefillPrompt: content, preservePrefillDraft: true },
+                });
+            }}
+          >
+            {t('conversation.preview.attachToChat', { defaultValue: 'Attach to Chat' })}
+          </Button>
+          <Button
+            size='mini'
+            onClick={() =>
+              void copyText(content)
+                .then(() => Message.success(t('common.copySuccess')))
+                .catch(() => Message.error(t('common.copyFailed')))
+            }
+          >
+            {t('common.copy')}
+          </Button>
+        </div>
+      )}
       {/* 内容区域 / Content area */}
       <div
         ref={containerRef}

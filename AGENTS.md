@@ -152,3 +152,11 @@ When opening a PR, fill in the PR body using [.github/pull_request_template.md](
 | **bump-version** | Version bump workflow: update package.json, checks, branch, PR, tag release | Bumping version, `/bump-version`                                                                                            |
 
 > Skills are located in `.claude/skills/` and contain project conventions that apply to **all** agents and contributors.
+<!-- SKILLS-INDEX:START -->
+
+| Area | Skills |
+| --- | --- |
+| [development](agents/skills/development/INDEX.md) | Pre-merge checks |
+| [editorial](agents/skills/editorial/INDEX.md) | Editorial review |
+
+<!-- SKILLS-INDEX:END -->
