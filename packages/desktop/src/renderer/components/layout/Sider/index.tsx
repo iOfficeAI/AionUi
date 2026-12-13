@@ -16,6 +16,7 @@ import { useThemeContext } from '@renderer/hooks/context/ThemeContext';
 import { SiderToolbar, SiderSearchEntry, SiderScheduledEntry, SiderAssistantEntry } from './SiderNav';
 import SiderFooter from './SiderFooter';
 import TeamSiderSection from './TeamSiderSection';
+import ProjectSidebarSection from '@renderer/components/projects/ProjectSidebarSection';
 import siderStyles from './Sider.module.css';
 
 const WorkspaceGroupedHistory = React.lazy(() => import('@renderer/pages/conversation/GroupedHistory'));
@@ -315,6 +316,7 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
                   {...workspaceHistoryProps}
                   afterPinnedContent={
                     <>
+                      {!collapsed && <ProjectSidebarSection />}
                       {!collapsed && isElectronDesktop() && <SkillsSection />}
                       <TeamSiderSection
                         collapsed={collapsed}
