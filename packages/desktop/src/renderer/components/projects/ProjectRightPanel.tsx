@@ -27,6 +27,7 @@ import useSWR from 'swr';
 
 import { ipcBridge } from '@/common';
 import type { TChatConversation } from '@/common/config/storage';
+import type { ProjectConfig } from '@/common/projects/types';
 import { bridge } from '@/common/platform/bridge';
 import type { SidebarItem } from '@/common/types/sidebar';
 import { useResizableSplit } from '@/renderer/hooks/ui/useResizableSplit';
@@ -52,26 +53,53 @@ export type ProjectThreadStatus = 'running' | 'waiting_input' | 'rate_limited' |
 
 export type StartProjectThread = { projectId: string; title: string };
 
-/** Whatever the backend returns; only `conversationId` is used (optional). */
-export type StartProjectThreadResult = { id?: string; conversationId?: string } | void;
+/** Whatever the backend returns; the projects bridge reports failures as `{ ok: false }`. */
+export type StartProjectThreadResult = { id?: string; conversationId?: string; ok?: boolean; error?: string } | void;
 
 export const projectThreadsApi = {
   start: bridge.buildProvider<StartProjectThreadResult, StartProjectThread>('projects:threads:start'),
+  listProjects: bridge.buildProvider<Pick<ProjectConfig, 'id' | 'repoPath'>[], void>('projects:list'),
 };
 
 const START_TIMEOUT_MS = 15_000;
 
-/** Dispatch a new thread directly — no plan review step in between. */
-export async function startProjectThread(params: StartProjectThread): Promise<StartProjectThreadResult> {
+function withTimeout<T>(promise: Promise<T>, label: string): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error('projects:threads:start timed out')), START_TIMEOUT_MS);
+    timer = setTimeout(() => reject(new Error(`${label} timed out`)), START_TIMEOUT_MS);
   });
-  try {
-    return await Promise.race([projectThreadsApi.start.invoke(params), timeout]);
-  } finally {
-    clearTimeout(timer);
-  }
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+const normalizePath = (path: string) => path.replace(/\\/g, '/').replace(/\/+$/, '');
+
+/**
+ * The open project is identified by its aioncore id + workspace path; the
+ * projects backend keys projects by its own id. Match by id first, then by
+ * `repoPath` === workspace path.
+ */
+export function resolveRunnerProjectId(
+  projects: Pick<ProjectConfig, 'id' | 'repoPath'>[],
+  projectId: string,
+  workspacePath?: string
+): string | undefined {
+  if (projects.some((project) => project.id === projectId)) return projectId;
+  if (!workspacePath) return undefined;
+  const target = normalizePath(workspacePath);
+  return projects.find((project) => normalizePath(project.repoPath) === target)?.id;
+}
+
+/** Dispatch a new thread directly — no plan review step in between. */
+export async function startProjectThread(
+  params: StartProjectThread,
+  workspacePath?: string
+): Promise<StartProjectThreadResult> {
+  const projects = await withTimeout(projectThreadsApi.listProjects.invoke(), 'projects:list');
+  const projectId = resolveRunnerProjectId(Array.isArray(projects) ? projects : [], params.projectId, workspacePath);
+  if (!projectId) throw new Error('No matching project configured');
+  const result = await withTimeout(projectThreadsApi.start.invoke({ ...params, projectId }), 'projects:threads:start');
+  if (result && result.ok === false) throw new Error(result.error ?? 'projects:threads:start failed');
+  return result;
 }
 
 // ---------------------------------------------------------------------------
@@ -629,7 +657,7 @@ export const ProjectRightPanel: React.FC<ProjectRightPanelProps> = ({ projectId,
         onNotesChange={handleNotes}
         onOpenThread={(id) => void navigate(`/conversation/${id}`)}
         onOpenFile={(path) => void openFile(path)}
-        onStartThread={(title) => startProjectThread({ projectId, title })}
+        onStartThread={(title) => startProjectThread({ projectId, title }, workspace?.display_path)}
         onOpenSkills={() => void navigate('/settings/skills')}
       />
     </div>

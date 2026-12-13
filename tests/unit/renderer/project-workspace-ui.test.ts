@@ -25,6 +25,7 @@ import {
   type ProjectThreadView,
   pickArtifacts,
   projectThreadsApi,
+  resolveRunnerProjectId,
   startProjectThread,
   toThreadView,
 } from '@/renderer/components/projects/ProjectRightPanel';
@@ -198,8 +199,9 @@ describe('project workspace right panel', () => {
   });
 
   it('+ New Thread dispatches straight to projects:threads:start', async () => {
+    vi.spyOn(projectThreadsApi.listProjects, 'invoke').mockResolvedValue([{ id: 'runner-1', repoPath: '/repo/demo' }]);
     const invoke = vi.spyOn(projectThreadsApi.start, 'invoke').mockResolvedValue({ conversationId: 'new' });
-    renderPanel({ onStartThread: (title) => startProjectThread({ projectId: 'p1', title }) });
+    renderPanel({ onStartThread: (title) => startProjectThread({ projectId: 'p1', title }, '/repo/demo/') });
 
     fireEvent.click(screen.getByRole('button', { name: /New Thread/ }));
     const input = screen.getByPlaceholderText('What should this thread do? Enter to start');
@@ -209,7 +211,27 @@ describe('project workspace right panel', () => {
     });
 
     expect(invoke).toHaveBeenCalledTimes(1);
-    expect(invoke).toHaveBeenCalledWith({ projectId: 'p1', title: 'Add rate-limit retry' });
+    expect(invoke).toHaveBeenCalledWith({ projectId: 'runner-1', title: 'Add rate-limit retry' });
     await waitFor(() => expect(screen.queryByPlaceholderText('What should this thread do? Enter to start')).toBeNull());
+  });
+
+  it('maps the open project onto the projects backend id and surfaces backend failures', async () => {
+    const projects = [
+      { id: 'a', repoPath: '/repo/a' },
+      { id: 'project_01x', repoPath: '/repo/x' },
+    ];
+    expect(resolveRunnerProjectId(projects, 'project_01x', '/elsewhere')).toBe('project_01x');
+    expect(resolveRunnerProjectId(projects, 'project_02', '/repo/a/')).toBe('a');
+    expect(resolveRunnerProjectId(projects, 'project_02', '/repo/none')).toBeUndefined();
+    expect(resolveRunnerProjectId(projects, 'project_02')).toBeUndefined();
+
+    vi.spyOn(projectThreadsApi.listProjects, 'invoke').mockResolvedValue(projects);
+    const start = vi.spyOn(projectThreadsApi.start, 'invoke');
+    await expect(startProjectThread({ projectId: 'zzz', title: 't' }, '/repo/none')).rejects.toThrow(
+      /No matching project/
+    );
+    expect(start).not.toHaveBeenCalled();
+    start.mockResolvedValue({ ok: false, error: 'PROJECT_REQUEST_FAILED' });
+    await expect(startProjectThread({ projectId: 'a', title: 't' })).rejects.toThrow('PROJECT_REQUEST_FAILED');
   });
 });
