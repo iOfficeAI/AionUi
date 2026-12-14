@@ -261,6 +261,13 @@ export const MODEL_PLATFORMS: PlatformConfig[] = [
     platform: 'custom',
     base_url: 'https://api.stepfun.com/v1',
   },
+  {
+    name: 'Hopscotch',
+    value: 'Hopscotch',
+    logo: null,
+    platform: 'custom',
+    base_url: 'https://api.hopscotchlabs.ai/v1',
+  },
 ];
 
 /**
