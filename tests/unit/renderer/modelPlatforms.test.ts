@@ -32,4 +32,17 @@ describe('MODEL_PLATFORMS ordering', () => {
       'https://api.moonshot.ai/v1',
     ]);
   });
+
+  it('defines exactly one Hopscotch custom preset with the documented base URL', () => {
+    const hopscotchEntries = MODEL_PLATFORMS.filter((p) => p.value === 'Hopscotch');
+    expect(hopscotchEntries).toEqual([
+      {
+        name: 'Hopscotch',
+        value: 'Hopscotch',
+        logo: null,
+        platform: 'custom',
+        base_url: 'https://api.hopscotchlabs.ai/v1',
+      },
+    ]);
+  });
 });
