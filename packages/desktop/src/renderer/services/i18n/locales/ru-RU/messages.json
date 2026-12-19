@@ -14,6 +14,8 @@
   "copy": "Копировать",
   "copySuccess": "Успешно скопировано",
   "copyFailed": "Не удалось скопировать",
+  "readAloud": "Прочитать вслух",
+  "stopReading": "Остановить чтение",
   "copyLastOutput.empty": "Пока нет ответа для копирования",
   "copiedToClipboard": "Скопировано в буфер обмена",
   "downloadSuccess": "Скачивание успешно",

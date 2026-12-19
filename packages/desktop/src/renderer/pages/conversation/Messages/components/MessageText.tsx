@@ -13,11 +13,14 @@ import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
 import { useLocalFilePreview } from '@/renderer/pages/conversation/Preview/hooks/useLocalFilePreview';
 import { iconColors } from '@/renderer/styles/colors';
 import { Alert, Message, Tooltip } from '@arco-design/web-react';
-import { Copy } from '@icon-park/react';
+import { Copy, Voice, VolumeMute } from '@icon-park/react';
 import classNames from 'classnames';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { copyText } from '@/renderer/utils/ui/clipboard';
+import { useTextToSpeechEnabled, useTtsPlaybackState } from '@/renderer/hooks/tts';
+import { speakText, stopTextToSpeech, toTtsError } from '@/renderer/services/speech/tts/TtsService';
+import { getTextToSpeechErrorMessageKey } from '@/renderer/services/speech/tts/ttsConfig';
 import CollapsibleContent from '@renderer/components/chat/CollapsibleContent';
 import FilePreview from '@renderer/components/media/FilePreview';
 import HorizontalFileList from '@renderer/components/media/HorizontalFileList';
@@ -124,7 +127,10 @@ const MessageText: React.FC<{
 
   const { t } = useTranslation();
   const [showCopyAlert, setShowCopyAlert] = useState(false);
+  const ttsEnabled = useTextToSpeechEnabled();
+  const ttsPlayback = useTtsPlaybackState();
   const isUserMessage = message.position === 'right';
+  const isReadingThis = ttsPlayback.status !== 'idle' && ttsPlayback.id === message.id;
   // Delivered-but-not-yet-consumed marker for messages sent mid-turn to a
   // supporting backend (claude/codex). The message already reached the
   // server (it's rendered); this only answers "has the agent picked it up
@@ -194,6 +200,38 @@ const MessageText: React.FC<{
         Message.error(t('common.copyFailed'));
       });
   };
+
+  const handleReadAloud = () => {
+    if (isReadingThis) {
+      stopTextToSpeech();
+      return;
+    }
+    const sourceText = shouldRenderPlainText ? renderedText : json ? JSON.stringify(data, null, 2) : renderedText;
+    void speakText(sourceText || message.content.content, { id: message.id, source: 'manual' }).catch((error) => {
+      const ttsError = toTtsError(error);
+      const base = t(getTextToSpeechErrorMessageKey(ttsError.code));
+      const detail = ttsError.code === 'request-failed' && ttsError.detail ? `: ${ttsError.detail}` : '';
+      Message.error(`${base}${detail}`);
+    });
+  };
+
+  const readAloudButton =
+    !isUserMessage && ttsEnabled ? (
+      <Tooltip content={isReadingThis ? t('messages.stopReading') : t('messages.readAloud')}>
+        <div
+          className='p-4px rd-4px cursor-pointer hover:bg-3 transition-colors opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto focus-within:opacity-100 focus-within:pointer-events-auto'
+          onClick={handleReadAloud}
+          style={{ lineHeight: 0 }}
+          data-testid='message-read-aloud-button'
+        >
+          {isReadingThis ? (
+            <VolumeMute theme='outline' size='16' fill={iconColors.secondary} />
+          ) : (
+            <Voice theme='outline' size='16' fill={iconColors.secondary} />
+          )}
+        </div>
+      </Tooltip>
+    ) : null;
 
   const copyButton = (
     <Tooltip content={t('common.copy', { defaultValue: 'Copy' })}>
@@ -361,6 +399,7 @@ const MessageText: React.FC<{
             })}
           >
             {copyButton}
+            {readAloudButton}
             {forkButton}
             {message.created_at && (
               <span className='text-12px text-t-secondary opacity-0 group-hover:opacity-100 transition-opacity select-none'>

@@ -12,6 +12,8 @@
   "copy": "복사",
   "copySuccess": "성공적으로 복사됨",
   "copyFailed": "복사 실패",
+  "readAloud": "소리 내어 읽기",
+  "stopReading": "읽기 중지",
   "copyLastOutput.empty": "아직 복사할 응답이 없습니다",
   "copiedToClipboard": "클립보드에 복사됨",
   "downloadSuccess": "다운로드 성공",

@@ -14,6 +14,8 @@
   "copy": "Копіювати",
   "copySuccess": "Скопійовано успішно",
   "copyFailed": "Не вдалося скопіювати",
+  "readAloud": "Прочитати вголос",
+  "stopReading": "Зупинити читання",
   "copiedToClipboard": "Скопійовано в буфер обміну",
   "downloadSuccess": "Завантаження успішне",
   "downloadFailed": "Не вдалося завантажити",

@@ -36,7 +36,8 @@ type LegacyBusinessConfigKey =
   | 'acp.agentIdleTimeout'
   | 'mcp.config'
   | 'tools.imageGenerationModel'
-  | 'tools.speechToText';
+  | 'tools.speechToText'
+  | 'tools.textToSpeech';
 type LegacyConfigKey = ConfigKey | LegacyBusinessConfigKey | LegacyChannelConfigKey;
 
 type LegacyMcpConfigFile = ConfigFile & {
@@ -68,6 +69,7 @@ const ALL_LEGACY_KEYS: LegacyConfigKey[] = [
   'webui.desktop.port',
   'tools.imageGenerationModel',
   'tools.speechToText',
+  'tools.textToSpeech',
   'workspace.pasteConfirm',
   'upload.saveToWorkspace',
   'skillsMarket.enabled',

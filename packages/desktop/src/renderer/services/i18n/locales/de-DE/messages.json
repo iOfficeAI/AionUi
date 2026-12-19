@@ -12,6 +12,8 @@
   "copy": "Kopieren",
   "copySuccess": "Erfolgreich kopiert",
   "copyFailed": "Kopieren fehlgeschlagen",
+  "readAloud": "Vorlesen",
+  "stopReading": "Vorlesen stoppen",
   "copyLastOutput.empty": "Noch keine Antwort zum Kopieren",
   "copiedToClipboard": "In die Zwischenablage kopiert",
   "downloadSuccess": "Download erfolgreich",

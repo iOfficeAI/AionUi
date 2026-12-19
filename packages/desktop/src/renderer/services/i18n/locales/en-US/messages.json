@@ -12,6 +12,8 @@
   "copy": "Copy",
   "copySuccess": "Copied successfully",
   "copyFailed": "Failed to copy",
+  "readAloud": "Read aloud",
+  "stopReading": "Stop reading",
   "copyLastOutput.empty": "No response to copy yet",
   "copiedToClipboard": "Copied to clipboard",
   "downloadSuccess": "Download successful",
