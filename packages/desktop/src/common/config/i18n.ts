@@ -52,6 +52,8 @@ export function normalizeLanguageCode(language: string): SupportedLanguage {
       return 'es-ES';
     case 'fr':
       return 'fr-FR';
+    case 'it':
+      return 'it-IT';
     case 'fa':
       return 'fa-IR';
     default:

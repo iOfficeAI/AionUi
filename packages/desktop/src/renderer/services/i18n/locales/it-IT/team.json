@@ -1,0 +1,193 @@
+{
+  "sider": {
+    "title": "Team",
+    "createTeam": "Nuovo team",
+    "pin": "Fissa",
+    "unpin": "Rimuovi fissaggio",
+    "rename": "Rinomina",
+    "delete": "Elimina",
+    "renameTitle": "Rinomina team",
+    "renamePlaceholder": "Nome del team",
+    "deleteConfirm": "Eliminare questo team?",
+    "deleteConfirmContent": "Questa azione non può essere annullata.",
+    "deleteOk": "Elimina",
+    "deleteCancel": "Annulla",
+    "renameOk": "Salva",
+    "renameCancel": "Annulla",
+    "renameSuccess": "Team rinominato",
+    "deleteSuccess": "Team eliminato",
+    "archive": "Archivia",
+    "archiveSuccess": "Team archiviato",
+    "archiveFailed": "Archiviazione del team non riuscita"
+  },
+  "newAgent": "Nuovo assistente",
+  "noMessages": "Ancora nessun messaggio.",
+  "agentNotConfigured": "Assistente non ancora configurato.",
+  "stopAgentFailed": "Impossibile arrestare questo assistente. Riprova.",
+  "work": {
+    "processingWithQueued": "Elaborazione… {{count}} in coda",
+    "queued": "{{count}} in coda",
+    "runtimeStarting": "In attesa dell'avvio di questo assistente…",
+    "runtimeFailed": "Avvio di questo assistente non riuscito.",
+    "removing": "Rimozione di questo assistente…",
+    "sessionStopped": "La sessione del team si è interrotta.",
+    "retryStart": "Riprova avvio"
+  },
+  "sendBox": {
+    "placeholder": "Scrivi un messaggio all'assistente capo del team..."
+  },
+  "create": {
+    "title": "Nuovo team",
+    "namePlaceholder": "Nome del team",
+    "dispatchAgentPlaceholder": "Seleziona l'assistente capo del team",
+    "subAgentsPlaceholder": "Seleziona gli assistenti compagni di squadra",
+    "confirm": "Conferma creazione",
+    "noSupportedAgents": "Nessun assistente supportato disponibile",
+    "supportedAgentsHint": "Attualmente supporta gli assistenti Claude e Aion CLI. Altri assistenti in arrivo.",
+    "leaderDesc": "Comprende i tuoi obiettivi e coordina gli assistenti per completare le attività",
+    "searchPlaceholder": "Cerca",
+    "noSearchResults": "Nessun risultato trovato",
+    "step": {
+      "dispatch": "Capo del team",
+      "subAgents": "Membri del team",
+      "workspace": "Progetto"
+    },
+    "nameRequired": "Inserisci un nome per il team",
+    "leaderRequired": "Seleziona un capo del team",
+    "selectFolder": "Seleziona cartella",
+    "recentLabel": "Recenti",
+    "chooseDifferentFolder": "Scegli un'altra cartella",
+    "error": "Creazione del team non riuscita",
+    "selectedMembers": "Membri selezionati",
+    "teamLeader": "Capo del team",
+    "currentLeader": "Capo attuale",
+    "setAsLeader": "Imposta come capo",
+    "teammate": "Compagno di squadra",
+    "selectAtLeastOneMember": "Seleziona almeno un assistente come capo del team.",
+    "selectOneLeader": "Seleziona un capo del team",
+    "subtitle": "Lascia che più assistenti AI collaborino come una squadra. Consigliamo che un team si concentri su un unico obiettivo: crea team separati per attività diverse.",
+    "nameLabel": "Nome del team",
+    "workspaceLabel": "Workspace",
+    "allAssistantsWithCount": "Tutti gli assistenti ({{count}})",
+    "selectedMembersWithCount": "Membri selezionati {{count}} · ⚑ = Capo",
+    "selectedMembersTitleWithCount": "Membri selezionati {{count}}",
+    "leaderLegend": "= Capo",
+    "membersHelper": "Scegli i membri del team e assegna un capo. Lo stesso assistente può essere selezionato più volte.",
+    "memberHint": "Nessun assistente adatto come membro? Dopo la creazione, lascia che il capo crei membri temporanei del team in chat."
+  },
+  "removeAgent": {
+    "confirmTitle": "Rimuovi membro del team",
+    "confirmContent": "Rimuovere questo membro dal team?",
+    "confirmContentActive": "Questo membro sta lavorando. Rimuoverlo comunque? Il lavoro attuale verrà interrotto."
+  },
+  "emptyState": {
+    "subtitle": "Descrivi il tuo obiettivo e metterò il team al lavoro",
+    "suggestions": {
+      "debate": "Organizza un dibattito con assistenti su posizioni diverse",
+      "interview": "Pianifica un'intervista approfondita tra assistenti",
+      "expert_review": "Fai analizzare lo stesso problema a più esperti",
+      "add_member": "Aiutami ad aggiungere al team un membro bravo in ___"
+    },
+    "leaderGreeting": "Ciao, sono il capo. Comprendo il tuo obiettivo e coordino il team: descrivimi cosa vuoi e lo organizzerò.",
+    "memberGreeting": "Ciao, sono un membro del team. Seguo le indicazioni del capo e le tue."
+  },
+  "addMember": {
+    "title": "Aggiungi membro",
+    "subtitle": "Lo stesso assistente può essere aggiunto più volte",
+    "searchAssistants": "Cerca assistenti...",
+    "addFailed": "Aggiunta del membro non riuscita",
+    "noSearchResults": "Nessun risultato trovato",
+    "tellLeaderHint": "Non è adatto? Puoi anche chiedere al capo di organizzarlo.",
+    "tellLeaderCta": "Dillo al capo →",
+    "tellLeaderPrefill": "Aiutami ad aggiungere al team un membro bravo in ___"
+  },
+  "view": {
+    "label": "Vista",
+    "parallel": "Parallela",
+    "single": "Singola",
+    "board": "Bacheca"
+  },
+  "warmup": {
+    "title": "Risveglio del team…",
+    "subtitle": "Preparazione dei membri",
+    "memberFailedTitle": "Avvio del membro {{name}} non riuscito",
+    "leaderFailedTitle": "Avvio del capo {{name}} non riuscito",
+    "genericFailedTitle": "Avvio del team non riuscito",
+    "multiFailedTitle": "Avvio di {{count}} membri non riuscito",
+    "leaderSuffix": " (Capo)",
+    "unknownError": "avvio non riuscito",
+    "memberFailedHint": "Cambia il suo modello qui sopra o rimuovilo dalla barra in alto, poi riprova.",
+    "leaderFailedHint": "Cambia il suo modello qui sopra, poi riprova.",
+    "retry": "Riprova"
+  },
+  "reorderMember": "Trascina per riordinare il membro",
+  "interruptAndSend": "Interrompi e invia",
+  "interruptAgentFailed": "Impossibile interrompere questo agente. Riprova.",
+  "agentActions": {
+    "label": "Azioni agente",
+    "reconnectDescription": "Riavvia il processo dell'agente e mantieni il contesto attuale.",
+    "disabled": {
+      "initializing": "L'agente è in fase di inizializzazione.",
+      "busy": "Attendi il completamento della risposta attuale e del lavoro in coda.",
+      "dormant": "Riattiva prima questo membro.",
+      "failed": "Riprova prima l'avvio di questo membro.",
+      "removing": "Questo membro è in fase di rimozione.",
+      "sessionStopped": "La sessione del team si è interrotta.",
+      "unsupported": "Questo agente non supporta l'avvio di un nuovo contesto.",
+      "leaderNotTargetable": "Il capo del team non può avviare un nuovo contesto."
+    },
+    "contextReset": {
+      "title": "Avvia nuovo contesto",
+      "description": "Crea una nuova sessione backend. La cronologia della chat e le attività vengono mantenute.",
+      "confirmTitle": "Avviare un nuovo contesto per {{memberName}}?",
+      "confirmContent": "Questo arresterà la sessione attuale dell'agente e creerà una nuova sessione backend per il prossimo messaggio. La cronologia della chat, le attività, i file, il modello e le impostazioni del membro verranno mantenuti, ma l'agente non avrà più il contesto di ragionamento della sessione precedente.",
+      "confirm": "Avvia nuovo contesto",
+      "success": "Avviato un nuovo contesto per {{memberName}}.",
+      "partialSuccess": "Il contesto è stato reimpostato per {{memberName}}, ma l'agente non è riuscito a riavviarsi. Usa Riprova avvio.",
+      "notApplied": "Impossibile avviare un nuovo contesto. Il contesto attuale è stato mantenuto.",
+      "failed": "Avvio di un nuovo contesto non riuscito. Riprova."
+    }
+  },
+  "systemNotice": {
+    "sender": "Team",
+    "contextResetSuccess": "Avviato un nuovo contesto per {{memberName}}.",
+    "contextResetRuntimeFailed": "Il contesto è stato reimpostato per {{memberName}}, ma l'agente non è riuscito a riavviarsi."
+  },
+  "activity": {
+    "control": {
+      "sortNewest": "Più recenti",
+      "sortOldest": "Più vecchi",
+      "filterAll": "Tutti",
+      "filterMessages": "Messaggi",
+      "filterTasks": "Attività",
+      "allMembers": "Tutti i membri",
+      "showSystem": "Messaggi di sistema",
+      "showTerminal": "Attività completate"
+    },
+    "fallbackLane": "Non assegnato / esterno",
+    "empty": "Ancora nessuna attività",
+    "userIdentity": "Utente / esterno",
+    "broadcast": "Trasmetti a tutti",
+    "read": "Letto",
+    "unread": "Non letto",
+    "attachments": "{{count}} file",
+    "attachments_one": "{{count}} file",
+    "attachments_other": "{{count}} file",
+    "expand": "Espandi",
+    "collapse": "Comprimi",
+    "blockedBy": "bloccato da #{{id}}",
+    "blockedByNamed": "bloccato da {{name}}",
+    "blockerUnknown": "Attività non disponibile",
+    "status": {
+      "pending": "In attesa",
+      "in_progress": "In corso",
+      "completed": "Completata",
+      "deleted": "Eliminata"
+    },
+    "msgType": {
+      "message": "Messaggio",
+      "idle_notification": "Avviso di inattività",
+      "shutdown_request": "Richiesta di arresto"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "unknownFile": "File sconosciuto",
+  "newFile": "Nuovo file",
+  "deletedFile": "File eliminato",
+  "modified": "Modificato",
+  "fileChanges": "Modifiche ai file",
+  "shell": {
+    "displayName": "Comando shell",
+    "description": "Esegui comandi shell"
+  },
+  "fileOps": {
+    "displayName": "Operazioni sui file",
+    "description": "Lettura, scrittura e modifica dei file"
+  },
+  "webSearch": {
+    "displayName": "Ricerca web",
+    "description": "Cerca contenuti web"
+  },
+  "mcp": {
+    "generic": {
+      "displayName": "Strumento MCP: {{toolName}}",
+      "description": "Chiamata allo strumento MCP: {{toolName}}"
+    }
+  },
+  "unknown": {
+    "displayName": "Strumento sconosciuto",
+    "description": "Tipo di strumento sconosciuto"
+  },
+  "status": {
+    "pending": "In attesa",
+    "executing": "In esecuzione",
+    "success": "Riuscito",
+    "error": "Errore",
+    "canceled": "Annullato"
+  },
+  "titles": {
+    "web_search_started": "Ricerca web avviata",
+    "web_search_completed": "Ricerca web completata",
+    "web_search": "Ricerca web",
+    "applying_patch": "Applicazione della patch",
+    "patch_applied": "Patch applicata",
+    "file_patch": "Patch del file",
+    "mcp_tool_starting": "Strumento MCP: {{toolName}} (avvio)",
+    "mcp_tool": "Strumento MCP: {{toolName}}",
+    "execute_command": "Esegui: {{command}}",
+    "command_output": "Output del comando",
+    "command_completed": "Comando completato",
+    "shell_command": "Comando shell"
+  },
+  "labels": {
+    "search_query": "Query di ricerca:",
+    "file_changes": "Modifiche ai file:",
+    "tool_details": "Dettagli dello strumento:",
+    "tool": "Strumento",
+    "arguments": "Argomenti:",
+    "result": "Risultato:",
+    "command": "Comando:",
+    "working_directory": "Directory di lavoro:",
+    "exit_code": "Uscita: {{code}}",
+    "duration": "Durata: {{seconds}}",
+    "auto_approved": "Approvazione automatica",
+    "manual_approval": "Approvazione manuale"
+  },
+  "actions": {
+    "create": "crea",
+    "modify": "modifica",
+    "delete": "elimina"
+  }
+}

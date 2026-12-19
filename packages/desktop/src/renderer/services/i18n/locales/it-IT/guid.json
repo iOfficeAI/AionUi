@@ -1,0 +1,17 @@
+{
+  "promptExamplesHint": "Prova queste istruzioni",
+  "defaultPrompts": {
+    "understand": "Conosci questo progetto e spiega con parole semplici cosa fa e da dove iniziare",
+    "cleanup": "Trova i file duplicati e inutili in questa cartella e elencali per mia conferma",
+    "create": "Crea una bella homepage personale e aprimela quando è pronta"
+  },
+  "selectAssistantHint": "Seleziona un assistente per iniziare un'attività",
+  "workspace": {
+    "workInProject": "Lavora in un progetto",
+    "optional": "Facoltativo",
+    "clearWorkspace": "Cancella",
+    "specifyWorkspace": "Seleziona cartella del progetto",
+    "searchPlaceholder": "Cerca progetti…",
+    "noProject": "Nessun progetto"
+  }
+}

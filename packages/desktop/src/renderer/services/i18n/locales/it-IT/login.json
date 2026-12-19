@@ -1,0 +1,26 @@
+{
+  "pageTitle": "AionUi - Accedi",
+  "brand": "AionUi",
+  "subtitle": "Bentornato, accedi al tuo account",
+  "username": "Nome utente",
+  "usernamePlaceholder": "Inserisci il tuo nome utente",
+  "password": "Password",
+  "passwordPlaceholder": "Inserisci la tua password",
+  "rememberMe": "Ricordami",
+  "submit": "Accedi",
+  "submitting": "Accesso in corso...",
+  "success": "Accesso riuscito! Reindirizzamento...",
+  "showPassword": "Mostra password",
+  "hidePassword": "Nascondi password",
+  "languageToggle": "Cambia lingua",
+  "footerPrimary": "Trasforma il tuo AI da riga di comando",
+  "footerSecondary": "Moderno ed efficiente",
+  "errors": {
+    "empty": "Inserisci nome utente e password",
+    "invalidCredentials": "Nome utente o password non validi",
+    "tooManyAttempts": "Troppi tentativi, riprova più tardi",
+    "networkError": "Connessione non riuscita, riprova",
+    "serverError": "Errore del server, riprova più tardi",
+    "unknown": "Accesso non riuscito, riprova"
+  }
+}

@@ -20,6 +20,7 @@ export const SPEECH_LANGUAGE_OPTIONS: Array<{ value: string; label?: string }> =
   { value: 'ko', label: '한국어' },
   { value: 'es', label: 'Español' },
   { value: 'fr', label: 'Français' },
+  { value: 'it', label: 'Italiano' },
   { value: 'de', label: 'Deutsch' },
   { value: 'pt', label: 'Português' },
   { value: 'ru', label: 'Русский' },

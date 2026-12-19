@@ -1,0 +1,32 @@
+{
+  "auth": {
+    "failed": "Autenticazione {{backend}} non riuscita:\n\n{{error}}\n\nControlla lo stato di autenticazione dello strumento CLI locale",
+    "console_error": "Dettagli dell'errore di autenticazione ACP:",
+    "failed_confirm": "Autenticazione ACP {{backend}} non riuscita:\n\n{{error}}\n\nVuoi andare alla pagina delle impostazioni per configurarla ora?"
+  },
+  "send": {
+    "failed": "Invio del messaggio non riuscito: {{error}}"
+  },
+  "sendbox": {
+    "placeholder": "Invia un messaggio a {{backend}}..."
+  },
+  "image": {
+    "download": "Scarica",
+    "download_aria": "Scarica immagine",
+    "download_success": "Download riuscito",
+    "download_error": "Download non riuscito",
+    "generated_alt": "Immagine generata"
+  },
+  "status": {
+    "connecting": "Connessione a {{agent}}...",
+    "connected": "Connesso a {{agent}}",
+    "authenticated": "Autenticato con {{agent}}",
+    "session_active": "Sessione attiva con {{agent}}",
+    "error": "Errore di connessione",
+    "unknown": "Stato sconosciuto"
+  },
+  "config": {
+    "reasoning_effort": "Sforzo di ragionamento",
+    "default": "Predefinito"
+  }
+}

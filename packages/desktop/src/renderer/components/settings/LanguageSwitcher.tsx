@@ -41,6 +41,7 @@ const LanguageSwitcher: React.FC = () => {
         <AionSelect.Option value='de-DE'>Deutsch</AionSelect.Option>
         <AionSelect.Option value='es-ES'>Español</AionSelect.Option>
         <AionSelect.Option value='fr-FR'>Français</AionSelect.Option>
+        <AionSelect.Option value='it-IT'>Italiano</AionSelect.Option>
         <AionSelect.Option value='fa-IR'>فارسی</AionSelect.Option>
         <AionSelect.Option value='en-US'>English</AionSelect.Option>
       </AionSelect>

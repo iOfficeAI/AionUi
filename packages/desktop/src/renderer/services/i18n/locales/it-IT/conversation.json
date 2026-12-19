@@ -1,0 +1,811 @@
+{
+  "welcome": {
+    "title": "Ciao, qual è il tuo piano per oggi?",
+    "placeholder": "Invia un messaggio, carica file, apri una cartella, crea un'attività pianificata o digita / per i comandi...",
+    "linkFolder": "Apri cartella",
+    "newConversation": "Nuova chat",
+    "selectModel": "Seleziona modello",
+    "useCliModel": "Seleziona modello",
+    "modelSwitchNotSupported": "L'elenco dei modelli sarà disponibile dopo la prima connessione. Invia un messaggio per connetterti e caricare i modelli disponibili.",
+    "specifyWorkspace": "Chat nel progetto",
+    "currentWorkspace": "Progetto corrente",
+    "clearWorkspace": "Rimuovi progetto",
+    "openFolder": "Apri cartella",
+    "none": "Nessuno",
+    "quickActionsTitle": "Cosa può fare AionUi?",
+    "quickActionFeedback": "Segnala problema",
+    "quickActionStar": "Ti piace? Dacci una stella!",
+    "skillsMarket": "Mercato dei skill di AionUi",
+    "skillsMarketDesc": "Cerca e attiva i skill della community su richiesta. Configurali una volta, disponibili per tutti gli agenti.",
+    "skillsMarketDetails": "Vedi altro >>"
+  },
+  "history": {
+    "recents": "Recenti",
+    "noHistory": "Nessuna cronologia chat",
+    "deleteTitle": "Elimina",
+    "deleteConfirm": "Sei sicuro di voler eliminare questa chat?",
+    "confirmDelete": "Elimina",
+    "cancelDelete": "Annulla",
+    "editName": "Modifica nome",
+    "saveName": "Salva",
+    "cancelEdit": "Annulla",
+    "rename": "Rinomina",
+    "createCronTask": "Crea attività pianificata",
+    "renameTitle": "Rinomina chat",
+    "renamePlaceholder": "Inserisci un nuovo nome",
+    "renameSuccess": "Rinominato con successo",
+    "renameFailed": "Rinomina non riuscita",
+    "batchManage": "Gestione in blocco",
+    "batchModeExit": "Esci dalla modalità in blocco",
+    "selectAll": "Seleziona tutto",
+    "selectedCount": "{{count}} selezionati",
+    "batchExport": "Esportazione in blocco",
+    "batchExportConfirm": "Esportare {{count}} argomenti selezionati?",
+    "batchDelete": "Eliminazione in blocco",
+    "batchDeleteConfirm": "Eliminare {{count}} argomenti selezionati?",
+    "batchDeleteConfirm_one": "Eliminare {{count}} argomento selezionato?",
+    "batchDeleteConfirm_other": "Eliminare {{count}} argomenti selezionati?",
+    "batchDeleteSuccess": "{{count}} argomenti eliminati",
+    "batchDeleteSuccess_one": "{{count}} argomento eliminato",
+    "batchDeleteSuccess_other": "{{count}} argomenti eliminati",
+    "batchNoSelection": "Seleziona prima gli argomenti",
+    "export": "Esporta",
+    "exportDialogTitle": "Esporta argomenti",
+    "exportDialogSingleDescription": "Esporta i registri delle conversazioni dell'argomento corrente (JSON + Markdown) e i file del progetto in un pacchetto ZIP.",
+    "exportDialogBatchDescription": "Esporta i registri delle conversazioni di {{count}} argomenti selezionati (JSON + Markdown) e i file del progetto in un unico pacchetto ZIP.",
+    "exportTargetFolder": "Esporta nella cartella",
+    "exportSelectFolder": "Seleziona una cartella di esportazione",
+    "exportDialogHint": "La selezione della cartella segue la stessa interazione della modifica del progetto.",
+    "exporting": "Esportazione...",
+    "exportSuccess": "Esportazione riuscita",
+    "exportCanceled": "Esportazione annullata",
+    "exportFailed": "Esportazione non riuscita",
+    "pin": "Fissa",
+    "unpin": "Rimuovi fissaggio",
+    "markAsUnread": "Segna come non letto",
+    "markAsRead": "Segna come letto",
+    "pinned": "Fissato",
+    "pinFailed": "Operazione di fissaggio non riuscita",
+    "pinnedSection": "Fissati",
+    "deleteSuccess": "Eliminato con successo",
+    "deleteFailed": "Eliminazione non riuscita",
+    "today": "Oggi",
+    "yesterday": "Ieri",
+    "recent7Days": "Ultimi 7 giorni",
+    "earlier": "Precedenti",
+    "projectsSection": "Progetti",
+    "conversationsSection": "Conversazioni",
+    "newConversationInProject": "Nuova chat in questo progetto",
+    "deleting": "Eliminazione...",
+    "reorderPinned": "Trascina per riordinare la conversazione fissata",
+    "forkedFrom": "Biforcato da “{{name}}”",
+    "forkedConversation": "Conversazione biforcata",
+    "archive": "Archivia",
+    "archiveSuccess": "Archiviato",
+    "archiveFailed": "Archiviazione non riuscita",
+    "batchArchive": "Archiviazione in blocco",
+    "batchArchiveConfirm": "Archiviare {{count}} argomenti selezionati? Puoi ripristinarli o eliminarli da Archiviati nelle impostazioni.",
+    "batchArchiveSuccess": "{{count}} argomenti archiviati",
+    "archiveProject": "Archivia progetto",
+    "archiveProjectTitle": "Archivia progetto",
+    "archiveProjectConfirm": "Archiviare il progetto \"{{name}}\"? Anche le sue {{count}} conversazioni verranno archiviate. Puoi ripristinarle o eliminarle da Archiviati nelle impostazioni.",
+    "archiving": "Archiviazione..."
+  },
+  "historySearch": {
+    "tooltip": "Cerca messaggi",
+    "title": "Cerca nel contenuto delle conversazioni",
+    "shortTitle": "Cerca",
+    "description": "Cerca nei messaggi storici per parola chiave, carica altro scorrendo e passa al messaggio trovato.",
+    "placeholder": "Cerca nel contenuto dei messaggi...",
+    "idle": "Inserisci parole chiave per cercare nei messaggi",
+    "empty": "Nessun messaggio corrispondente trovato",
+    "loadingMore": "Caricamento altri...",
+    "untitled": "Conversazione senza titolo"
+  },
+  "dropdown": {
+    "cliAgents": "Agenti CLI",
+    "presetAssistants": "Assistenti predefiniti"
+  },
+  "noAgentsAvailable": "Nessun agente disponibile",
+  "noModelConfigured": "Nessun modello configurato. Configuralo nelle impostazioni.",
+  "createFailed": "Creazione della conversazione non riuscita",
+  "createError": {
+    "pathVariants": {
+      "WORKSPACE_PATH_UNAVAILABLE": "Il percorso del workspace selezionato non è disponibile. Verifica che il percorso del workspace \"{{workspacePath}}\" esista e sia accessibile."
+    },
+    "codes": {
+      "TEAM_ASSISTANT_ID_REQUIRED": "Seleziona un assistente prima di creare il team.",
+      "TEAM_ASSISTANT_NOT_FOUND": "L'assistente {{assistantId}} non è più disponibile. Aggiorna l'elenco degli assistenti e scegline un altro.",
+      "TEAM_ASSISTANT_FIELD_UNSUPPORTED": "Usa assistant_id invece di {{field}}."
+    }
+  },
+  "agentError": {
+    "fallbackTitle": "L'agente non è riuscito a rispondere",
+    "errorCode": "Codice errore",
+    "retryable": "Riprovabile",
+    "notRetryable": "Richiede configurazione",
+    "resolutionPrefix": "Suggerimento: ",
+    "resolution": {
+      "retry": "Riprova più tardi o invia di nuovo questo messaggio.",
+      "wait_for_current_response": "Attendi la fine della risposta corrente prima di inviare un altro messaggio.",
+      "start_new_session": "Avvia una nuova conversazione prima di continuare.",
+      "reconnect_agent": "Riavvia o riconnetti l'agente selezionato, poi riprova.",
+      "check_agent_login": "Accedi all'agente selezionato o aggiorna le sue credenziali.",
+      "check_agent_installation": "Controlla l'installazione dell'agente e la configurazione del comando locale.",
+      "check_agent_version": "Controlla il protocollo dell'agente e la compatibilità della versione.",
+      "check_local_command": "Installa il comando mancante oppure verifica che sia stato aggiunto a PATH.",
+      "check_provider_credentials": "Controlla la chiave API o le credenziali dell'account del provider del modello nelle impostazioni.",
+      "check_provider_billing": "Controlla il saldo, i crediti o la quota del provider del modello.",
+      "check_provider_base_url": "Controlla l'URL di base, il percorso API, il proxy e la compatibilità API del provider del modello.",
+      "change_model": "Scegli un modello disponibile per l'account corrente che supporti questa richiesta.",
+      "reduce_context": "Riduci il contenuto del messaggio, i file referenziati o la dimensione del contesto, poi riprova.",
+      "send_feedback": "Invia un feedback con i log così che il team possa indagare."
+    },
+    "ownership": {
+      "aionui": "App",
+      "user_agent": "Agente",
+      "user_llm_provider": "Provider del modello",
+      "unknown_upstream": "Upstream"
+    },
+    "codes": {
+      "AIONUI_STREAM_BROKEN": {
+        "title": "Il flusso di risposta è stato interrotto",
+        "body": "L'app ha accettato il tuo messaggio ma il flusso di risposta è terminato inaspettatamente. Riprova; se accade di nuovo, invia un feedback."
+      },
+      "AIONUI_STATE_INCONSISTENT": {
+        "title": "Lo stato della conversazione è fuori sincrono",
+        "body": "Lo stato della conversazione è fuori sincrono. Riavvia questa chat o ricarica l'app prima di riprovare."
+      },
+      "AIONUI_PERMISSION_ERROR": {
+        "title": "Impossibile accedere alla risorsa richiesta",
+        "body": "Un controllo locale di autorizzazioni o del file system non è riuscito. Controlla il percorso del progetto e i permessi dell'app, poi riprova."
+      },
+      "AIONUI_INTERNAL_ERROR": {
+        "title": "La richiesta non è riuscita nell'app",
+        "body": "La richiesta non è riuscita durante l'elaborazione nell'app. Riprova una volta; se si ripete, invia un feedback."
+      },
+      "AIONUI_CONVERSATION_BUSY": {
+        "title": "La conversazione è occupata",
+        "body": "Un'altra risposta è ancora in corso. Attendi che termini prima di inviare un nuovo messaggio."
+      },
+      "USER_AGENT_NOT_INSTALLED": {
+        "title": "L'agente selezionato non è installato",
+        "body": "Installa la CLI o l'app richiesta da questo agente, poi riconnettilo nelle impostazioni."
+      },
+      "USER_AGENT_STARTUP_FAILED": {
+        "title": "Impossibile avviare l'agente selezionato",
+        "body": "Il processo dell'agente è terminato prima di essere pronto. Controlla l'installazione, lo stato di accesso e la configurazione del comando locale."
+      },
+      "USER_AGENT_OPENCLAW_GATEWAY_UNREACHABLE": {
+        "title": "OpenClaw Gateway non è raggiungibile",
+        "body": "OpenClaw Gateway non è in esecuzione o non è raggiungibile all'indirizzo 127.0.0.1:18789.\n\nAvvia OpenClaw Gateway e riprova. Puoi eseguire:\nopenclaw gateway status\nopenclaw gateway start"
+      },
+      "USER_AGENT_DISCONNECTED": {
+        "title": "L'agente selezionato si è disconnesso",
+        "body": "La connessione dell'agente si è chiusa durante la gestione di questo messaggio. Riavvia o riconnetti l'agente, poi riprova."
+      },
+      "USER_AGENT_AUTH_REQUIRED": {
+        "title": "L'agente selezionato richiede l'autenticazione",
+        "body": "Accedi all'agente selezionato o aggiorna le sue credenziali, poi invia di nuovo il messaggio."
+      },
+      "USER_AGENT_SESSION_NOT_FOUND": {
+        "title": "La sessione dell'agente è andata persa",
+        "body": "L'agente ha segnalato che questa sessione non è stata trovata o non è più nota."
+      },
+      "USER_AGENT_UNSUPPORTED_METHOD": {
+        "title": "L'agente selezionato non supporta questa azione",
+        "body": "L'agente ha segnalato che il metodo ACP richiesto non è supportato o non è disponibile."
+      },
+      "USER_AGENT_INVALID_PARAMS": {
+        "title": "L'agente selezionato ha rifiutato la richiesta",
+        "body": "L'agente ha segnalato che i parametri della richiesta non sono validi."
+      },
+      "USER_AGENT_HANDSHAKE_FAILED": {
+        "title": "Handshake dell'agente non riuscito",
+        "body": "L'agente selezionato non è riuscito a completare l'handshake di avvio. Riavvia o riconnetti l'agente, poi riprova."
+      },
+      "USER_AGENT_HANDSHAKE_TIMEOUT": {
+        "title": "Handshake dell'agente scaduto",
+        "body": "L'agente selezionato non ha completato l'handshake di avvio in tempo. Verifica se è ancora in avvio o bloccato, poi riprova."
+      },
+      "USER_AGENT_ACP_INIT_FAILED": {
+        "title": "Inizializzazione del protocollo dell'agente non riuscita",
+        "body": "L'app non è riuscita a inizializzare una sessione Agent Client Protocol con questo agente."
+      },
+      "USER_AGENT_PROTOCOL_PARSE_ERROR": {
+        "title": "L'agente ha segnalato un errore di analisi del protocollo",
+        "body": "L'agente selezionato ha segnalato che un messaggio ACP/JSON-RPC non può essere analizzato."
+      },
+      "USER_AGENT_INVALID_REQUEST": {
+        "title": "L'agente ha segnalato una richiesta di protocollo non valida",
+        "body": "L'agente selezionato ha segnalato che l'oggetto della richiesta ACP/JSON-RPC non è valido."
+      },
+      "USER_AGENT_RESOURCE_NOT_FOUND": {
+        "title": "L'agente non ha trovato una risorsa richiesta",
+        "body": "L'agente selezionato ha segnalato che una risorsa richiesta, come un file, non è stata trovata."
+      },
+      "USER_AGENT_PROTOCOL_ERROR": {
+        "title": "L'agente ha restituito un errore di protocollo",
+        "body": "L'agente selezionato ha restituito un codice di errore ACP non standard."
+      },
+      "USER_AGENT_PROTOCOL_MISMATCH": {
+        "title": "Le versioni del protocollo dell'agente sono incompatibili",
+        "body": "L'app e l'agente selezionato non sono riusciti a usare una versione compatibile del protocollo ACP."
+      },
+      "USER_AGENT_NO_PREVIOUS_SESSION": {
+        "title": "La sessione precedente dell'agente non è disponibile",
+        "body": "L'agente non può riprendere la sessione precedente. Avvia una nuova conversazione per continuare."
+      },
+      "USER_AGENT_COMMAND_NOT_FOUND": {
+        "title": "Comando dell'agente non trovato",
+        "body": "Il comando dell'agente configurato non è stato trovato. Installalo o aggiorna il percorso del comando nelle impostazioni."
+      },
+      "USER_AGENT_MISSING_ENV": {
+        "title": "All'ambiente dell'agente mancano variabili richieste",
+        "body": "L'agente ha bisogno di variabili d'ambiente non configurate. Aggiungile nelle impostazioni o nell'ambiente della shell, poi riconnetti."
+      },
+      "USER_LLM_PROVIDER_AUTH_FAILED": {
+        "title": "Autenticazione con il provider del modello non riuscita",
+        "body": "Il provider selezionato ha rifiutato la chiave API o le credenziali dell'account. Controlla le impostazioni del provider e riprova."
+      },
+      "USER_LLM_PROVIDER_AWS_SSO_EXPIRED": {
+        "title": "Sessione AWS SSO scaduta",
+        "body": "La tua sessione AWS SSO è scaduta. Esegui 'aws sso login' per il profilo corrispondente, poi invia di nuovo il messaggio."
+      },
+      "USER_LLM_PROVIDER_CONFIG_ERROR": {
+        "title": "Configurazione del provider del modello non valida",
+        "body": "Non è stato possibile costruire la richiesta al provider dalle impostazioni correnti. Controlla credenziali, regione, URL di base e configurazione specifica del provider prima di riprovare."
+      },
+      "USER_LLM_PROVIDER_MODEL_NOT_FOUND": {
+        "title": "Il modello selezionato non è stato trovato",
+        "body": "Il provider non riconosce questo nome di modello. Scegli un modello disponibile dalle impostazioni e riprova."
+      },
+      "USER_LLM_PROVIDER_RATE_LIMITED": {
+        "title": "Limite di richieste del provider del modello raggiunto",
+        "body": "Il provider sta limitando temporaneamente le richieste. Attendi un momento, riduci la frequenza delle richieste o cambia modello."
+      },
+      "USER_LLM_PROVIDER_TIMEOUT": {
+        "title": "Timeout della richiesta al provider del modello",
+        "body": "Il provider non ha risposto in tempo. Riprova più tardi o passa a un provider più stabile."
+      },
+      "USER_LLM_PROVIDER_NETWORK_ERROR": {
+        "title": "Impossibile raggiungere il provider del modello",
+        "body": "Un errore di rete o DNS ha impedito l'accesso al provider. Controlla rete, proxy e URL di base."
+      },
+      "USER_LLM_PROVIDER_GATEWAY_ERROR": {
+        "title": "Servizio del provider del modello non disponibile",
+        "body": "Il provider ha restituito un errore di gateway o di servizio. Riprova più tardi o usa un altro provider."
+      },
+      "USER_LLM_PROVIDER_PERMISSION_DENIED": {
+        "title": "Permesso negato dal provider del modello",
+        "body": "L'account del provider non ha i permessi per questo modello o operazione. Controlla i permessi dell'account o scegli un altro modello."
+      },
+      "USER_LLM_PROVIDER_BILLING_REQUIRED": {
+        "title": "È richiesta la fatturazione per il provider del modello",
+        "body": "Il provider selezionato necessita di fatturazione attiva, crediti o quota per completare questa richiesta."
+      },
+      "USER_LLM_PROVIDER_UNSUPPORTED_MODEL": {
+        "title": "Il modello non supporta questa richiesta",
+        "body": "Il modello selezionato non è disponibile o non supporta la funzionalità richiesta. Scegli un modello supportato e riprova."
+      },
+      "USER_LLM_PROVIDER_ENDPOINT_NOT_FOUND": {
+        "title": "Endpoint del provider del modello non trovato",
+        "body": "L'endpoint del provider o il percorso API non è stato trovato. Controlla l'URL di base, il nome della distribuzione e la compatibilità API."
+      },
+      "USER_LLM_PROVIDER_INVALID_REQUEST": {
+        "title": "Richiesta rifiutata dal provider del modello",
+        "body": "Il provider ha segnalato che la richiesta non è valida. Semplifica il messaggio o controlla le impostazioni del modello/provider."
+      },
+      "USER_LLM_PROVIDER_INVALID_TOOL_SCHEMA": {
+        "title": "Schema dello strumento rifiutato dal provider",
+        "body": "Il provider ha rifiutato una definizione di strumento in questa richiesta. Aggiorna l'agente o disattiva lo strumento incompatibile, poi riprova."
+      },
+      "USER_LLM_PROVIDER_CONTEXT_TOO_LARGE": {
+        "title": "Il contesto è troppo grande per il modello",
+        "body": "La richiesta supera il limite di contesto del modello. Riduci il contenuto del messaggio, i file referenziati o la cronologia della conversazione, poi riprova."
+      },
+      "USER_LLM_PROVIDER_EMPTY_RESPONSE": {
+        "title": "Il provider del modello ha restituito una risposta vuota",
+        "body": "Il provider ha completato la richiesta senza contenuto utilizzabile. Riprova una volta o cambia provider se si ripete."
+      },
+      "WORKSPACE_PATH_RUNTIME_UNAVAILABLE": {
+        "title": "L'agente corrente non è riuscito a funzionare in questo percorso del workspace",
+        "body": "Verifica che il percorso del workspace corrente esista.",
+        "bodyWithPath": "L'agente corrente non è riuscito a funzionare nel percorso del workspace \"{{workspacePath}}\". Verifica che il percorso del workspace esista."
+      },
+      "UNKNOWN_UPSTREAM_ERROR": {
+        "title": "L'agente o il provider upstream non è riuscito",
+        "body": "L'app ha ricevuto un errore upstream ma non ha potuto classificare se provenisse dall'agente, dal provider, dalla rete o dall'ambiente locale."
+      },
+      "MCP_HTTP_RESPONSE_READ_FAILED": {
+        "title": "Impossibile leggere la risposta dell'helper del team",
+        "body": "AionUi non è riuscita a leggere la risposta locale dell'helper del team. Riprova una volta e, se continua a verificarsi, riavvia l'app."
+      },
+      "MCP_TOOL_REMOTE_ERROR": {
+        "title": "L'helper locale del team ha rifiutato la richiesta",
+        "body": "L'helper locale del team ha restituito un errore durante l'elaborazione di questa richiesta. Controlla i dettagli di seguito e riprova dopo aver modificato l'azione del team."
+      },
+      "MCP_TOOL_RESPONSE_UNEXPECTED": {
+        "title": "L'helper del team ha restituito una risposta inattesa",
+        "body": "AionUi ha ricevuto una risposta inattesa dall'helper locale del team. Riprova una volta e segnalalo se il problema persiste."
+      },
+      "MCP_TCP_READ_FAILED": {
+        "title": "Impossibile leggere dall'helper locale del team",
+        "body": "AionUi non è riuscita a leggere la risposta TCP dell'helper locale del team. Riprova una volta e riavvia l'app se continua a fallire."
+      },
+      "TEAM_SERVICE_UNAVAILABLE": {
+        "title": "Il servizio team non è ancora pronto",
+        "body": "La sessione locale del team è ancora in avvio o è stata interrotta. Attendi un momento e riprova."
+      },
+      "TEAM_ASSISTANT_ID_REQUIRED": {
+        "title": "È necessario selezionare un assistente per il team",
+        "body": "Scegli un assistente reale dal catalogo degli assistenti disponibili prima di creare o avviare un membro del team."
+      },
+      "TEAM_ASSISTANT_NOT_FOUND": {
+        "title": "L'assistente selezionato non è più disponibile",
+        "body": "Aggiorna il catalogo degli assistenti, poi scegli un altro assistente per questo membro del team."
+      },
+      "TEAM_ASSISTANT_FIELD_UNSUPPORTED": {
+        "title": "La richiesta ha usato un campo di identità legacy del team",
+        "body": "Questa azione del team deve usare assistant_id invece dei campi legacy di backend o agente."
+      }
+    }
+  },
+  "workspace": {
+    "title": "Progetto",
+    "pasteConfirm_title": "Incolla file",
+    "pasteConfirm_message": "Sei sicuro di voler incollare '{{name}}' nella cartella selezionata ({{target}})?",
+    "pasteConfirm_paste": "Incolla",
+    "pasteConfirm_cancel": "Annulla",
+    "pasteConfirm_noAsk": "Non chiedermelo più",
+    "pasteConfirm_fileName": "Nome file",
+    "pasteConfirm_targetFolder": "Cartella di destinazione",
+    "pasteConfirm_multipleFiles": "{{count}} file",
+    "empty": "È vuota",
+    "emptyDescription": "I file appariranno qui dopo aver caricato file o aperto una cartella",
+    "searchPlaceholder": "Cerca file...",
+    "createNewConversation": "Crea nuova chat nel progetto corrente",
+    "search.empty": "La ricerca non ha prodotto risultati",
+    "addFile": "Aggiungi file",
+    "refresh": "Aggiorna",
+    "temporarySpace": "Spazio temporaneo",
+    "dragOverlayTitle": "Rilascia per importare",
+    "dragOverlayDesc": "Trascina file o cartelle qui per copiarli in questo progetto.",
+    "dragOverlayHint": "Suggerimento: rilascia in qualsiasi punto per importare nella cartella selezionata.",
+    "dragNoFiles": "Nessun file valido rilevato. Trascina da Finder/Esplora file.",
+    "dragFailed": "Importazione dei file trascinati non riuscita.",
+    "contextMenu": {
+      "open": "Apri",
+      "openLocation": "Mostra nella cartella",
+      "preview": "Anteprima",
+      "previewFailed": "Anteprima non riuscita",
+      "deleteTitle": "Elimina file",
+      "deleteConfirm": "Questo eliminerà il file dal sistema. Continuare?",
+      "deleteSuccess": "Eliminato con successo",
+      "deleteFailed": "Eliminazione non riuscita",
+      "rename": "Rinomina",
+      "renameTitle": "Rinomina",
+      "renamePlaceholder": "Inserisci nuovo nome",
+      "renameSuccess": "Rinominato con successo",
+      "renameFailed": "Rinomina non riuscita",
+      "renameEmpty": "Il nome non può essere vuoto",
+      "renameTimeout": "Timeout della richiesta di rinomina, riprova",
+      "addToChat": "Aggiungi alla chat",
+      "addedToChat": "Aggiunto alla chat",
+      "openFailed": "Apertura non riuscita",
+      "revealFailed": "Apertura della cartella contenitore non riuscita",
+      "download": "Scarica",
+      "downloadSuccess": "Download riuscito",
+      "downloadFailed": "Download non riuscito"
+    },
+    "preview": {
+      "errors": {
+        "outsideSandbox": "Il file è fuori dalla sandbox del progetto, impossibile mostrare l'anteprima.",
+        "notFound": "Il file non esiste o è stato eliminato.",
+        "timeout": "Timeout durante la lettura del file. Riprova."
+      }
+    },
+    "changes": {
+      "tab": "Modifiche",
+      "filesTab": "File",
+      "currentBranchLabel": "Branch corrente",
+      "summary": "{{count}} file modificati",
+      "insertions": "+{{count}} aggiunte",
+      "deletions": "-{{count}} eliminazioni",
+      "empty": "Nessuna modifica ancora",
+      "emptyDescription": "Le modifiche ai file appariranno qui quando l'AI modifica i file",
+      "refresh": "Aggiorna",
+      "staged": "Modifiche in stage",
+      "unstaged": "Modifiche",
+      "changedFiles": "File modificati",
+      "stage": "Metti in stage",
+      "stageAll": "Metti in stage tutte le modifiche",
+      "unstage": "Rimuovi dallo stage",
+      "unstageAll": "Rimuovi tutte dallo stage",
+      "discard": "Scarta modifiche",
+      "reset": "Ripristina modifiche",
+      "noUnstaged": "Nessuna modifica non in stage",
+      "noStaged": "Nessuna modifica in stage"
+    },
+    "openWorkspace": "Apri cartella del progetto",
+    "openWith": {
+      "vscode": "VS Code",
+      "terminal": "Terminale",
+      "explorer": "Esplora file",
+      "browser": "Browser"
+    }
+  },
+  "minimap": {
+    "searchAria": "Cerca nella conversazione",
+    "searchHint": "Clicca qui per cercare parole chiave",
+    "empty": "Nessuno scambio domanda/risposta ancora",
+    "noMatch": "Nessun contenuto corrispondente trovato",
+    "count": "{{count}} turni",
+    "count_one": "{{count}} turno",
+    "count_other": "{{count}} turni"
+  },
+  "chat": {
+    "noModelSelected": "Nessun modello selezionato per la sessione corrente, impossibile inviare il messaggio",
+    "sendMessageTo": "Invia messaggio a {{model}}",
+    "processing": "Elaborazione...",
+    "quotaExceededTitle": "Quota del modello raggiunta",
+    "quotaExceededBody": "La quota del modello corrente è esaurita. Passare a {{model}} per continuare?",
+    "quotaExceededNoFallback": "Quota del modello raggiunta. Passa a un altro modello disponibile.",
+    "quotaSwitched": "Passato a {{model}}.",
+    "apiErrorNoCli": "Errore API. Nessun agente CLI disponibile come fallback.",
+    "apiErrorSwitchFailed": "Creazione della conversazione di fallback non riuscita.",
+    "apiErrorSwitched": "Errore API, passaggio automatico alla CLI {{cli}}",
+    "confirmationLoadError": "Caricamento della finestra di conferma non riuscito",
+    "tryAnotherAgent": "Prova un altro agente:",
+    "switchAgentFailed": "Cambio agente non riuscito",
+    "speech": {
+      "recordTooltip": "Avvia input vocale",
+      "recordTooltipWithShortcut": "Input vocale cmd+M",
+      "pickFileTooltip": "Seleziona un file audio",
+      "stopTooltip": "Interrompi registrazione",
+      "processing": "Trascrizione audio...",
+      "unsupported": "L'input vocale non è disponibile in questo ambiente",
+      "startShort": "Mic",
+      "stopShort": "Interrompi",
+      "transcribingShort": "...",
+      "audioCaptureError": "Nessun microfono rilevato",
+      "emptyTranscript": "Nessun parlato rilevato",
+      "fileTooLarge": "Il file audio è troppo grande",
+      "networkError": "Errore di rete durante la trascrizione audio",
+      "notConfigured": "La sintesi vocale in testo non è ancora configurata",
+      "permissionDenied": "Autorizzazione al microfono negata",
+      "recordingUnsupported": "La registrazione dal vivo non è supportata qui. Carica invece un file audio",
+      "transcriptionFailed": "Trascrizione audio non riuscita",
+      "genericError": "Input vocale non riuscito. Riprova"
+    }
+  },
+  "sideQuestion": {
+    "title": "Domanda laterale",
+    "description": "Fai una domanda veloce sulla conversazione corrente",
+    "started": "Avvio della domanda laterale...",
+    "answered": "Domanda laterale a cui è stata data risposta.",
+    "noAnswer": "La domanda laterale non ha avuto una risposta chiara nella conversazione corrente.",
+    "loading": "Sto pensando...",
+    "parentTaskRunning": "L'attività principale è ancora in esecuzione in background.",
+    "dismissHint": "Premi Escape, Invio o Spazio per chiudere",
+    "unsupported": "Le domande laterali non sono disponibili per questa conversazione.",
+    "alreadyRunning": "Una domanda laterale è già in esecuzione.",
+    "attachmentsNotAllowed": "Le domande laterali non possono includere file o frammenti DOM.",
+    "emptyQuestion": "Inserisci una domanda laterale dopo /btw.",
+    "toolsRequired": "/btw può rispondere solo a domande basate su ciò che è già in questa conversazione. Non ha accesso a ricerca, navigazione o recupero di nuove informazioni.",
+    "error": "Impossibile rispondere alla domanda laterale."
+  },
+  "commandQueue": {
+    "title": "Casella bozze",
+    "clear": "Svuota casella bozze",
+    "edit": "Modifica",
+    "editing": "In modifica",
+    "editPlaceholder": "Aggiorna il comando in coda prima che venga eseguito.",
+    "cancelEdit": "Annulla",
+    "saveEdit": "Salva",
+    "moreActions": "Altre azioni",
+    "reorder": "Trascina per riordinare il comando in coda",
+    "remove": "Rimuovi",
+    "files": "{{count}} file",
+    "files_one": "{{count}} file",
+    "files_other": "{{count}} file",
+    "pausedAfterFailure": "Il comando successivo in coda non è stato avviato. Modificalo, riordinalo o rimuovilo per continuare.",
+    "emptyInput": "I comandi in coda non possono essere vuoti.",
+    "queueFull": "La coda è piena. Rimuovi un comando prima di aggiungerne altri.",
+    "inputTooLong": "Questo comando in coda è troppo lungo. Accorcialo prima di inviarlo.",
+    "tooManyFiles": "Troppi file allegati a questo comando in coda.",
+    "queueTooLarge": "I dati della coda sono troppo grandi per essere salvati in sicurezza. Rimuovi prima alcuni comandi in coda.",
+    "sendNow": "Invia ora",
+    "modeToggle": "Cambia modalità di invio",
+    "help": "Aiuto",
+    "helpIntro": "I messaggi che invii mentre l'AI sta rispondendo restano in attesa qui.",
+    "helpAuto": ": inviati automaticamente uno alla volta al termine di ogni risposta.",
+    "helpManual": ": tenuti qui senza invio; inviali singolarmente con Invia ora.",
+    "clearConfirmTitle": "Svuotare la casella bozze di invio?",
+    "clearConfirmContent": "Tutti i messaggi in attesa verranno rimossi. L'operazione non può essere annullata.",
+    "mode": {
+      "auto": "Invio automatico",
+      "manual": "Invio manuale"
+    },
+    "addToQueue": "Salva nella casella bozze",
+    "addToQueueShortcut": "⌘ + Invio / Ctrl + Invio",
+    "midturnBlocked": "Questo agente sta ancora lavorando, quindi il messaggio non può essere inviato direttamente. Salvalo nella casella bozze e invialo più tardi.",
+    "enterShortcut": "Invio",
+    "actionMode": "Scegli azione di invio",
+    "midturnBlockedSendHint": "Questo agente sta ancora lavorando, quindi il messaggio non può essere inviato direttamente. Salvalo nella casella bozze e invialo più tardi.",
+    "addToQueueBusyHint": "Salva nella casella bozze e invia più tardi."
+  },
+  "contextUsage": {
+    "contextUsed": "contesto usato",
+    "tokensUsed": "{{tokens}} token usati",
+    "windowUnknown": "Dimensione della finestra di contesto sconosciuta",
+    "sessionCost": "Costo sessione",
+    "input": "Input",
+    "output": "Output",
+    "thought": "Ragionamento",
+    "cachedRead": "Lettura cache",
+    "cachedWrite": "Scrittura cache"
+  },
+  "skill_generator": {
+    "title": "Genera skill/regola",
+    "generate": "Genera",
+    "description": "Analizza la cronologia delle conversazioni per generare:",
+    "type_skill": "Skill (Python)",
+    "type_rule": "Regola (JSON/MD)",
+    "name_label": "Nome agente:",
+    "name_placeholder": "es. Traduttore Excel",
+    "menu_generate": "Genera dalla cronologia",
+    "menu_load": "Carica regola/skill",
+    "load_title": "Carica regola/skill",
+    "load_error": "Caricamento file non riuscito",
+    "no_files": "Nessun file pertinente trovato nel progetto",
+    "read_error": "Lettura file non riuscita",
+    "rule_loaded": "Regola caricata con successo",
+    "no_workspace": "Nessun progetto configurato",
+    "name_required": "Inserisci un nome per il preset",
+    "no_history": "Nessuna cronologia conversazioni trovata",
+    "request_sent": "Richiesta inviata all'agente",
+    "failed": "Generazione non riuscita",
+    "preset_registered": "Preset agente registrato con successo!"
+  },
+  "thinking": {
+    "complete": "Ragionamento completato",
+    "label": "Sto pensando..."
+  },
+  "skills": {
+    "loaded": "Skill caricati",
+    "slashHint": "Skill"
+  },
+  "mcp": {
+    "loaded": "MCP caricati",
+    "managementHint": "Se un MCP sembra anomalo, di solito è causato dalla configurazione JSON dell'MCP. Vai nelle impostazioni Strumenti e provalo lì.",
+    "openSettings": "Apri impostazioni Strumenti",
+    "status": {
+      "loaded": "Caricato",
+      "failed": "Non riuscito",
+      "unsupported": "Non supportato"
+    },
+    "selected": "MCP selezionato"
+  },
+  "runtimePreparing": {
+    "sendboxHint": "Preparazione dell'ambiente di runtime. Il primo avvio può richiedere un po' più di tempo."
+  },
+  "sendbox": {
+    "hint": "Digita / per i comandi, @ per referenziare file, ↑/↓ per la cronologia messaggi",
+    "mediaPathFallback": "Questo agente non supporta nativamente questo tipo di file; verrà inviato come percorso file.",
+    "hintWithSessions": "Digita / per i comandi, @ per i file, @@ per le conversazioni, ↑/↓ per la cronologia"
+  },
+  "agentTip": {
+    "codes": {
+      "ACP_EMPTY_TURN": {
+        "body": "Questa richiesta non ha prodotto alcuna risposta visibile."
+      },
+      "ACP_EMPTY_TURN_NEEDS_AUTH": {
+        "body": "Questa richiesta non ha prodotto alcuna risposta visibile. Se hai già effettuato l'accesso, potrebbe trattarsi di un problema temporaneo del backend o della connessione — riprova o avvia una nuova conversazione. Se non hai ancora effettuato l'accesso, puoi accedere — {{hint}}."
+      },
+      "ACP_EMPTY_TURN_TOKEN_LIMIT": {
+        "body": "Questa richiesta non ha prodotto alcuna risposta visibile. La conversazione corrente potrebbe avvicinarsi al limite di lunghezza del contesto — riprova o avvia una nuova conversazione e riprova."
+      },
+      "ACP_EMPTY_TURN_MAX_TOKENS": {
+        "body": "Questa richiesta ha raggiunto il limite di token di output del modello prima di produrre una risposta visibile."
+      },
+      "ACP_EMPTY_TURN_MAX_TURN_REQUESTS": {
+        "body": "Questa richiesta ha raggiunto il limite di richieste del modello prima di produrre una risposta visibile."
+      },
+      "ACP_EMPTY_TURN_REFUSAL": {
+        "body": "Il modello ha rifiutato questa richiesta prima di produrre una risposta visibile."
+      },
+      "ANTIGRAVITY_STEPS_FAILED": {
+        "body": "{{count}} passaggio/i non riuscito/i e NON ha/hanno avuto effetto. agy termina questi turni come riusciti, quindi controlla il risultato piuttosto che la risposta."
+      },
+      "CLI_VERSION_OLDER": {
+        "body": "La versione installata di {{cli}} è precedente a quella verificata da AionUi; potrebbero mancare alcune funzionalità. Valuta di aggiornare {{cli}}. (installata {{reported}} / verificata da AionUi: {{verified}})"
+      },
+      "CLI_VERSION_NEWER": {
+        "body": "La versione installata di {{cli}} è più recente di quella verificata da AionUi. Dovrebbe comunque funzionare; segnala eventuali comportamenti anomali. (installata {{reported}} / verificata da AionUi: {{verified}})"
+      },
+      "CODEX_RETRYING": {
+        "body": "{{detail}} (tentativo {{attempts}}, {{elapsed}} finora — il provider dell'agente continua a interrompere la connessione; AionUi è in attesa.)"
+      }
+    }
+  },
+  "notFound": "Conversazione non trovata o eliminata",
+  "explorer": {
+    "addFolder": "Aggiungi cartella al progetto",
+    "refreshFiles": "Aggiorna file",
+    "refreshChanges": "Aggiorna modifiche",
+    "collapseAll": "Comprimi tutto",
+    "removeFolder": "Rimuovi dal progetto",
+    "attachDuplicate": "Questa cartella è già nel progetto",
+    "attachOverlap": "Questa cartella si sovrappone a una cartella già presente nel progetto",
+    "attachFailed": "Impossibile aggiungere la cartella",
+    "removeFailed": "Impossibile rimuovere la cartella",
+    "contextMenu": {
+      "rename": "Rinomina",
+      "newFile": "Nuovo file",
+      "newDir": "Nuova cartella",
+      "addToChat": "Aggiungi alla chat",
+      "copyRelativePath": "Copia percorso relativo",
+      "copyAbsolutePath": "Copia percorso assoluto"
+    },
+    "namePlaceholder": "Nome",
+    "deleteConfirm": "Eliminare “{{name}}”? L'operazione non può essere annullata.",
+    "renameFailed": "Impossibile rinominare",
+    "newFileFailed": "Impossibile creare il file",
+    "newDirFailed": "Impossibile creare la cartella",
+    "tabs": {
+      "files": "File",
+      "changes": "Modifiche"
+    },
+    "addedToChat": "{{name}} aggiunto alla chat",
+    "imported": "Importati {{count}} file",
+    "importPartialFailed": "{{copied}} copiati, {{failed}} non riusciti (conflitti di nome o non supportati)",
+    "importFailed": "Importazione file non riuscita",
+    "copyNodeFailed": "Copia non riuscita",
+    "moveNodeFailed": "Spostamento non riuscito",
+    "search": {
+      "placeholder": "Cerca file per nome",
+      "searching": "Ricerca in corso…",
+      "empty": "Nessun file corrispondente",
+      "limitReached": "Visualizzati i primi {{count}} — restringi la ricerca per affinare"
+    },
+    "scm": {
+      "notARepository": "Cartella non sotto controllo di versione",
+      "noChanges": "Nessuna modifica",
+      "loading": "Caricamento modifiche…",
+      "loadFailed": "Impossibile caricare le modifiche",
+      "groups": {
+        "staged": "Modifiche in stage",
+        "unstaged": "Modifiche",
+        "changes": "Modifiche",
+        "blocked": "Da risolvere"
+      },
+      "sections": {
+        "repositories": "Repository",
+        "changes": "Modifiche"
+      },
+      "viewAsTree": "Vista ad albero",
+      "viewAsList": "Vista elenco",
+      "worktree": "Worktree",
+      "expandWorktrees": "Mostra worktree",
+      "collapseWorktrees": "Nascondi worktree",
+      "state": {
+        "created": "Aggiunto",
+        "modified": "Modificato",
+        "deleted": "Eliminato",
+        "renamed": "Rinominato",
+        "conflicted": "Conflitto",
+        "unknown": "Stato non riconosciuto"
+      },
+      "badge": {
+        "created": "A",
+        "modified": "M",
+        "deleted": "D",
+        "renamed": "R",
+        "conflicted": "!",
+        "unknown": "?"
+      },
+      "conflictedHint": "Risolvi prima questo conflitto fuori da AionUi",
+      "opaqueHint": "Questo stato proviene da un backend più recente — visualizzato in sola lettura",
+      "degraded": "L'aggiornamento è in esecuzione in modalità più lenta perché l'indice di git non può essere aggiornato",
+      "truncated": "Troppe modifiche da elencare — visualizzata solo la prima parte",
+      "renamedFrom": "{{from}} → {{to}}",
+      "diff": {
+        "loading": "Caricamento diff…",
+        "failed": "Impossibile caricare il diff",
+        "binary": "File binario — nessun diff testuale",
+        "truncated": "Diff troncato (file grande)",
+        "empty": "Nessuna modifica testuale",
+        "close": "Chiudi diff"
+      },
+      "actions": {
+        "stage": "Metti in stage le modifiche",
+        "unstage": "Rimuovi dallo stage le modifiche",
+        "discard": "Scarta le modifiche",
+        "stageAll": "Metti tutto in stage",
+        "unstageAll": "Rimuovi tutto dallo stage",
+        "blockedHint": "Risolvi il conflitto fuori da AionUi prima di mettere in stage o scartare",
+        "confirmDiscardTitle": "Scartare le modifiche?",
+        "confirmDiscardTracked": "Le modifiche a {{count}} file andranno perse. L'operazione non può essere annullata.",
+        "confirmDiscardUntracked": "{{count}} nuovi file verranno spostati nel cestino.",
+        "confirmDiscardMixed": "Le modifiche a {{tracked}} file andranno perse e non potranno essere annullate; {{untracked}} nuovi file andranno nel cestino.",
+        "discardConfirmButton": "Scarta",
+        "okStage": "{{count}} file messi in stage",
+        "okStage_one": "{{count}} file messo in stage",
+        "okStage_other": "{{count}} file messi in stage",
+        "okUnstage": "{{count}} file rimossi dallo stage",
+        "okUnstage_one": "{{count}} file rimosso dallo stage",
+        "okUnstage_other": "{{count}} file rimossi dallo stage",
+        "okDiscard": "{{count}} file scartati",
+        "okDiscard_one": "{{count}} file scartato",
+        "okDiscard_other": "{{count}} file scartati",
+        "partial": "{{succeeded}} di {{total}} completati — {{failed}} non completati",
+        "partialDetail": "Non completati: {{files}}",
+        "rejectedBlocked": "Nessuna modifica effettuata — risolvi prima il conflitto",
+        "rejectedUnsupported": "Questo repository non supporta questa azione",
+        "rejectedFailed": "L'azione non è stata completata",
+        "retry": "Riprova",
+        "notSent": "La richiesta non ha raggiunto il backend — nessuna modifica effettuata. Puoi riprovare.",
+        "outcomeUnknown": "La connessione si è interrotta prima di ricevere una risposta — questa azione potrebbe essere stata completata o meno. Aggiorna e controlla l'elenco dei file prima di riprovare.",
+        "allFailed": "Nessuno dei {{count}} file è stato elaborato",
+        "allFailed_one": "{{count}} file non è stato elaborato",
+        "allFailed_other": "Nessuno dei {{count}} file è stato elaborato"
+      }
+    },
+    "pathCopied": "Percorso copiato",
+    "copyFailed": "Copia del percorso non riuscita"
+  },
+  "terminal": {
+    "running": "In esecuzione",
+    "stopped": "Fermato",
+    "exited": "Uscita {{code}}",
+    "stop": "Ferma",
+    "truncated": "(output precedente troncato)",
+    "title": "Terminale",
+    "open": "Apri terminale",
+    "close": "Chiudi terminale",
+    "newTerminal": "Nuovo terminale",
+    "newTerminalTooltip": "Nuovo terminale in questa cartella",
+    "closeSession": "Chiudi terminale",
+    "resize": "Ridimensiona terminale",
+    "pending": "In attesa",
+    "starting": "Avvio del terminale…",
+    "unavailable": "Il terminale non è disponibile in questo ambiente.",
+    "sessionExpired": "Sessione scaduta. Accedi di nuovo per usare il terminale.",
+    "invalidFolder": "Questa cartella non esiste.",
+    "tooManySessions": "Troppi terminali aperti. Chiudine uno e riprova.",
+    "connectionFailed": "Impossibile raggiungere il servizio terminale.",
+    "createFailed": "Impossibile avviare un terminale.",
+    "loadFailed": "Impossibile caricare i terminali.",
+    "noTerminals": "Nessun terminale aperto in questa cartella.",
+    "retry": "Riprova",
+    "processExited": "Processo terminato: {{code}}",
+    "processTerminated": "Processo interrotto: {{signal}}",
+    "terminalClosed": "Terminale chiuso",
+    "agentActivity": "Attività agente",
+    "agentActivityEmpty": "L'agente non ha ancora eseguito comandi in questa conversazione.",
+    "agentActivityDone": "Completato",
+    "agentActivityFailed": "Non riuscito"
+  },
+  "emptyState": {
+    "greeting": "Ciao! Dimmi di cosa hai bisogno e inizierò."
+  },
+  "crossSession": {
+    "mentionAgain": "Menziona la conversazione {{name}} nella casella messaggi",
+    "mentionAgainHint": "Clicca per menzionare questa conversazione nella casella messaggi",
+    "mentionUnavailable": "Questa conversazione non può più essere menzionata.",
+    "mentionFailed": "Impossibile menzionare quella conversazione.",
+    "fromBadge": "Da conversazione {{name}}",
+    "otherWorkspace": "workspace diverso",
+    "rateLimitedTitle": "I messaggi tra conversazioni potrebbero essere in loop",
+    "rateLimited": "I messaggi automatici tra \"{{from}}\" e \"{{to}}\" sono insolitamente frequenti e potrebbero essere in loop.",
+    "stopBoth": "Ferma entrambe le conversazioni",
+    "disableFeature": "Disattiva messaggi tra conversazioni"
+  },
+  "planBar": {
+    "title": "Piano",
+    "progress": "{{completed}}/{{total}}",
+    "expand": "Espandi piano",
+    "collapse": "Comprimi piano"
+  }
+}

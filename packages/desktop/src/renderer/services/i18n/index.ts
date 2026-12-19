@@ -27,6 +27,7 @@ import ptBR from './locales/pt-BR/index';
 import deDE from './locales/de-DE/index';
 import esES from './locales/es-ES/index';
 import frFR from './locales/fr-FR/index';
+import itIT from './locales/it-IT/index';
 import faIR from './locales/fa-IR/index';
 export type { I18nKey, I18nModule } from './i18n-keys';
 
@@ -49,6 +50,7 @@ const localeData: LocaleData = {
   'de-DE': deDE,
   'es-ES': esES,
   'fr-FR': frFR,
+  'it-IT': itIT,
   'fa-IR': faIR,
 };
 

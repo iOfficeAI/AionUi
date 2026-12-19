@@ -1,0 +1,15 @@
+{
+  "selectFile": "Seleziona file",
+  "selectDirectory": "Seleziona directory",
+  "pleaseSelectFile": "Seleziona un file",
+  "pleaseSelectDirectory": "Seleziona una directory",
+  "webFsPicker": {
+    "loadFailed": "Impossibile aprire questa directory",
+    "titleDirectory": "Seleziona una cartella sul server",
+    "titleFile": "Seleziona un file sul server",
+    "selectedCount": "{{count}} selezionati",
+    "up": "Su",
+    "go": "Vai",
+    "empty": "Niente qui"
+  }
+}

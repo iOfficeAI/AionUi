@@ -167,7 +167,8 @@ describe('utils', () => {
     it('resolves unknown languages to en-US', () => {
       expect(resolveLocaleKey('en')).toBe('en-US');
       expect(resolveLocaleKey('en-US')).toBe('en-US');
-      expect(resolveLocaleKey('it')).toBe('en-US');
+      expect(resolveLocaleKey('it')).toBe('it-IT');
+      expect(resolveLocaleKey('nl')).toBe('en-US');
     });
 
     it('is case-insensitive', () => {
