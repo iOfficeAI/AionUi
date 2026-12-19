@@ -46,6 +46,122 @@
   }
 }
 
+/* Floating TTS stop control — visible in chat while a reply is being read */
+.chat-tts-control.arco-btn {
+  position: absolute;
+  right: 20px;
+  bottom: 96px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-2);
+  background: color-mix(in srgb, var(--color-bg-2) 92%, transparent);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+  animation: chat-tts-control-in 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chat-tts-control.arco-btn:hover {
+  background: var(--color-fill-2);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.chat-tts-control.arco-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.chat-tts-control__wave {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.chat-tts-control__wave span {
+  width: 2.5px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  transition: height 180ms ease;
+}
+
+.chat-tts-control__wave--active span {
+  animation: chat-tts-wave 900ms ease-in-out infinite;
+}
+
+.chat-tts-control__wave--active span:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.chat-tts-control__wave--active span:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+.chat-tts-control__label {
+  white-space: nowrap;
+}
+
+.chat-tts-control__icon {
+  flex: none;
+  color: var(--text-secondary);
+}
+
+@keyframes chat-tts-wave {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 14px;
+  }
+}
+
+@keyframes chat-tts-control-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-tts-control.arco-btn {
+    animation: none;
+    transition: none;
+  }
+
+  .chat-tts-control__wave--active span {
+    animation: none;
+    height: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .chat-tts-control.arco-btn {
+    right: 12px;
+    bottom: 86px;
+    height: 32px;
+    padding: 0 10px;
+  }
+}
+
 /* Workspace open button dropdown styles */
 .workspace-open-dropdown {
   background-color: var(--color-bg-2);

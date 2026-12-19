@@ -12,6 +12,8 @@
   "copy": "複製",
   "copySuccess": "複製成功",
   "copyFailed": "複製失敗",
+  "readAloud": "朗讀",
+  "stopReading": "停止朗讀",
   "copyLastOutput.empty": "目前沒有可複製的回覆",
   "copiedToClipboard": "已複製到剪貼簿",
   "downloadSuccess": "下載成功",

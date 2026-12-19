@@ -31,6 +31,7 @@ import BrowserDataSection from './BrowserDataSection';
 import DirInputItem from './DirInputItem';
 import PreferenceRow from './PreferenceRow';
 import VoiceInputSection from './VoiceInputSection';
+import VoiceOutputSection from './VoiceOutputSection';
 
 /**
  * System settings content component
@@ -571,6 +572,9 @@ const SystemModalContent: React.FC = () => {
 
           {/* Voice input (speech-to-text) settings */}
           <VoiceInputSection />
+
+          {/* Voice output (text-to-speech) settings */}
+          <VoiceOutputSection />
 
           {/* In-app browser: sign-in state and cache */}
           <BrowserDataSection />

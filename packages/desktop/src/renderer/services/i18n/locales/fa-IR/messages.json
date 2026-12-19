@@ -12,6 +12,8 @@
   "copy": "کپی",
   "copySuccess": "با موفقیت کپی شد",
   "copyFailed": "کپی ناموفق بود",
+  "readAloud": "خواندن با صدای بلند",
+  "stopReading": "توقف خواندن",
   "copyLastOutput.empty": "هنوز پاسخی برای کپی وجود ندارد",
   "copiedToClipboard": "در کلیپ‌بورد کپی شد",
   "downloadSuccess": "دانلود موفقیت‌آمیز بود",

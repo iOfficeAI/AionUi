@@ -5,6 +5,7 @@
  */
 
 import type { SpeechToTextConfig } from '@/common/types/provider/speech';
+import type { TextToSpeechConfig } from '@/common/types/provider/textToSpeech';
 import type { Theme } from '@/common/theme/types';
 import { buildStorage } from '@/common/platform/storage';
 
@@ -110,6 +111,7 @@ export interface ILegacyConfigStorageRefer extends IConfigStorageRefer {
     switch?: boolean;
   };
   'tools.speechToText'?: SpeechToTextConfig;
+  'tools.textToSpeech'?: TextToSpeechConfig;
   'model.config'?: unknown;
 }
 

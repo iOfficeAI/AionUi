@@ -12,6 +12,8 @@
   "copy": "コピー",
   "copySuccess": "コピーしました",
   "copyFailed": "コピーに失敗しました",
+  "readAloud": "読み上げ",
+  "stopReading": "読み上げを停止",
   "copyLastOutput.empty": "まだコピーできる応答がありません",
   "copiedToClipboard": "クリップボードにコピーしました",
   "downloadSuccess": "ダウンロードしました",

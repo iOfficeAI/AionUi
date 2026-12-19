@@ -195,6 +195,11 @@ export default defineConfig(({ mode }) => {
       base: './',
       publicDir: resolve('public'),
       appType: 'mpa',
+      // piper-tts-web dynamically imports its phonemizer/ONNX chunks inside the
+      // TTS worker; ES module workers are required for code-splitting there.
+      worker: {
+        format: 'es',
+      },
       server: {
         // Default to 5173; when occupied (e.g. another AionUi clone is running),
         // Vite auto-increments to the next available port.
