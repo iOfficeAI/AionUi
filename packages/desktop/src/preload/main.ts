@@ -54,10 +54,14 @@ contextBridge.exposeInMainWorld('electronAPI', {
 // Synchronously fetch the aioncore port and expose it to the renderer
 // via contextBridge (direct window assignment is invisible under contextIsolation).
 const backendPort = ipcRenderer.sendSync('get-backend-port') as number;
+const terminalPort = ipcRenderer.sendSync('get-terminal-port') as number;
+const terminalToken = ipcRenderer.sendSync('get-terminal-token') as string | null;
 const initialLanguage = ipcRenderer.sendSync('get-initial-language') as string | null;
 const backendStartupFailed = ipcRenderer.sendSync('get-backend-startup-failed') as boolean;
 const backendStartupFailure = ipcRenderer.sendSync('get-backend-startup-failure') as unknown;
 contextBridge.exposeInMainWorld('__backendPort', backendPort > 0 ? backendPort : 0);
+contextBridge.exposeInMainWorld('__terminalPort', terminalPort > 0 ? terminalPort : 0);
+contextBridge.exposeInMainWorld('__terminalToken', typeof terminalToken === 'string' ? terminalToken : '');
 contextBridge.exposeInMainWorld('__initialLanguage', initialLanguage ?? null);
 contextBridge.exposeInMainWorld('__aionuiE2ETest', process.env.AIONUI_E2E_TEST === '1');
 contextBridge.exposeInMainWorld('__backendStartupFailed', backendStartupFailed === true);

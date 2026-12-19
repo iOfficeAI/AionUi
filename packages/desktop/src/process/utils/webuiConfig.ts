@@ -11,6 +11,7 @@ import { networkInterfaces } from 'os';
 import { getSystemDir } from './initStorage';
 import { httpRequest } from '@/common/adapter/httpBridge';
 import { startWebHost, type WebHostHandle } from '@aionui/web-host';
+import { ensureDesktopTerminalHost, getDesktopTerminalHost } from '@process/terminal/terminalHostService';
 import { getDataPath } from './utils';
 
 const WEBUI_CONFIG_FILE = 'webui.config.json';
@@ -225,6 +226,14 @@ export async function startDesktopWebUI(opts: { port?: number; allowRemote?: boo
   const preferredPort = parsePortValue(opts.port) ?? DEFAULT_WEBUI_PORT;
   const sysDir = getSystemDir();
 
+  // Ensure the shared terminal host is up so WebUI browser clients (LAN) and
+  // the desktop renderer see the same project terminals.
+  try {
+    await ensureDesktopTerminalHost();
+  } catch (error) {
+    console.error('[WebUI] Failed to ensure desktop terminal host:', error);
+  }
+
   // Reuse the backend already spawned by backendManager.start() in src/index.ts.
   // Spawning a second backend here would race the first on the same SQLite file.
   const backendPort = (globalThis as typeof globalThis & { __backendPort?: number }).__backendPort;
@@ -251,6 +260,7 @@ export async function startDesktopWebUI(opts: { port?: number; allowRemote?: boo
     // users see divergent SQLite state between desktop app and bundled WebUI.
     dataDir: getDataPath(),
     logDir: sysDir.logDir,
+    terminalHost: getDesktopTerminalHost() ?? undefined,
     dirs: {
       cacheDir: sysDir.cacheDir,
       workDir: sysDir.workDir,

@@ -1,6 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import classNames from 'classnames';
-import { ArrowCircleLeft, ArrowLeft, ArrowRight, ExpandLeft, ExpandRight, Peoples, Search } from '@icon-park/react';
+import {
+  ArrowCircleLeft,
+  ArrowLeft,
+  ArrowRight,
+  ExpandLeft,
+  ExpandRight,
+  Peoples,
+  Search,
+  Terminal,
+} from '@icon-park/react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -18,6 +27,11 @@ import { resolveFeedbackModule } from '@/renderer/services/feedback/resolveFeedb
 import { isElectronDesktop, isMacOS } from '@/renderer/utils/platform';
 import { IS_DISCONTINUED_BUILD } from '@/renderer/utils/discontinuedBuild';
 import MigrationInviteCapsule from './MigrationInviteCapsule';
+import { Button, Tooltip } from '@arco-design/web-react';
+import {
+  toggleTerminalPanel,
+  useTerminalPanelState,
+} from '@renderer/pages/conversation/components/ChatLayout/TerminalPanel/terminalPanelStore';
 import './titlebar.css';
 
 interface TitlebarProps {
@@ -105,6 +119,7 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
   const layout = useLayoutContext();
   const navigationHistory = useNavigationHistory();
   const { openFeedback } = useFeedback();
+  const terminalPanel = useTerminalPanelState();
   const location = useLocation();
   const navigate = useNavigate();
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -141,6 +156,7 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
     : t('common.collapse', { defaultValue: 'Collapse workspace' });
   const backToChatTooltip = t('common.back', { defaultValue: 'Back to Chat' });
   const feedbackTooltip = t('conversation.welcome.quickActionFeedback', { defaultValue: 'Report Issue' });
+  const terminalTooltip = t('conversation.terminal.open', { defaultValue: 'Terminal' });
   const isSettingsRoute = location.pathname.startsWith('/settings');
   const iconSize = 18;
   // Desktop uses slimmer strokes to match macOS-native chrome aesthetics;
@@ -410,6 +426,32 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
       <div ref={toolbarRef} className='app-titlebar__toolbar'>
         {layout?.isMobile && <div id='app-titlebar-actions-slot' className='app-titlebar__actions-slot' />}
         {IS_DISCONTINUED_BUILD && <MigrationInviteCapsule />}
+        {workspaceAvailable && (
+          <Tooltip content={terminalTooltip} mini>
+            <Button
+              type='text'
+              className={classNames(
+                'app-titlebar__button app-titlebar__button--terminal',
+                terminalPanel.open && 'app-titlebar__button--active',
+                layout?.isMobile && 'app-titlebar__button--mobile'
+              )}
+              onClick={toggleTerminalPanel}
+              aria-label={terminalTooltip}
+              aria-pressed={terminalPanel.open}
+              title={terminalTooltip}
+              data-testid='titlebar-terminal-button'
+            >
+              <Terminal
+                theme='outline'
+                size={iconSize}
+                fill='currentColor'
+                strokeWidth={desktopIconStroke}
+                className='block leading-none'
+                style={{ lineHeight: 0 }}
+              />
+            </Button>
+          </Tooltip>
+        )}
         <button
           type='button'
           className={classNames('app-titlebar__button', layout?.isMobile && 'app-titlebar__button--mobile')}

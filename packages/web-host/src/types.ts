@@ -1,5 +1,7 @@
 // Core types for @aionui/web-host (M3 interface contract, locked for M4-M8)
 
+import type { TerminalHost } from './terminal-host.js';
+
 /**
  * App metadata injected by host environment (Electron or Node)
  */
@@ -39,6 +41,11 @@ export type WebHostOptions = {
   logDir?: string;
   dirs?: BackendSystemDirs;
   backend: { kind: 'ownBackend'; resolveBackend: BackendBinaryResolver } | { kind: 'useExistingBackend'; port: number };
+  /**
+   * Share one PTY host between the desktop local terminal server and the WebUI
+   * static server. When omitted, web-host creates and owns its own host.
+   */
+  terminalHost?: TerminalHost;
 };
 
 /**

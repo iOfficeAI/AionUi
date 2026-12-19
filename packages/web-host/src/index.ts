@@ -4,6 +4,25 @@ export type { AppMetadata, BackendBinaryResolver, WebHostOptions, WebHostHandle 
 export { startStaticServer, stopStaticServer } from './static-server.js';
 export type { StaticServerOptions, StaticServerHandle } from './static-server.js';
 
+export {
+  TerminalHost,
+  TerminalHostError,
+  resolveDefaultShell,
+  TERMINAL_DEFAULT_COLS,
+  TERMINAL_DEFAULT_ROWS,
+} from './terminal-host.js';
+export type {
+  PtyModuleLike,
+  PtyProcessLike,
+  TerminalHostErrorCode,
+  TerminalHostOptions,
+  TerminalSessionInfo,
+  TerminalSessionStatus,
+  TerminalStreamEvent,
+} from './terminal-host.js';
+export { createBackendCookieValidator, createTerminalRequestHandler } from './terminal-http.js';
+export type { TerminalHttpAuth, TerminalRequestHandler } from './terminal-http.js';
+
 // Backend launcher exports (M4)
 export {
   BackendStartupCancelledError,
@@ -27,6 +46,8 @@ export type { BackendDirConfig, BackendLaunchOptions, BackendHandle, BackendStar
 export async function startWebHost(opts: WebHostOptions): Promise<WebHostHandle> {
   const { startBackend } = await import('./backend-launcher.js');
   const { startStaticServer } = await import('./static-server.js');
+  const { TerminalHost } = await import('./terminal-host.js');
+  const { createBackendCookieValidator, createTerminalRequestHandler } = await import('./terminal-http.js');
 
   // 1. Start backend (M4)
   let backendHandle;
@@ -48,6 +69,17 @@ export async function startWebHost(opts: WebHostOptions): Promise<WebHostHandle>
     };
   }
 
+  // Terminal host: shared with the desktop renderer when provided; otherwise
+  // this web-host owns the PTY sessions for browser (WebUI/LAN) clients.
+  const ownsTerminalHost = !opts.terminalHost;
+  const terminalHost = opts.terminalHost ?? new TerminalHost();
+  const terminalHandler =
+    backendHandle.port > 0
+      ? createTerminalRequestHandler(terminalHost, {
+          validateRequest: createBackendCookieValidator(backendHandle.port),
+        })
+      : undefined;
+
   let staticHandle;
   try {
     // 2. Start static-server (M5)
@@ -56,9 +88,11 @@ export async function startWebHost(opts: WebHostOptions): Promise<WebHostHandle>
       backendPort: backendHandle.port,
       port: opts.port,
       allowRemote: opts.allowRemote ?? false,
+      terminalHandler,
     });
   } catch (err) {
     // If static-server fails, clean up backend
+    if (ownsTerminalHost) terminalHost.dispose();
     await backendHandle.stop();
     throw err;
   }
@@ -73,6 +107,7 @@ export async function startWebHost(opts: WebHostOptions): Promise<WebHostHandle>
     lanIP: staticHandle.lanIP,
     async stop() {
       await staticHandle.stop();
+      if (ownsTerminalHost) terminalHost.dispose();
       await backendHandle.stop();
     },
   };

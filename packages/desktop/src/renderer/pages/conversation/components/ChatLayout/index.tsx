@@ -6,6 +6,7 @@ import { useResizableSplit } from '@/renderer/hooks/ui/useResizableSplit';
 import ChatTitleEditor from '@/renderer/pages/conversation/components/ChatTitleEditor';
 import MobileWorkspaceOverlay from './MobileWorkspaceOverlay';
 import WorkspacePanelHeader from './WorkspacePanelHeader';
+import { setTerminalContext } from './TerminalPanel/terminalPanelStore';
 import { useContainerWidth } from '@/renderer/pages/conversation/hooks/useContainerWidth';
 import { useLayoutConstraints } from '@/renderer/pages/conversation/hooks/useLayoutConstraints';
 import { useTitleRename } from '@/renderer/pages/conversation/hooks/useTitleRename';
@@ -196,6 +197,12 @@ const ChatLayout: React.FC<{
     return () => observer.disconnect();
   }, [layout?.isMobile]);
 
+  // Publish the active project folder + conversation so the Layout-level bottom
+  // terminal dock (and its agent activity view) follows the current chat.
+  useEffect(() => {
+    setTerminalContext({ workspacePath, conversationId: conversation_id });
+  }, [workspacePath, conversation_id]);
+
   const desktopHeader = (
     <ArcoLayout.Header
       className={classNames(
@@ -245,10 +252,11 @@ const ChatLayout: React.FC<{
     <ArcoLayout
       className='size-full color-black '
       style={{
-        // fontFamily: `cursive,"anthropicSans","anthropicSans Fallback",system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif`,
+        display: 'flex',
+        flexDirection: 'column',
       }}
     >
-      <div ref={containerRef} className='flex flex-1 relative w-full overflow-hidden'>
+      <div ref={containerRef} className='flex flex-1 min-h-0 relative w-full overflow-hidden'>
         {/* Unified layout: single DOM structure prevents children unmount/remount on preview toggle */}
         <div
           className='flex flex-col min-w-0'

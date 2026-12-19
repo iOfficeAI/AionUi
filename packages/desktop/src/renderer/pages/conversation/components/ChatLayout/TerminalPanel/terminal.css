@@ -1,0 +1,330 @@
+/* Bottom terminal dock (opencode-style slide-up panel) */
+
+.terminal-dock {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: #0c0f14;
+  color: #d7dee8;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.24);
+  transition:
+    height 240ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 200ms ease;
+  z-index: 4;
+  will-change: height;
+}
+
+.terminal-dock--dragging {
+  transition: none;
+  user-select: none;
+}
+
+.terminal-dock__handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  z-index: 6;
+  cursor: ns-resize;
+  touch-action: none;
+  background: transparent;
+  outline: none;
+}
+
+.terminal-dock__handle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  width: 42px;
+  height: 3px;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.16);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.terminal-dock__handle:hover::after,
+.terminal-dock__handle:focus-visible::after {
+  opacity: 1;
+}
+
+.terminal-dock__inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+}
+
+.terminal-dock__header {
+  flex: none;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px;
+  background: #11151c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  user-select: none;
+}
+
+.terminal-dock__tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.terminal-dock__tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.terminal-dock__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  max-width: 190px;
+  padding: 0 4px 0 10px;
+  border-radius: 6px;
+  color: #8c9bb0;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+  flex: 0 0 auto;
+}
+
+.terminal-dock__tab:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+}
+
+.terminal-dock__tab--active {
+  background: rgba(125, 211, 252, 0.13);
+  color: #e6edf7;
+}
+
+.terminal-dock__tab:focus-visible {
+  outline: 1px solid rgba(125, 211, 252, 0.6);
+  outline-offset: -1px;
+}
+
+.terminal-dock__tab-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.terminal-dock__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex: none;
+  background: #5b6677;
+}
+
+.terminal-dock__status-dot--running {
+  background: #34d399;
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.15);
+}
+
+.terminal-dock__status-dot--ok {
+  background: #64748b;
+}
+
+.terminal-dock__status-dot--error {
+  background: #f87171;
+}
+
+.terminal-dock__tab-close.arco-btn,
+.terminal-dock__icon-btn.arco-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: #8c9bb0;
+}
+
+.terminal-dock__tab-close.arco-btn:hover,
+.terminal-dock__icon-btn.arco-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1f5f9;
+}
+
+.terminal-dock__tab-close.arco-btn {
+  opacity: 0.55;
+}
+
+.terminal-dock__tab:hover .terminal-dock__tab-close.arco-btn,
+.terminal-dock__tab--active .terminal-dock__tab-close.arco-btn {
+  opacity: 1;
+}
+
+.terminal-dock__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.terminal-dock__action-btn.arco-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #93a1b5;
+  font-size: 12px;
+  line-height: 1;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.terminal-dock__action-btn.arco-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+}
+
+.terminal-dock__action-btn--active.arco-btn {
+  background: rgba(125, 211, 252, 0.14);
+  color: #e6edf7;
+}
+
+.terminal-dock__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: rgba(125, 211, 252, 0.18);
+  color: #bae6fd;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.terminal-dock__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #0c0f14;
+}
+
+.terminal-dock__pane {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px 6px;
+  min-height: 0;
+}
+
+.terminal-dock__pane--hidden {
+  display: none;
+}
+
+.terminal-dock__surface {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.terminal-dock__surface .xterm {
+  height: 100%;
+}
+
+.terminal-dock__surface .xterm-viewport {
+  background-color: transparent !important;
+}
+
+.terminal-dock__agent {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.terminal-dock__empty {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #8c9bb0;
+  font-size: 13px;
+  text-align: center;
+  padding: 16px;
+}
+
+.terminal-dock__empty--overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.terminal-dock__empty.arco-btn {
+  align-self: center;
+}
+
+.terminal-dock__empty .arco-btn {
+  margin-top: 2px;
+}
+
+.terminal-dock__spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-top-color: #7dd3fc;
+  animation: terminal-dock-spin 700ms linear infinite;
+}
+
+@keyframes terminal-dock-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-dock {
+    transition: none;
+  }
+
+  .terminal-dock__spinner {
+    animation-duration: 1.4s;
+  }
+}
+
+@media (max-width: 768px) {
+  .terminal-dock__action-label {
+    display: none;
+  }
+
+  .terminal-dock__pane {
+    padding: 6px 6px 4px;
+  }
+}

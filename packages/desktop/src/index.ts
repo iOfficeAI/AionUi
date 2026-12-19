@@ -76,6 +76,11 @@ import {
   setIsQuitting,
 } from './process/utils/tray';
 import { readCloseToTraySetting } from './process/utils/closeToTraySetting';
+import {
+  ensureDesktopTerminalHost,
+  getDesktopTerminalEndpoint,
+  getDesktopTerminalHost,
+} from './process/terminal/terminalHostService';
 // @ts-expect-error - electron-squirrel-startup doesn't have types
 import electronSquirrelStartup from 'electron-squirrel-startup';
 
@@ -232,6 +237,14 @@ let ensureAdminUserPromise: Promise<void> | null = null;
 
 ipcMain.on('get-backend-port', (event) => {
   event.returnValue = backendManager.port;
+});
+
+ipcMain.on('get-terminal-port', (event) => {
+  event.returnValue = getDesktopTerminalEndpoint().port;
+});
+
+ipcMain.on('get-terminal-token', (event) => {
+  event.returnValue = getDesktopTerminalEndpoint().token;
 });
 
 ipcMain.on('get-initial-language', (event) => {
@@ -908,6 +921,16 @@ const handleAppReady = async (): Promise<void> => {
     loadSavedWindowBounds(undefined);
   }
 
+  // Terminal host for the desktop renderer (loopback + token) and any WebUI
+  // instance started by this process (browser auth via session cookie).
+  if (!isResetPasswordMode) {
+    try {
+      await ensureDesktopTerminalHost();
+    } catch (error) {
+      console.error('[Terminal] Failed to start desktop terminal host:', error);
+    }
+  }
+
   if (isResetPasswordMode) {
     // Handle password reset without creating window
     try {
@@ -952,6 +975,7 @@ const handleAppReady = async (): Promise<void> => {
         allowRemote,
         dataDir: getDataPath(),
         logDir: sysDirWebUI.logDir,
+        terminalHost: getDesktopTerminalHost() ?? undefined,
         // Expose the same AIONUI_{CACHE,WORK,LOG}_DIR env the desktop IPC path
         // passes at line 493, so /api/system/info reports the symlink workDir
         // instead of the path-with-spaces userData root.
