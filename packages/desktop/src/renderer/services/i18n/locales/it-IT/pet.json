@@ -1,0 +1,17 @@
+{
+  "desktopPet": "Pet del desktop",
+  "enable": "Abilita Pet del desktop",
+  "size": "Dimensione Pet",
+  "sizeSmall": "Piccolo ({{px}}px)",
+  "sizeMedium": "Medio ({{px}}px)",
+  "sizeLarge": "Grande ({{px}}px)",
+  "dnd": "Non disturbare",
+  "dndDescription": "Il Pet resta fermo, ignora gli eventi AI",
+  "confirmBubble": "Mostra le autorizzazioni sul Pet",
+  "confirmBubbleDescription": "Se disattivato, le autorizzazioni degli strumenti AI restano nella finestra principale della chat",
+  "pat": "Accarezza",
+  "resetPosition": "Reimposta posizione",
+  "hide": "Nascondi",
+  "showHide": "Mostra/Nascondi",
+  "desktopOnly": "Il Pet del desktop è disponibile solo nell'applicazione desktop. Non può essere usato nella modalità browser WebUI."
+}

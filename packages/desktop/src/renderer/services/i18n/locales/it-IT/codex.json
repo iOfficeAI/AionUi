@@ -1,0 +1,133 @@
+{
+  "sendbox": {},
+  "network": {
+    "cloudflare_blocked": "La protezione Cloudflare ha bloccato l'accesso a {{service}}. Suggerimenti: 1) Usa una VPN 2) Cambia rete 3) Riprova più tardi 4) Passa ad altri servizi AI",
+    "network_timeout": "Timeout di rete, nuovo tentativo automatico di connessione...",
+    "connection_refused": "Connessione rifiutata, controlla che il servizio Codex sia in esecuzione correttamente.",
+    "unknown_error": "Errore di connessione di rete, controlla le impostazioni di rete.",
+    "retry_attempt": "Nuovo tentativo {{current}}...",
+    "cloudflare_blocked_title": "🚫 Servizio {{service}} bloccato dalla protezione Cloudflare",
+    "network_timeout_title": "⏱️ Timeout della connessione di rete",
+    "connection_refused_title": "❌ Connessione al servizio rifiutata",
+    "unknown_error_title": "🔌 Errore di connessione di rete",
+    "recovery_suggestions": "**Soluzioni suggerite:**",
+    "technical_info": "**Informazioni tecniche:**",
+    "error_type": "Tipo di errore",
+    "retry_count": "Numero di tentativi",
+    "error_details": "Dettagli dell'errore",
+    "quick_switch_title": "💡 **Opzioni di cambio rapido:**",
+    "quick_switch_content": "Quando il servizio corrente incontra restrizioni di rete, puoi:\n\n1. **Cambiare subito assistente AI**: seleziona altri assistenti disponibili dal pannello sinistro\n2. **Verificare lo stato del servizio**: la disponibilità dei diversi servizi AI può variare in base alla regione\n3. **Ottimizzazione della rete**: usa una rete stabile per migliorare il tasso di successo della connessione\n4. **Riprova più tardi**: le restrizioni di rete sono di solito temporanee\n\n**Suggerimento**: si consiglia di configurare più servizi AI alternativi per garantire la continuità del lavoro.",
+    "recovery_actions": {
+      "cloudflare_blocked": [
+        "• Usa una VPN o un servizio proxy",
+        "• Cambia ambiente di rete (ad esempio hotspot mobile)",
+        "• Attendi 10-30 minuti e riprova",
+        "• Cancella cache e cookie del browser",
+        "• Passa ad altri servizi disponibili: ChatGPT, Claude, Qwen, Gemini"
+      ],
+      "network_timeout": [
+        "• Controlla se la connessione di rete è stabile",
+        "• Riprova l'operazione di connessione",
+        "• Passa a un ambiente di rete più stabile",
+        "• Controlla le impostazioni del firewall"
+      ],
+      "connection_refused": [
+        "• Controlla se Codex CLI è installato correttamente",
+        "• Verifica la configurazione del servizio e le chiavi API",
+        "• Riavvia l'applicazione",
+        "• Controlla se le porte locali sono occupate"
+      ],
+      "unknown": [
+        "• Controlla lo stato della connessione di rete",
+        "• Riprova l'operazione corrente",
+        "• Cambia ambiente di rete",
+        "• Contatta il supporto tecnico"
+      ]
+    }
+  },
+  "thinking": {
+    "processing": "🤔 Codex sta pensando...",
+    "completed": "💭 Processo di pensiero completato",
+    "analyzing": "Analisi del problema e formulazione delle soluzioni...",
+    "composing": "Composizione del contenuto della risposta..."
+  },
+  "error": {
+    "system_init_failed": "Inizializzazione del sistema Codex non riuscita",
+    "invalid_message_format": "Formato del messaggio non valido",
+    "invalid_input": "Input fornito non valido",
+    "session_timeout": "Sessione scaduta, riprova",
+    "permission_denied": "Autorizzazione negata per questa operazione",
+    "context_error": "Si è verificato un errore in {{context}}, aggiorna o riprova.",
+    "generic": "Il componente Codex ha rilevato un'eccezione, riprova più tardi.",
+    "troubleshooting": "Suggerimenti per la risoluzione",
+    "suggestion_1": "Controlla se la connessione di rete è stabile",
+    "suggestion_2": "Assicurati che il servizio Codex sia in esecuzione correttamente",
+    "suggestion_3": "Prova a riavviare l'applicazione",
+    "suggestion_4": "Cancella cache e archiviazione locale del browser"
+  },
+  "performance": {
+    "virtualization_enabled": "La virtualizzazione dell'elenco è abilitata per migliori prestazioni",
+    "virtualization_disabled": "La virtualizzazione dell'elenco è disabilitata, vengono mostrati tutti gli elementi",
+    "debounce_enabled": "Il debounce dell'input è abilitato (ritardo di {{delay}}ms)",
+    "debounce_disabled": "Il debounce dell'input è disabilitato"
+  },
+  "config": {
+    "loaded": "Configurazione caricata correttamente",
+    "updated": "Configurazione aggiornata correttamente",
+    "reset": "Configurazione ripristinata ai valori predefiniti",
+    "validation_failed": "Convalida della configurazione non riuscita",
+    "import_success": "Configurazione importata correttamente",
+    "import_failed": "Importazione della configurazione non riuscita",
+    "export_success": "Configurazione esportata correttamente"
+  },
+  "permissions": {
+    "allow_once": "Consenti una volta",
+    "allow_always": "Consenti sempre",
+    "reject_once": "Rifiuta una volta",
+    "reject_always": "Rifiuta sempre",
+    "allow_once_desc": "Concedi il permesso solo per questa richiesta",
+    "allow_always_desc": "Concedi sempre il permesso per richieste simili",
+    "reject_once_desc": "Rifiuta solo questa richiesta",
+    "reject_always_desc": "Rifiuta sempre richieste simili",
+    "processing": "Elaborazione...",
+    "response_sent": "Risposta inviata correttamente",
+    "choose_action": "Scegli un'azione:",
+    "titles": {
+      "exec_approval_request": "Permesso di esecuzione comando",
+      "apply_patch_approval_request": "Permesso di applicazione modifiche file",
+      "command_execution": "Permesso di esecuzione comando",
+      "file_write": "Permesso di scrittura file",
+      "file_read": "Permesso di lettura file"
+    },
+    "labels": {
+      "command": "Comando:",
+      "directory": "Directory:",
+      "reason": "Motivo:",
+      "files_to_modify": "File da modificare",
+      "summary": "Riepilogo:"
+    },
+    "descriptions": {
+      "command_execution": "Codex richiede di eseguire comandi di sistema",
+      "file_write": "Codex richiede di modificare o creare file",
+      "file_read": "Codex richiede di leggere il contenuto dei file"
+    },
+    "command_execution": {
+      "allow_once_desc": "Consenti solo questa esecuzione del comando",
+      "allow_always_desc": "Consenti sempre tutte le richieste di esecuzione comandi",
+      "reject_once_desc": "Rifiuta solo questa esecuzione del comando",
+      "reject_always_desc": "Rifiuta sempre tutte le richieste di esecuzione comandi"
+    },
+    "file_write": {
+      "allow_once_desc": "Consenti solo questa scrittura del file",
+      "allow_always_desc": "Consenti sempre tutte le richieste di scrittura file",
+      "reject_once_desc": "Rifiuta solo questa scrittura del file",
+      "reject_always_desc": "Rifiuta sempre tutte le richieste di scrittura file"
+    },
+    "file_read": {
+      "allow_once_desc": "Consenti solo questa lettura del file",
+      "allow_always_desc": "Consenti sempre tutte le richieste di lettura file",
+      "reject_once_desc": "Rifiuta solo questa lettura del file",
+      "reject_always_desc": "Rifiuta sempre tutte le richieste di lettura file"
+    }
+  }
+}

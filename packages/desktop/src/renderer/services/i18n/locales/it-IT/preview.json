@@ -1,0 +1,180 @@
+{
+  "loading": "Caricamento...",
+  "downloadFile": "Scarica file",
+  "closePreview": "Chiudi anteprima",
+  "collapsePanel": "Comprimi pannello",
+  "maximizePanel": "Ingrandisci",
+  "restorePanel": "Ripristina",
+  "source": "Sorgente",
+  "code": "Codice",
+  "preview": "Anteprima",
+  "editor": "Editor",
+  "previewEffect": "Anteprima",
+  "downloadMarkdown": "Scarica file Markdown",
+  "downloadCode": "Scarica file {{language}}",
+  "downloadDiff": "Scarica file Diff",
+  "addToChat": "Aggiungi alla chat",
+  "openSplitScreen": "Apri schermo diviso",
+  "closeSplitScreen": "Chiudi schermo diviso",
+  "edit": "Modifica",
+  "exitEdit": "Esci dalla modifica",
+  "unsavedChangesTitle": "Modifiche non salvate",
+  "unsavedChangesMessage": "Hai modifiche non salvate. Sei sicuro di voler uscire dalla modifica?",
+  "confirmExit": "Conferma uscita",
+  "continueEdit": "Continua modifica",
+  "closeTabTitle": "Chiudi scheda",
+  "closeTabMessage": "Il contenuto corrente non è stato salvato. Vuoi salvare prima di chiudere?",
+  "closeTabsTitle": "Chiudi schede",
+  "closeTabsMessage": "{{count}} schede hanno modifiche non salvate. Salvarle prima di chiudere?",
+  "closeTabsMessage_one": "{{count}} scheda ha modifiche non salvate. Salvarla prima di chiudere?",
+  "closeTabsMessage_other": "{{count}} schede hanno modifiche non salvate. Salvarle prima di chiudere?",
+  "saveAndClose": "Salva e chiudi",
+  "closeWithoutSave": "Non salvare",
+  "pptTitle": "Presentazione PowerPoint",
+  "pptOpenHint": "Clicca il pulsante sotto per aprire nell'applicazione di sistema e visualizzare il contenuto completo",
+  "pptOpenFile": "Apri file",
+  "pptShowLocation": "Mostra posizione",
+  "pptSystemAppHint": "Verrà aperto con l'app di sistema predefinita (PowerPoint, Keynote o WPS)",
+  "openWithApp": "Apri in {{app}}",
+  "openInSystemApp": "Apri nell'app di sistema",
+  "openInSystemSuccess": "Aperto nell'app predefinita di sistema",
+  "openInSystemFailed": "Apertura con l'app di sistema non riuscita",
+  "close": "Chiudi",
+  "closeLeft": "Chiudi a sinistra",
+  "closeRight": "Chiudi a destra",
+  "closeOthers": "Chiudi altre",
+  "closeAll": "Chiudi tutto",
+  "closeUnmodified": "Chiudi non modificati",
+  "copyPath": "Copia percorso",
+  "copyRelativePath": "Copia percorso relativo",
+  "openLocation": "Mostra nella cartella",
+  "openLocationFailed": "Apertura della cartella contenitore non riuscita",
+  "readOnlyLabel": "Anteprima in sola lettura",
+  "pathLabel": "Percorso",
+  "missingFile": {
+    "title": "File non trovato",
+    "openInNewTab": "Prova ad aprire in una nuova scheda"
+  },
+  "noTabs": "Nessuna scheda aperta",
+  "openInPanelTooltip": "Visualizza nel pannello di anteprima",
+  "mermaidTitle": "Diagramma Mermaid",
+  "wavedromTitle": "Diagramma WaveDrom",
+  "oversized": {
+    "title": "File troppo grande per l'anteprima",
+    "detail": "La dimensione del file {{size}} supera il limite di {{threshold}}. Aprilo in un editor di sistema.",
+    "downloadUnavailable": "Questo file è troppo grande per essere scaricato qui. Usa “Apri nel sistema” invece."
+  },
+  "unsupported": {
+    "title": "Anteprima non supportata per questo formato",
+    "detail": "I file {{format}} non possono essere visualizzati qui. Aprilo in un'applicazione di sistema.",
+    "downloadUnavailable": "Questo file non può essere scaricato qui. Usa “Apri nel sistema” invece."
+  },
+  "aiWriting": "L'AI sta scrivendo…",
+  "errors": {
+    "missingFilePath": "Percorso del file mancante",
+    "openWithoutPath": "Impossibile aprire: percorso del file non fornito",
+    "conversionFailed": "Conversione non riuscita"
+  },
+  "office": {
+    "installLinkText": "Apri la guida all'installazione di officecli",
+    "errors": {
+      "officecliNotFound": "officecli non è installato.",
+      "installFailed": "Installazione automatica di officecli non riuscita. Controlla i log del backend e riprova.",
+      "portTimeout": "Il servizio di anteprima si è avviato ma non è diventato pronto in tempo. Riprova.",
+      "startFailed": "Avvio del servizio di anteprima Office non riuscito.",
+      "outsideSandbox": "Questo file è fuori dalla sandbox del progetto corrente."
+    },
+    "serverInstall": {
+      "hint": "AionUi è in esecuzione su un server. Installa il componente di anteprima su quel server, poi riprova:",
+      "icuNote": "Se continua a non avviarsi, installa la libreria ICU sul server (Debian/Ubuntu: apt-get install -y libicu-dev)."
+    }
+  },
+  "word": {
+    "title": "Documento Word",
+    "loading": "Caricamento documento Word...",
+    "invalid": "Conferma che il file sia un documento Word valido",
+    "loadFailed": "Caricamento del documento Word non riuscito",
+    "watch": {
+      "loading": "Caricamento documento Word...",
+      "installing": "Installazione di officecli...",
+      "startFailed": "Avvio dell'anteprima Word non riuscito",
+      "installHint": "Richiede officecli. Verrà installato automaticamente."
+    }
+  },
+  "excel": {
+    "title": "Foglio di calcolo Excel",
+    "loading": "Caricamento cartella di lavoro Excel...",
+    "invalid": "Conferma che il file sia un documento Excel valido",
+    "noSheets": "Nessun foglio di lavoro trovato in questo file Excel",
+    "sheetCount": "{{count}} foglio/i di lavoro",
+    "convertFailed": "Conversione Excel non riuscita",
+    "loadFailed": "Caricamento della cartella di lavoro Excel non riuscita",
+    "emptySheet": "Questo foglio di lavoro non contiene dati",
+    "emptySheetHint": "Controlla se il foglio contiene dati o immagini",
+    "watch": {
+      "loading": "Caricamento file Excel...",
+      "installing": "Installazione di officecli...",
+      "startFailed": "Avvio dell'anteprima Excel non riuscito",
+      "installHint": "Richiede officecli. Verrà installato automaticamente."
+    }
+  },
+  "pdf": {
+    "title": "Documento PDF",
+    "pathMissing": "Percorso del file PDF mancante",
+    "loadFailed": "Caricamento del documento PDF non riuscito",
+    "unableDisplay": "Impossibile visualizzare il file PDF"
+  },
+  "html": {
+    "elementSelected": "Elemento selezionato: {{path}}",
+    "copySuccess": "Snippet HTML copiato",
+    "inspectorEnabled": "Ispettore elementi attivato. Clicca gli elementi nell'anteprima per evidenziarli.",
+    "inspectorButton": "Ispettore elementi",
+    "inspecting": "Ispezione...",
+    "selectedLabel": "Selezionato:",
+    "inspectorTooltip": "Clicca gli elementi dell'anteprima per ispezionarne l'HTML",
+    "downloadHtml": "Scarica file HTML",
+    "copyElementHtml": "Copia HTML dell'elemento",
+    "viewElementInfo": "Visualizza info elemento",
+    "printedToConsole": "Info elemento registrate nella console",
+    "inspectElement": "Ispeziona elemento",
+    "inspectElementEnable": "Attiva ispettore elementi",
+    "inspectElementDisable": "Disattiva ispettore elementi"
+  },
+  "ppt": {
+    "loading": "Avvio dell'anteprima PPT...",
+    "installing": "Installazione del componente di anteprima...",
+    "startFailed": "Avvio dell'anteprima PPT non riuscito",
+    "installHint": "Installa OfficeCLI dalla pagina ufficiale delle release di iOfficeAI/OfficeCLI"
+  },
+  "browser": {
+    "newTab": "Nuova scheda",
+    "addressPlaceholder": "Inserisci un URL o cerca",
+    "agentActiveTooltip": "L'agente sta usando questa scheda",
+    "tabLimitReached": "Limite di schede del browser raggiunto ({{count}}). La scheda più vecchia è stata riutilizzata.",
+    "agentFirstUseTitle": "L'agente sta usando il browser integrato",
+    "agentFirstUseContent": "Può aprire pagine, cliccare e leggere contenuti in questo pannello. Il tuo stato di accesso viene mantenuto tra le sessioni.",
+    "agentFirstUseAction": "Apri impostazioni"
+  },
+  "saveConflict": "Impossibile salvare: questo file è cambiato su disco dopo l'apertura. Ricarica per vedere le altre modifiche — le tue modifiche sono ancora qui, non salvate.",
+  "persistQuotaExceeded": "Lo spazio di archiviazione locale è pieno, quindi le schede aperte non possono più essere ricordate per questo progetto. Chiudi alcune schede o cancella i dati del sito.",
+  "save": {
+    "tooltip": "Salva modifiche (Ctrl/Cmd+S)",
+    "clean": "Nessuna modifica non salvata"
+  },
+  "refresh": {
+    "label": "Aggiorna",
+    "tooltip": "Ricarica dal disco",
+    "hasUpdate": "Questo file è cambiato su disco — ricarica per vederlo",
+    "noSignalSource": "Questo file non è nel progetto, quindi le modifiche non verranno segnalate",
+    "unavailable": "Impossibile individuare questo file",
+    "failed": "Impossibile ricaricare questo file",
+    "confirmTitle": "Ricaricare e perdere le modifiche non salvate?",
+    "confirmMessage": "Questa scheda ha modifiche non salvate. La ricarica le sostituirà con il contenuto su disco.",
+    "discardAndRefresh": "Scarta le modifiche e ricarica",
+    "officeNotWired": "L'aggiornamento dei documenti Office non è ancora disponibile — chiudi e riapri il file per vedere le modifiche."
+  },
+  "zoomIn": "Ingrandisci",
+  "zoomOut": "Riduci",
+  "zoomReset": "Reimposta vista",
+  "diagramZoomHint": "Scorri per ingrandire • Trascina per spostare • ESC per chiudere"
+}

@@ -52,7 +52,9 @@ describe('i18n', () => {
     });
 
     it('falls back to the default language for unsupported codes', () => {
-      expect(normalizeLanguageCode('it')).toBe(DEFAULT_LANGUAGE);
+      expect(normalizeLanguageCode('it')).toBe('it-IT');
+      expect(normalizeLanguageCode('it_IT')).toBe('it-IT');
+      expect(normalizeLanguageCode('nl')).toBe(DEFAULT_LANGUAGE);
       expect(normalizeLanguageCode('')).toBe(DEFAULT_LANGUAGE);
     });
   });

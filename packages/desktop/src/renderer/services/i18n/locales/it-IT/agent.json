@@ -1,0 +1,59 @@
+{
+  "health": {
+    "detectedError": "Rilevato un errore con l'agente corrente ({{agent}})",
+    "autoSwitching": ". Il sistema tenterà di passare automaticamente.",
+    "evaluating": "Valutazione della latenza di rete e della disponibilità dei modelli...",
+    "checking": "Verifica dell'endpoint {{agent}}...",
+    "foundBest": "Trovata la migliore alternativa",
+    "recommendSwitch": "Consigliato",
+    "available": "Disponibile",
+    "lowLatency": "Bassa latenza",
+    "mediumLatency": "Latenza media",
+    "highLatency": "Alta latenza",
+    "bestMatch": "Migliore corrispondenza",
+    "noAvailable": "Nessun agente disponibile nell'ambiente corrente",
+    "checkConfig": "Controlla la configurazione o riprova più tardi"
+  },
+  "setup": {
+    "connectionError": "Errore di connessione",
+    "notConfigured": "{{agent}} non è configurato",
+    "authRequired": "Per usare questo agente sono necessari autenticazione o una chiave API.",
+    "findingAlternatives": "Ricerca di alternative disponibili...",
+    "checkingAgent": "Verifica di {{agent}}...",
+    "alternativesFound": "{{count}} alternative disponibili trovate",
+    "autoSwitching": "Passaggio automatico al miglior agente disponibile...",
+    "configError": "Errore di configurazione. Controlla le impostazioni o seleziona un'alternativa:",
+    "noAlternatives": "Nessuna alternativa disponibile trovata",
+    "configureFirst": "Configura prima un agente nelle impostazioni.",
+    "switching": "Cambio agente..."
+  },
+  "model": {
+    "switchSuccess": "Modello cambiato correttamente",
+    "switchFailed": "Cambio del modello non riuscito",
+    "searchPlaceholder": "Cerca modelli",
+    "noResults": "Nessun modello corrispondente"
+  },
+  "config": {
+    "setting": "Applicazione dell'impostazione...",
+    "commandAck": "Comando inviato, ma lo stato non è confermato. Aggiorna o riprova più tardi.",
+    "timeout": "Timeout della conferma dell'impostazione. Viene ancora mostrato lo stato precedente.",
+    "busy": "È in corso l'applicazione di un'altra impostazione. Riprova più tardi.",
+    "failed": "Applicazione dell'impostazione non riuscita. Viene ancora mostrato lo stato precedente."
+  },
+  "thoughtLevel": {
+    "label": "Livello di pensiero",
+    "switchSuccess": "Livello di pensiero cambiato",
+    "switchFailed": "Cambio del livello di pensiero non riuscito"
+  },
+  "warmup": {
+    "clickToWake": "Fai clic per risvegliare questo membro"
+  },
+  "runtimeRestart": {
+    "tooltip": "Riconnetti agente",
+    "confirmContent": "Riavvia il processo dell'agente in modo che rilevi le modifiche alla configurazione CLI esterna (come il cambio di canale). La cronologia della chat viene mantenuta e la sessione riprende quando possibile.",
+    "success": "Agente riconnesso",
+    "failed": "Riconnessione dell'agente non riuscita",
+    "initializingTooltip": "L'agente si sta inizializzando. Riconnetti quando è pronto",
+    "processingTooltip": "Attendi il termine della risposta corrente prima di riconnettere"
+  }
+}

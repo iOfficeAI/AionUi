@@ -66,6 +66,7 @@ export const resolveLocaleKey = (
   | 'de-DE'
   | 'es-ES'
   | 'fr-FR'
+  | 'it-IT'
   | 'fa-IR' => {
   const normalized = language.replace(/_/g, '-').toLowerCase();
 
@@ -80,6 +81,7 @@ export const resolveLocaleKey = (
   if (normalized.startsWith('de')) return 'de-DE';
   if (normalized.startsWith('es')) return 'es-ES';
   if (normalized.startsWith('fr')) return 'fr-FR';
+  if (normalized.startsWith('it')) return 'it-IT';
   if (normalized.startsWith('fa')) return 'fa-IR';
   return 'en-US';
 };

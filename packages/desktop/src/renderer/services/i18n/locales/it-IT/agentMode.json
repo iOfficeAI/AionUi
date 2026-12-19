@@ -1,0 +1,22 @@
+{
+  "plan": "Modalità piano",
+  "default": "Predefinito",
+  "acceptEdits": "Accetta modifiche",
+  "autoEdit": "Modifica automatica",
+  "auto_edit": "Modifica automatica",
+  "read-only": "Sola lettura",
+  "full-access": "Accesso completo",
+  "yolo": "YOLO",
+  "yoloNoSandbox": "Completamente automatico (senza sandbox)",
+  "auto": "Auto",
+  "dontAsk": "Non chiedere",
+  "bypass": "Bypass (YOLO)",
+  "bypassPermissions": "YOLO",
+  "smart": "Intelligente",
+  "build": "Modalità build",
+  "permission": "Permesso",
+  "switchMode": "Modalità permessi",
+  "switchSuccess": "Modalità cambiata correttamente",
+  "switchPendingNextTurn": "Avrà effetto al prossimo turno",
+  "switchFailed": "Cambio di modalità non riuscito"
+}

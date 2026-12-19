@@ -28,6 +28,7 @@ import ptBR from '@renderer/services/i18n/locales/pt-BR/index';
 import deDE from '@renderer/services/i18n/locales/de-DE/index';
 import esES from '@renderer/services/i18n/locales/es-ES/index';
 import frFR from '@renderer/services/i18n/locales/fr-FR/index';
+import itIT from '@renderer/services/i18n/locales/it-IT/index';
 import faIR from '@renderer/services/i18n/locales/fa-IR/index';
 
 // All locale data keyed by language code.
@@ -47,6 +48,7 @@ const localeData: LocaleData = {
   'de-DE': deDE,
   'es-ES': esES,
   'fr-FR': frFR,
+  'it-IT': itIT,
   'fa-IR': faIR,
 };
 
