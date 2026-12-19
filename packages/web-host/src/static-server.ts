@@ -14,12 +14,15 @@ import http, { type IncomingMessage, type Server, type ServerResponse } from 'no
 import { networkInterfaces } from 'node:os';
 import net, { type Socket } from 'node:net';
 import serveHandler from 'serve-handler';
+import type { TerminalRequestHandler } from './terminal-http.js';
 
 export type StaticServerOptions = {
   staticDir: string;
   backendPort: number;
   port?: number;
   allowRemote?: boolean;
+  /** Handles `/terminal/*` requests in-process (PTY HTTP + SSE API). */
+  terminalHandler?: TerminalRequestHandler;
 };
 
 export type StaticServerHandle = {
@@ -177,6 +180,17 @@ export async function startStaticServer(opts: StaticServerOptions): Promise<Stat
     try {
       if (!req.url || !req.method) {
         res.writeHead(400).end();
+        return;
+      }
+
+      // /terminal/* — in-process PTY HTTP + SSE API (desktop + LAN WebUI).
+      if (req.url === '/terminal' || req.url.startsWith('/terminal/')) {
+        if (opts.terminalHandler) {
+          const handled = await opts.terminalHandler(req, res);
+          if (handled) return;
+        }
+        res.writeHead(503, { 'content-type': 'application/json' });
+        res.end(JSON.stringify({ success: false, code: 'TERMINAL_UNAVAILABLE', error: 'Terminal unavailable' }));
         return;
       }
 

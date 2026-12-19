@@ -167,6 +167,59 @@
   background-color: rgba(0, 0, 0, 0.14);
 }
 
+/* Arco Button used for the terminal titlebar toggle — strip Arco's own
+   padding/sizing so it matches the neighbouring icon buttons exactly. */
+.app-titlebar__button.arco-btn {
+  width: var(--titlebar-height);
+  min-width: 0;
+  height: var(--titlebar-height);
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.app-titlebar__button.arco-btn:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.app-titlebar__button.arco-btn:active {
+  background-color: rgba(0, 0, 0, 0.14);
+}
+
+.app-titlebar__button--active.arco-btn,
+.app-titlebar__button--active.arco-btn:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+  color: var(--color-primary);
+}
+
+[data-theme='dark'] .app-titlebar__button.arco-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='dark'] .app-titlebar__button.arco-btn:active {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+[data-theme='dark'] .app-titlebar__button--active.arco-btn,
+[data-theme='dark'] .app-titlebar__button--active.arco-btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #7dd3fc;
+}
+
+.app-titlebar__button.app-titlebar__button--mobile.arco-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.app-titlebar__button.app-titlebar__button--mobile.arco-btn svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
 [data-theme='dark'] .app-titlebar__button:hover {
   background-color: rgba(255, 255, 255, 0.1);
 }
