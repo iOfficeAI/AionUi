@@ -171,6 +171,7 @@ export class TerminalHost {
   private readonly maxSessions: number;
   private readonly defaultCwd: string;
   private readonly platform: NodeJS.Platform;
+  private readonly pathImpl: typeof path.posix;
   private readonly env: NodeJS.ProcessEnv;
   private readonly shellOption?: { file: string; args: string[] };
   private readonly ptyOption?: PtyModuleLike;
@@ -183,6 +184,7 @@ export class TerminalHost {
     this.maxSessions = options.maxSessions ?? DEFAULT_MAX_SESSIONS;
     this.defaultCwd = options.defaultCwd ?? os.homedir();
     this.platform = options.platform ?? process.platform;
+    this.pathImpl = this.platform === 'win32' ? path.win32 : path.posix;
     this.env = options.env ?? process.env;
     this.shellOption = options.shell;
     this.ptyOption = options.pty;
@@ -262,7 +264,7 @@ export class TerminalHost {
     const pty = await this.getPty();
 
     const requestedCwd = typeof options.cwd === 'string' ? options.cwd.trim() : '';
-    const cwd = path.resolve(requestedCwd || this.defaultCwd);
+    const cwd = this.pathImpl.resolve(requestedCwd || this.defaultCwd);
     if (!this.isDirectory(cwd)) {
       throw new TerminalHostError('INVALID_CWD', `Working directory does not exist: ${cwd}`, 400);
     }
@@ -299,9 +301,9 @@ export class TerminalHost {
 
     const info: TerminalSessionInfo = {
       id: randomUUID(),
-      title: options.title?.trim() || path.basename(cwd) || path.basename(shell.file) || 'terminal',
+      title: options.title?.trim() || this.pathImpl.basename(cwd) || this.pathImpl.basename(shell.file) || 'terminal',
       cwd,
-      shell: path.basename(shell.file),
+      shell: this.pathImpl.basename(shell.file),
       createdAt: Date.now(),
       cols,
       rows,
