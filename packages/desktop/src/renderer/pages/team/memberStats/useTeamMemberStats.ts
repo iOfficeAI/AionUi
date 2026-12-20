@@ -49,7 +49,7 @@ export function useTeamMemberStats(conversation_ids: string[]): Record<string, M
     let timer: ReturnType<typeof setTimeout> | undefined;
     const loaded = new Map<string, MemberActivity>();
     // Frames received while a conversation's history is still loading.
-    const queued = new Map<string, LiveEvent[]>(conversation_ids.map((id) => [id, []]));
+    const queued = new Map<string, LiveEvent[]>(conversation_ids.map((id): [string, LiveEvent[]] => [id, []]));
     const latestLoad = new Map<string, number>();
 
     const publish = () => {
