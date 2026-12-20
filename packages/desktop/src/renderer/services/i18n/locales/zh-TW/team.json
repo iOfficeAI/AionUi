@@ -201,7 +201,10 @@
   },
   "attention": {
     "badge": "等待你的回覆",
-    "tooltip": "此成員已暫停，等待你的回覆。待處理請求：{{count}}"
+    "tooltip": "此成員已暫停，等待你的回覆。待處理請求：{{count}}",
+    "listTitle": "等待你回覆的請求",
+    "empty": "已沒有等待中的請求。",
+    "loadFailed": "無法讀取等待中的請求。"
   },
   "crossReview": {
     "name": "交叉審查",

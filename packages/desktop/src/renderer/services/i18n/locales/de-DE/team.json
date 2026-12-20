@@ -201,7 +201,10 @@
   },
   "attention": {
     "badge": "Wartet auf Sie",
-    "tooltip": "Dieses Mitglied pausiert, bis Sie antworten. Offene Anfragen: {{count}}"
+    "tooltip": "Dieses Mitglied pausiert, bis Sie antworten. Offene Anfragen: {{count}}",
+    "listTitle": "Anfragen, die auf Ihre Antwort warten",
+    "empty": "Es wartet keine Anfrage mehr.",
+    "loadFailed": "Die offenen Anfragen konnten nicht gelesen werden."
   },
   "crossReview": {
     "name": "Gegenseitige Prüfung",

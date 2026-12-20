@@ -201,7 +201,10 @@
   },
   "attention": {
     "badge": "Attend votre réponse",
-    "tooltip": "Ce membre est en pause tant que vous n’avez pas répondu. Demandes en attente : {{count}}"
+    "tooltip": "Ce membre est en pause tant que vous n’avez pas répondu. Demandes en attente : {{count}}",
+    "listTitle": "Demandes en attente de votre réponse",
+    "empty": "Plus aucune demande en attente.",
+    "loadFailed": "Impossible de lire les demandes en attente."
   },
   "crossReview": {
     "name": "Revue croisée",

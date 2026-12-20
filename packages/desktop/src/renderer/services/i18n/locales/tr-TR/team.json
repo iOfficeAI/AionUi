@@ -201,7 +201,10 @@
   },
   "attention": {
     "badge": "Yanıtınızı bekliyor",
-    "tooltip": "Bu üye siz yanıtlayana kadar duraklatıldı. Bekleyen istekler: {{count}}"
+    "tooltip": "Bu üye siz yanıtlayana kadar duraklatıldı. Bekleyen istekler: {{count}}",
+    "listTitle": "Yanıtınızı bekleyen istekler",
+    "empty": "Bekleyen istek kalmadı.",
+    "loadFailed": "Bekleyen istekler okunamadı."
   },
   "crossReview": {
     "name": "Çapraz inceleme",

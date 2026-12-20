@@ -201,7 +201,10 @@
   },
   "attention": {
     "badge": "等待你的回复",
-    "tooltip": "该成员已暂停，等待你的回复。待处理请求：{{count}}"
+    "tooltip": "该成员已暂停，等待你的回复。待处理请求：{{count}}",
+    "listTitle": "等待你回复的请求",
+    "empty": "已没有等待中的请求。",
+    "loadFailed": "无法读取等待中的请求。"
   },
   "crossReview": {
     "name": "交叉评审",

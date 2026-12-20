@@ -201,7 +201,10 @@
   },
   "attention": {
     "badge": "Waiting for you",
-    "tooltip": "This member is paused until you answer. Pending requests: {{count}}"
+    "tooltip": "This member is paused until you answer. Pending requests: {{count}}",
+    "listTitle": "Requests waiting for your answer",
+    "empty": "No request is waiting any more.",
+    "loadFailed": "Could not read the pending requests."
   },
   "crossReview": {
     "name": "Cross-review",

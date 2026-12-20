@@ -201,7 +201,10 @@
   },
   "attention": {
     "badge": "Espera su respuesta",
-    "tooltip": "Este miembro está en pausa hasta que responda. Solicitudes pendientes: {{count}}"
+    "tooltip": "Este miembro está en pausa hasta que responda. Solicitudes pendientes: {{count}}",
+    "listTitle": "Solicitudes que esperan su respuesta",
+    "empty": "Ya no hay ninguna solicitud pendiente.",
+    "loadFailed": "No se pudieron leer las solicitudes pendientes."
   },
   "crossReview": {
     "name": "Revisión cruzada",
