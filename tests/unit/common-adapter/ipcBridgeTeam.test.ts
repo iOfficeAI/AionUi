@@ -158,4 +158,33 @@ describe('ipcBridge team adapter', () => {
     });
     expect(JSON.stringify(httpBridgeMocks.calls.at(-1)?.body)).not.toContain('assistants');
   });
+
+  it('team.create forwards the chosen permission policy', async () => {
+    const { team } = await import('@/common/adapter/ipcBridge');
+
+    await team.create.invoke({
+      user_id: 'user-1',
+      name: 'Alpha',
+      workspace: '',
+      workspace_mode: 'shared',
+      agents: [{ role: 'leader', assistant_name: 'Lead', assistant_id: 'assistant-lead', model: 'default' }],
+      permission_policy: 'read_only',
+    });
+
+    expect(httpBridgeMocks.calls.at(-1)?.body).toMatchObject({ permission_policy: 'read_only' });
+  });
+
+  it('team.create leaves the policy to the backend when none is given', async () => {
+    const { team } = await import('@/common/adapter/ipcBridge');
+
+    await team.create.invoke({
+      user_id: 'user-1',
+      name: 'Alpha',
+      workspace: '',
+      workspace_mode: 'shared',
+      agents: [{ role: 'leader', assistant_name: 'Lead', assistant_id: 'assistant-lead', model: 'default' }],
+    });
+
+    expect(httpBridgeMocks.calls.at(-1)?.body).not.toHaveProperty('permission_policy');
+  });
 });

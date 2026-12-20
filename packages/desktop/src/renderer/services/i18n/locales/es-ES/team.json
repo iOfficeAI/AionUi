@@ -73,7 +73,12 @@
     "selectedMembersTitleWithCount": "Selected members {{count}}",
     "leaderLegend": "= Leader",
     "membersHelper": "Choose team members and assign one Leader. The same assistant can be selected multiple times.",
-    "memberHint": "No suitable assistant as a member? After creation, let the Leader create temporary team members in chat."
+    "memberHint": "No suitable assistant as a member? After creation, let the Leader create temporary team members in chat.",
+    "permissionLabel": "Permisos del equipo",
+    "permissionReadOnly": "Solo lectura (recomendado)",
+    "permissionReadOnlyDesc": "Leer no requiere aprobación. Las ediciones y los comandos se rechazan para Claude, Codex y Antigravity; los demás asistentes piden tu aprobación.",
+    "permissionFullAccess": "Acceso completo",
+    "permissionFullAccessDesc": "Los miembros pueden editar archivos y ejecutar comandos. Cada uno pide aprobación según su modo."
   },
   "removeAgent": {
     "confirmTitle": "Quitar miembro del equipo",
@@ -189,5 +194,9 @@
       "idle_notification": "Aviso de inactividad",
       "shutdown_request": "Solicitud de cierre"
     }
+  },
+  "permission": {
+    "readOnlyBadge": "Solo lectura",
+    "readOnlyTooltip": "Equipo de solo lectura: ediciones y comandos rechazados para Claude, Codex y Antigravity; los demás asistentes piden tu aprobación. Los modos están bloqueados."
   }
 }

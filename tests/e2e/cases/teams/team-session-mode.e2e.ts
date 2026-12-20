@@ -44,7 +44,8 @@ test.describe('Team Session Mode Propagation', () => {
 
     let teamId: string;
     try {
-      teamId = await ensureTeam(page, TEAM_NAME, leaderBackend);
+      // Only a full-access team offers the mode picker: a read-only one locks it.
+      teamId = await ensureTeam(page, TEAM_NAME, leaderBackend, { permission: 'full_access' });
     } catch (error) {
       test.skip(true, `Team "${TEAM_NAME}" could not be created — ${(error as Error).message}`);
       return;

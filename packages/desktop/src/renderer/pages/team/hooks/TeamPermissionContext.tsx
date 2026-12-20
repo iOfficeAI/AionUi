@@ -7,6 +7,8 @@ type TeamPermissionContextValue = {
   isTeamMode: true;
   /** Whether the current active agent is the team leader */
   isLeaderAgent: boolean;
+  /** The team was created read-only: every member's mode is locked. */
+  isReadOnly: boolean;
   /** Conversation ID of the leader agent */
   leaderConversationId: string;
   /** All agent conversation IDs in this team (for centralized confirmation listening) */
@@ -28,6 +30,7 @@ export const TeamPermissionProvider: React.FC<{
   leaderConversationId: string;
   allConversationIds: string[];
   runtimeStartingConversationIds: ReadonlySet<string>;
+  isReadOnly?: boolean;
 }> = ({
   children,
   team_id,
@@ -35,6 +38,7 @@ export const TeamPermissionProvider: React.FC<{
   leaderConversationId,
   allConversationIds,
   runtimeStartingConversationIds,
+  isReadOnly = false,
 }) => {
   const warmupPromiseRef = useRef<Promise<void> | null>(null);
 
@@ -83,13 +87,22 @@ export const TeamPermissionProvider: React.FC<{
     () => ({
       isTeamMode: true,
       isLeaderAgent,
+      isReadOnly,
       leaderConversationId,
       allConversationIds,
       propagateMode,
       warmupSession,
       configOptionsPort,
     }),
-    [isLeaderAgent, leaderConversationId, allConversationIds, propagateMode, warmupSession, configOptionsPort]
+    [
+      isLeaderAgent,
+      isReadOnly,
+      leaderConversationId,
+      allConversationIds,
+      propagateMode,
+      warmupSession,
+      configOptionsPort,
+    ]
   );
 
   return <TeamPermissionContext.Provider value={value}>{children}</TeamPermissionContext.Provider>;

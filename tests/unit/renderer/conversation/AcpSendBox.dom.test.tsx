@@ -170,7 +170,9 @@ vi.mock('@/renderer/components/chat/SendBox', () => ({
   },
 }));
 
-vi.mock('@/renderer/components/agent/AgentModeSelector', () => ({ default: () => null }));
+vi.mock('@/renderer/components/agent/AgentModeSelector', () => ({
+  default: () => <div data-testid='agent-mode-selector' />,
+}));
 vi.mock('@/renderer/components/chat/CommandQueuePanel', () => ({
   default: (props: { onSendNow: (item: unknown) => void }) => {
     commandQueuePanelPropsSpy(props);
@@ -309,6 +311,7 @@ vi.mock('@arco-design/web-react', () => ({
   },
   Tag: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
   Popover: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
+  Tooltip: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
   Button: ({
     children,
     onClick,
@@ -509,6 +512,41 @@ describe('AcpSendBox', () => {
     expect(wrapper?.className).toContain('chat-surface-fluid');
     expect(wrapper?.className).not.toContain('w-[calc(100%-24px)]');
     expect(wrapper?.className).not.toContain('md:w-[calc(100%-clamp(80px,10vw,240px))]');
+  });
+
+  it('replaces the mode picker with a read-only badge in a read-only team', () => {
+    const teamContext = {
+      isTeamMode: true,
+      isLeaderAgent: true,
+      leaderConversationId: 'conv-1',
+      allConversationIds: ['conv-1'],
+      propagateMode: vi.fn(),
+      warmupSession: vi.fn().mockResolvedValue(undefined),
+    };
+    useTeamPermissionMock.mockReturnValue({ ...teamContext, isReadOnly: true });
+    const { unmount } = render(
+      <AcpSendBox
+        conversation_id='conv-1'
+        backend='claude'
+        workspacePath='/tmp/workspace'
+        messageState={makeMessageState()}
+      />
+    );
+    expect(screen.getByTestId('team-read-only-badge')).toBeTruthy();
+    expect(screen.queryByTestId('agent-mode-selector')).toBeNull();
+    unmount();
+
+    useTeamPermissionMock.mockReturnValue({ ...teamContext, isReadOnly: false });
+    render(
+      <AcpSendBox
+        conversation_id='conv-1'
+        backend='claude'
+        workspacePath='/tmp/workspace'
+        messageState={makeMessageState()}
+      />
+    );
+    expect(screen.queryByTestId('team-read-only-badge')).toBeNull();
+    expect(screen.getByTestId('agent-mode-selector')).toBeTruthy();
   });
 
   it('does not warm up team session on mount or draft content changes', async () => {

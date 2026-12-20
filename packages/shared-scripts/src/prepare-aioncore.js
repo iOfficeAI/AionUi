@@ -21,8 +21,27 @@ const os = require('os');
 const path = require('path');
 const { verifyBundledAioncoreResources } = require('./verify-bundled-aioncore-resources');
 
-const GITHUB_OWNER = 'iOfficeAI';
-const GITHUB_REPO = 'AionCore';
+const DEFAULT_AIONCORE_REPOSITORY = 'iOfficeAI/AionCore';
+const AIONCORE_REPOSITORY_PATTERN = /^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/;
+
+/**
+ * Resolve the `owner/name` GitHub repository that aioncore releases and
+ * Actions artifacts are downloaded from. `AIONUI_BACKEND_REPOSITORY` overrides
+ * the default so a fork of AionUi can bundle the aioncore built by a fork of
+ * AionCore.
+ *
+ * @returns {string} repository in `owner/name` form
+ */
+function getAioncoreRepository() {
+  const value = (process.env.AIONUI_BACKEND_REPOSITORY || '').trim();
+  if (!value) {
+    return DEFAULT_AIONCORE_REPOSITORY;
+  }
+  if (!AIONCORE_REPOSITORY_PATTERN.test(value)) {
+    throw new Error(`Invalid AIONUI_BACKEND_REPOSITORY [ ${value} ]: expected owner/name.`);
+  }
+  return value;
+}
 
 const ACTIONS_ARTIFACT_TARGETS = {
   'darwin-arm64': {
@@ -163,7 +182,7 @@ function resolveLatestTag() {
 
   // 1. Try gh CLI (honours GH_TOKEN automatically)
   try {
-    const out = execSync(`gh api repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest --jq .tag_name`, {
+    const out = execSync(`gh api repos/${getAioncoreRepository()}/releases/latest --jq .tag_name`, {
       encoding: 'utf-8',
       timeout: 15000,
     }).trim();
@@ -175,7 +194,7 @@ function resolveLatestTag() {
   // 2. Curl with optional token to avoid rate-limit 403
   try {
     const authArgs = token ? ['-H', `Authorization: token ${token}`] : [];
-    const args = ['-fsSL', ...authArgs, `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`];
+    const args = ['-fsSL', ...authArgs, `https://api.github.com/repos/${getAioncoreRepository()}/releases/latest`];
     const out = execFileSync('curl', args, { encoding: 'utf-8', timeout: 15000 });
     const tag = JSON.parse(out).tag_name;
     if (tag) return tag;
@@ -207,7 +226,7 @@ function getAssetName(platform, arch, tag) {
 }
 
 function getDownloadUrl(assetName, tag) {
-  return `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/download/${tag}/${assetName}`;
+  return `https://github.com/${getAioncoreRepository()}/releases/download/${tag}/${assetName}`;
 }
 
 function downloadFile(url, outputPath) {
@@ -333,9 +352,7 @@ function downloadFileWithAuth(url, outputPath) {
 }
 
 function listActionsArtifacts(runId) {
-  const response = githubApiGetJson(
-    `repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/runs/${runId}/artifacts?per_page=100`
-  );
+  const response = githubApiGetJson(`repos/${getAioncoreRepository()}/actions/runs/${runId}/artifacts?per_page=100`);
   return Array.isArray(response?.artifacts) ? response.artifacts : [];
 }
 
@@ -373,7 +390,7 @@ function downloadAndExtractActionsArtifact(platform, arch, runId) {
 
   const downloadUrl =
     artifact.archive_download_url ||
-    `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/artifacts/${artifact.id}/zip`;
+    `https://api.github.com/repos/${getAioncoreRepository()}/actions/artifacts/${artifact.id}/zip`;
   console.log(`  Downloading aioncore from AionCore run ${runId} artifact ${expectedArtifactName}`);
   downloadFileWithAuth(downloadUrl, artifactZipPath);
   extractArchive(artifactZipPath, artifactExtractDir, platform);
@@ -584,6 +601,7 @@ function prepareAioncore(options) {
 }
 
 module.exports = {
+  getAioncoreRepository,
   getActionsArtifactMissingMessage,
   getActionsArtifactName,
   prepareAioncore,

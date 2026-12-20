@@ -54,6 +54,13 @@ export type TeamAssistant = {
   context_reset: TeamContextResetCapability;
 };
 
+/**
+ * What a team's members may do, chosen once at creation. `read_only` (the
+ * default) keeps the leader and every member on their backend's read-only mode
+ * and locks it; `full_access` leaves the modes to the user.
+ */
+export type TeamPermissionPolicy = 'read_only' | 'full_access';
+
 /** Persisted team record (stored in SQLite `teams` table) */
 export type TTeam = {
   id: string;
@@ -69,6 +76,8 @@ export type TTeam = {
   agents?: TeamAssistant[];
   /** Current session permission mode (e.g. 'plan', 'auto'). Persisted so newly spawned assistants inherit it. */
   session_mode?: string;
+  /** Absent on teams created before the policy existed: those are full access. */
+  permission_policy?: TeamPermissionPolicy;
   created_at: number;
   updated_at: number;
 };

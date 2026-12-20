@@ -73,7 +73,12 @@
     "selectedMembersTitleWithCount": "Selected members {{count}}",
     "leaderLegend": "= Leader",
     "membersHelper": "Choose team members and assign one Leader. The same assistant can be selected multiple times.",
-    "memberHint": "No suitable assistant as a member? After creation, let the Leader create temporary team members in chat."
+    "memberHint": "No suitable assistant as a member? After creation, let the Leader create temporary team members in chat.",
+    "permissionLabel": "مجوزهای تیم",
+    "permissionReadOnly": "فقط خواندنی (پیشنهادی)",
+    "permissionReadOnlyDesc": "خواندن نیازی به تأیید ندارد. ویرایش‌ها و دستورها برای Claude، Codex و Antigravity رد می‌شوند؛ دستیارهای دیگر از شما تأیید می‌خواهند.",
+    "permissionFullAccess": "دسترسی کامل",
+    "permissionFullAccessDesc": "اعضا می‌توانند فایل‌ها را ویرایش و دستورها را اجرا کنند. هر کدام طبق حالت خود تأیید می‌خواهد."
   },
   "removeAgent": {
     "confirmTitle": "حذف عضو تیم",
@@ -189,5 +194,9 @@
       "idle_notification": "اعلان بی‌کاری",
       "shutdown_request": "درخواست توقف"
     }
+  },
+  "permission": {
+    "readOnlyBadge": "فقط خواندنی",
+    "readOnlyTooltip": "تیم فقط خواندنی: ویرایش‌ها و دستورها برای Claude، Codex و Antigravity رد می‌شوند؛ دستیارهای دیگر از شما تأیید می‌خواهند. حالت‌ها قفل هستند."
   }
 }

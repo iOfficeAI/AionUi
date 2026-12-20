@@ -249,6 +249,35 @@ describe('TeamCreateModal', () => {
     expect(payload).not.toHaveProperty('assistants');
   });
 
+  it('creates a read-only team unless full access is picked explicitly', async () => {
+    render(<TeamCreateModal visible onClose={vi.fn()} onCreated={vi.fn()} />);
+
+    expect(screen.getByTestId('team-create-permission-desc').textContent).toContain('Reading needs no approval');
+    fireEvent.change(screen.getByPlaceholderText('Team name'), {
+      target: { value: 'Read Team' },
+    });
+    fireEvent.click(screen.getByTestId('team-create-agent-option-bare-aionrs'));
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm Create' }));
+
+    await waitFor(() => expect(createTeamInvokeMock).toHaveBeenCalledTimes(1));
+    expect(createTeamInvokeMock.mock.calls[0][0].permission_policy).toBe('read_only');
+  });
+
+  it('sends full access when the user picks it', async () => {
+    render(<TeamCreateModal visible onClose={vi.fn()} onCreated={vi.fn()} />);
+
+    fireEvent.click(screen.getByText('Full access'));
+    expect(screen.getByTestId('team-create-permission-desc').textContent).toContain('Members may edit files');
+    fireEvent.change(screen.getByPlaceholderText('Team name'), {
+      target: { value: 'Write Team' },
+    });
+    fireEvent.click(screen.getByTestId('team-create-agent-option-bare-aionrs'));
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm Create' }));
+
+    await waitFor(() => expect(createTeamInvokeMock).toHaveBeenCalledTimes(1));
+    expect(createTeamInvokeMock.mock.calls[0][0].permission_policy).toBe('full_access');
+  });
+
   it('selectedMembers_allows_duplicate_assistant_instances', async () => {
     render(<TeamCreateModal visible onClose={vi.fn()} onCreated={vi.fn()} />);
 

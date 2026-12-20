@@ -1,10 +1,10 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { Button, Input, Message } from '@arco-design/web-react';
+import { Button, Input, Message, Radio } from '@arco-design/web-react';
 import type { RefInputType } from '@arco-design/web-react/es/Input/interface';
 import { Plus } from '@icon-park/react';
 import { useTranslation } from 'react-i18next';
 import { ipcBridge } from '@/common';
-import type { TTeam } from '@/common/types/team/teamTypes';
+import type { TeamPermissionPolicy, TTeam } from '@/common/types/team/teamTypes';
 import type { TeamAssistantInput } from '@/common/adapter/teamMapper';
 import { useAuth } from '@renderer/hooks/context/AuthContext';
 import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
@@ -42,6 +42,8 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
   const [selectedMembers, setSelectedMembers] = useState<TeamMemberDraft[]>([]);
   const [leaderSelectionId, setLeaderSelectionId] = useState<string | undefined>(undefined);
   const [workspace, setWorkspace] = useState('');
+  // Read-only unless the user explicitly picks full access for this team.
+  const [permissionPolicy, setPermissionPolicy] = useState<TeamPermissionPolicy>('read_only');
   const [loading, setLoading] = useState(false);
   // 窄屏专用：助手选择器以下拉列表形式，锚在“添加成员”按钮上按需唤出。
   const [assistantDropdownOpen, setAssistantDropdownOpen] = useState(false);
@@ -57,6 +59,7 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
     setSelectedMembers([]);
     setLeaderSelectionId(undefined);
     setWorkspace('');
+    setPermissionPolicy('read_only');
     setAssistantDropdownOpen(false);
     onClose();
   };
@@ -124,6 +127,7 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
         workspace,
         workspace_mode: 'shared',
         agents,
+        permission_policy: permissionPolicy,
       });
 
       // The platform bridge swallows provider errors and returns a sentinel object
@@ -192,6 +196,37 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
           triggerTestId='team-create-workspace-trigger'
           menuTestId='team-create-workspace-menu'
         />
+      </div>
+
+      <div className='text-14px font-500 leading-21px text-t-secondary'>
+        {t('team.create.permissionLabel', { defaultValue: 'Team permissions' })}
+      </div>
+      <div>
+        <Radio.Group
+          type='button'
+          size='small'
+          value={permissionPolicy}
+          onChange={(value: TeamPermissionPolicy) => setPermissionPolicy(value)}
+          data-testid='team-create-permission'
+        >
+          <Radio value='read_only' data-testid='team-create-permission-read-only'>
+            {t('team.create.permissionReadOnly', { defaultValue: 'Read-only (recommended)' })}
+          </Radio>
+          <Radio value='full_access' data-testid='team-create-permission-full-access'>
+            {t('team.create.permissionFullAccess', { defaultValue: 'Full access' })}
+          </Radio>
+        </Radio.Group>
+        <div className='mt-4px text-12px leading-18px text-t-tertiary' data-testid='team-create-permission-desc'>
+          {permissionPolicy === 'read_only'
+            ? t('team.create.permissionReadOnlyDesc', {
+                defaultValue:
+                  'Reading needs no approval. Edits and commands are refused for Claude, Codex and Antigravity; other assistants ask for your approval.',
+              })
+            : t('team.create.permissionFullAccessDesc', {
+                defaultValue:
+                  'Members may edit files and run commands. Each one asks for approval according to its mode.',
+              })}
+        </div>
       </div>
     </div>
   );

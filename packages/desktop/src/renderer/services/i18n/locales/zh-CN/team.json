@@ -73,7 +73,12 @@
     "selectedMembersTitleWithCount": "已选成员 {{count}}",
     "leaderLegend": "= Leader",
     "membersHelper": "选择团队成员并指定一个 Leader。同一个助手可被多次选择。",
-    "memberHint": "没有合适的助手当队员？创建后可让 Leader 在对话中创建临时队员。"
+    "memberHint": "没有合适的助手当队员？创建后可让 Leader 在对话中创建临时队员。",
+    "permissionLabel": "团队权限",
+    "permissionReadOnly": "只读（推荐）",
+    "permissionReadOnlyDesc": "阅读无需审批。Claude、Codex 和 Antigravity 的编辑和命令会被拒绝；其他助手会请求你的审批。",
+    "permissionFullAccess": "完全访问",
+    "permissionFullAccessDesc": "成员可以编辑文件并运行命令，并按各自的模式请求审批。"
   },
   "removeAgent": {
     "confirmTitle": "移除团队成员",
@@ -189,5 +194,9 @@
       "idle_notification": "空闲通知",
       "shutdown_request": "关闭请求"
     }
+  },
+  "permission": {
+    "readOnlyBadge": "只读",
+    "readOnlyTooltip": "只读团队：Claude、Codex 和 Antigravity 的编辑和命令会被拒绝；其他助手会请求你的审批。模式已锁定。"
   }
 }

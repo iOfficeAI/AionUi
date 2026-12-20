@@ -73,6 +73,14 @@ describe('teamMapper', () => {
     expect(assistant).not.toHaveProperty('agent_name');
   });
 
+  it('reads only an explicit read_only policy as read-only; older teams are full access', () => {
+    const base = { id: 'team-1', name: 'Alpha', workspace: '/tmp/ws', workspace_mode: 'shared', assistants: [] };
+    expect(fromBackendTeam({ ...base, permission_policy: 'read_only' }).permission_policy).toBe('read_only');
+    expect(fromBackendTeam({ ...base, permission_policy: 'full_access' }).permission_policy).toBe('full_access');
+    expect(fromBackendTeam(base).permission_policy).toBe('full_access');
+    expect(fromBackendTeam({ ...base, permission_policy: 'something-else' }).permission_policy).toBe('full_access');
+  });
+
   it('prefers assistant-first team response fields while keeping legacy aliases hydrated', () => {
     const team = fromBackendTeam({
       id: 'team-1',

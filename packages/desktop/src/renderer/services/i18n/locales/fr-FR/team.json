@@ -73,7 +73,12 @@
     "selectedMembersTitleWithCount": "Membres sélectionnés {{count}}",
     "leaderLegend": "= Chef",
     "membersHelper": "Choisissez les membres et désignez un chef. Le même assistant peut être sélectionné plusieurs fois.",
-    "memberHint": "Aucun assistant adapté comme membre ? Après la création, laissez le chef créer des membres temporaires dans la discussion."
+    "memberHint": "Aucun assistant adapté comme membre ? Après la création, laissez le chef créer des membres temporaires dans la discussion.",
+    "permissionLabel": "Droits de l'équipe",
+    "permissionReadOnly": "Lecture seule (recommandé)",
+    "permissionReadOnlyDesc": "La lecture se fait sans validation. Modifications et commandes sont refusées pour Claude, Codex et Antigravity ; les autres IA demandent votre validation.",
+    "permissionFullAccess": "Accès complet",
+    "permissionFullAccessDesc": "Les membres peuvent modifier des fichiers et lancer des commandes. Chacun demande une validation selon son mode."
   },
   "removeAgent": {
     "confirmTitle": "Retirer un membre de l'équipe",
@@ -189,5 +194,9 @@
       "idle_notification": "Notif. d’inactivité",
       "shutdown_request": "Demande d’arrêt"
     }
+  },
+  "permission": {
+    "readOnlyBadge": "Lecture seule",
+    "readOnlyTooltip": "Équipe en lecture seule : modifications et commandes refusées pour Claude, Codex et Antigravity ; les autres IA demandent votre validation. Les modes sont verrouillés."
   }
 }
