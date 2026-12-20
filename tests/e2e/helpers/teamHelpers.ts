@@ -22,7 +22,17 @@ const BACKEND_UI_PATTERN: Record<string, RegExp> = {
  *
  * Throws if no supported backend is available — callers should skip the test.
  */
-export async function createTeam(page: Page, name: string, leaderType?: string): Promise<string> {
+/** Options for {@link createTeam}. Teams are created read-only unless `permission` says otherwise. */
+export type CreateTeamOptions = {
+  permission?: 'read_only' | 'full_access';
+};
+
+export async function createTeam(
+  page: Page,
+  name: string,
+  leaderType?: string,
+  options: CreateTeamOptions = {}
+): Promise<string> {
   if (TEAM_SUPPORTED_BACKENDS.size === 0) {
     throw new Error('No supported team backends available — skip this test');
   }
@@ -48,6 +58,10 @@ export async function createTeam(page: Page, name: string, leaderType?: string):
     throw new Error(`No assistant option matched leader type "${leaderType ?? 'any'}" — skip this test`);
   }
   await option.click();
+
+  if (options.permission === 'full_access') {
+    await modal.locator('[data-testid="team-create-permission-full-access"]').click();
+  }
 
   const confirmBtn = modal.locator('.arco-btn-primary');
   await expect(confirmBtn).toBeEnabled({ timeout: 5_000 });
@@ -110,7 +124,12 @@ async function closeModal(page: Page, modal: Locator): Promise<void> {
 /**
  * Find-or-create a team by name. Returns teamId.
  */
-export async function ensureTeam(page: Page, name: string, leaderType?: string): Promise<string> {
+export async function ensureTeam(
+  page: Page,
+  name: string,
+  leaderType?: string,
+  options: CreateTeamOptions = {}
+): Promise<string> {
   const teams = await invokeBridge<TeamRecord[]>(page, 'team.list', {
     user_id: 'system_default_user',
   }).catch(() => [] as TeamRecord[]);
@@ -118,7 +137,7 @@ export async function ensureTeam(page: Page, name: string, leaderType?: string):
   const existing = teams.find((t) => t.name === name);
   if (existing) return existing.id;
 
-  return createTeam(page, name, leaderType);
+  return createTeam(page, name, leaderType, options);
 }
 
 /**

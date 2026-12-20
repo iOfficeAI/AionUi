@@ -2255,6 +2255,7 @@ export const team = {
       name: p.name,
       agents: p.agents.map(toBackendAssistant),
       ...(p.workspace ? { workspace: p.workspace } : {}),
+      ...(p.permission_policy ? { permission_policy: p.permission_policy } : {}),
     })),
     fromBackendTeam
   ),

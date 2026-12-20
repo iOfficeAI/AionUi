@@ -73,7 +73,12 @@
     "selectedMembersTitleWithCount": "Selected members {{count}}",
     "leaderLegend": "= Leader",
     "membersHelper": "Choose team members and assign one Leader. The same assistant can be selected multiple times.",
-    "memberHint": "No suitable assistant as a member? After creation, let the Leader create temporary team members in chat."
+    "memberHint": "No suitable assistant as a member? After creation, let the Leader create temporary team members in chat.",
+    "permissionLabel": "팀 권한",
+    "permissionReadOnly": "읽기 전용 (권장)",
+    "permissionReadOnlyDesc": "읽기에는 승인이 필요 없습니다. Claude, Codex, Antigravity에서는 편집과 명령이 거부되며, 다른 어시스턴트는 승인을 요청합니다.",
+    "permissionFullAccess": "전체 액세스",
+    "permissionFullAccessDesc": "멤버가 파일을 편집하고 명령을 실행할 수 있습니다. 각 멤버는 모드에 따라 승인을 요청합니다."
   },
   "removeAgent": {
     "confirmTitle": "팀 멤버 제거",
@@ -189,5 +194,9 @@
       "idle_notification": "유휴 알림",
       "shutdown_request": "종료 요청"
     }
+  },
+  "permission": {
+    "readOnlyBadge": "읽기 전용",
+    "readOnlyTooltip": "읽기 전용 팀: Claude, Codex, Antigravity에서는 편집과 명령이 거부되며, 다른 어시스턴트는 승인을 요청합니다. 모드가 잠겨 있습니다."
   }
 }

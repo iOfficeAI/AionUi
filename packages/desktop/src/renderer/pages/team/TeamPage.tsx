@@ -797,6 +797,7 @@ const TeamPageContent: React.FC<TeamPageContentProps> = ({
       leaderConversationId={leaderConversationId}
       allConversationIds={allConversationIds}
       runtimeStartingConversationIds={runtimeStartingConversationIds}
+      isReadOnly={team.permission_policy === 'read_only'}
     >
       <TeamIdentityProvider colorOfConversation={colorOfConversation}>
         {messageContext}

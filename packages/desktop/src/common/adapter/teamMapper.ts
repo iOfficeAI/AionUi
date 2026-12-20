@@ -10,6 +10,7 @@ import type {
   TeamContextResetAvailability,
   TeamContextResetCapability,
   TeammateRole,
+  TeamPermissionPolicy,
   TeammateStatus,
   TTeam,
   WorkspaceMode,
@@ -30,6 +31,8 @@ export type ICreateTeamParams = {
   workspace: string;
   workspace_mode: WorkspaceMode;
   agents: TeamAssistantInput[];
+  /** Omitted → the backend creates a read-only team. */
+  permission_policy?: TeamPermissionPolicy;
 };
 
 export type IAddTeamAssistantParams = {
@@ -119,6 +122,12 @@ export function fromBackendAssistant(raw: unknown): TeamAssistant {
   };
 }
 
+// Only an explicit `read_only` locks a team; anything else (including a team
+// created before the field existed) is full access, matching the backend.
+function toPermissionPolicy(raw: unknown): TeamPermissionPolicy {
+  return raw === 'read_only' ? 'read_only' : 'full_access';
+}
+
 export function fromBackendTeam(raw: unknown): TTeam {
   const r = (raw ?? {}) as Record<string, unknown>;
   const rawAssistants = Array.isArray(r.assistants)
@@ -140,6 +149,7 @@ export function fromBackendTeam(raw: unknown): TTeam {
     leader_agent_id: leaderAssistantId,
     agents: assistants,
     session_mode: r.session_mode as string | undefined,
+    permission_policy: toPermissionPolicy(r.permission_policy),
     created_at: (r.created_at as number | undefined) ?? 0,
     updated_at: (r.updated_at as number | undefined) ?? 0,
   };

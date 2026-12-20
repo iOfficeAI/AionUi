@@ -73,7 +73,12 @@
     "selectedMembersTitleWithCount": "Selected members {{count}}",
     "leaderLegend": "= Leader",
     "membersHelper": "Choose team members and assign one Leader. The same assistant can be selected multiple times.",
-    "memberHint": "No suitable assistant as a member? After creation, let the Leader create temporary team members in chat."
+    "memberHint": "No suitable assistant as a member? After creation, let the Leader create temporary team members in chat.",
+    "permissionLabel": "Takım izinleri",
+    "permissionReadOnly": "Salt okunur (önerilen)",
+    "permissionReadOnlyDesc": "Okuma onay gerektirmez. Claude, Codex ve Antigravity için düzenlemeler ve komutlar reddedilir; diğer asistanlar onayınızı ister.",
+    "permissionFullAccess": "Tam erişim",
+    "permissionFullAccessDesc": "Üyeler dosyaları düzenleyebilir ve komut çalıştırabilir. Her biri moduna göre onay ister."
   },
   "removeAgent": {
     "confirmTitle": "Takım Üyesini Kaldır",
@@ -189,5 +194,9 @@
       "idle_notification": "Boşta bildirimi",
       "shutdown_request": "Kapatma isteği"
     }
+  },
+  "permission": {
+    "readOnlyBadge": "Salt okunur",
+    "readOnlyTooltip": "Salt okunur takım: Claude, Codex ve Antigravity için düzenlemeler ve komutlar reddedilir; diğer asistanlar onayınızı ister. Modlar kilitlidir."
   }
 }

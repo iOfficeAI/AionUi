@@ -73,7 +73,12 @@
     "selectedMembersTitleWithCount": "Selected members {{count}}",
     "leaderLegend": "= Leader",
     "membersHelper": "Choose team members and assign one Leader. The same assistant can be selected multiple times.",
-    "memberHint": "No suitable assistant as a member? After creation, let the Leader create temporary team members in chat."
+    "memberHint": "No suitable assistant as a member? After creation, let the Leader create temporary team members in chat.",
+    "permissionLabel": "チームの権限",
+    "permissionReadOnly": "読み取り専用（推奨）",
+    "permissionReadOnlyDesc": "読み取りに承認は不要です。Claude・Codex・Antigravity では編集とコマンドは拒否され、その他のアシスタントは承認を求めます。",
+    "permissionFullAccess": "フルアクセス",
+    "permissionFullAccessDesc": "メンバーはファイルの編集やコマンドの実行ができます。各メンバーはモードに応じて承認を求めます。"
   },
   "removeAgent": {
     "confirmTitle": "チームメンバーを削除",
@@ -189,5 +194,9 @@
       "idle_notification": "アイドル通知",
       "shutdown_request": "停止リクエスト"
     }
+  },
+  "permission": {
+    "readOnlyBadge": "読み取り専用",
+    "readOnlyTooltip": "読み取り専用チーム：Claude・Codex・Antigravity では編集とコマンドは拒否され、その他のアシスタントは承認を求めます。モードはロックされています。"
   }
 }

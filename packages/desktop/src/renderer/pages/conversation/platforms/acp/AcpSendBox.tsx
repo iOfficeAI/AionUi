@@ -36,6 +36,7 @@ import { useConversationRuntimeView } from '@/renderer/pages/conversation/runtim
 import { getConversationRuntimeWorkspaceErrorMessage } from '@/renderer/pages/conversation/utils/conversationCreateError';
 import { getChatSurfaceWidthClass } from '@/renderer/pages/conversation/utils/chatSurfaceWidth';
 import { useTeamPermission } from '@/renderer/pages/team/hooks/TeamPermissionContext';
+import TeamReadOnlyBadge from '@/renderer/pages/team/components/TeamReadOnlyBadge';
 import type { TeamSendBoxRuntime } from '@/renderer/pages/team/components/teamSendRuntime';
 import { allSupportedExts } from '@/renderer/services/FileService';
 import { iconColors } from '@/renderer/styles/colors';
@@ -129,6 +130,8 @@ const AcpSendBox: React.FC<{
   // In team mode, all agents show the permission mode selector (members don't propagate)
   const showModeSelector = true;
   const isLeaderInTeam = teamPermission && conversation_id === teamPermission.leaderConversationId;
+  // A read-only team locks every member's mode: show the lock, not the picker.
+  const teamReadOnly = Boolean(teamPermission?.isReadOnly);
   const { checkAndUpdateTitle } = useAutoTitle();
   const { atPath, uploadFile, setAtPath, setUploadFile, content, setContent } = useSendBoxDraft(conversation_id);
   const layout = useLayoutContext();
@@ -676,7 +679,7 @@ Please check your local CLI tool authentication status`,
       });
     }
 
-    return entries;
+    return teamReadOnly ? entries.filter((entry) => entry.key !== 'permission') : entries;
   }, [
     attachEntries,
     canSwitchModel,
@@ -692,6 +695,7 @@ Please check your local CLI tool authentication status`,
     selectModel,
     setContent,
     t,
+    teamReadOnly,
   ]);
 
   // Accept file-selection events only when targeted at this conversation (or
@@ -850,7 +854,8 @@ Please check your local CLI tool authentication status`,
         }
         rightTools={
           <div className='flex items-center gap-8px min-w-0'>
-            {showModeSelector && (
+            {showModeSelector && teamReadOnly && <TeamReadOnlyBadge iconColor={iconColors.secondary} />}
+            {showModeSelector && !teamReadOnly && (
               <AgentModeSelector
                 backend={backend}
                 conversation_id={conversation_id}
