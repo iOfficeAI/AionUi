@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
@@ -167,6 +167,32 @@ describe('prepare-aioncore GitHub Actions artifact resolver', () => {
     } finally {
       if (previousPath === undefined) delete process.env.PATH;
       else process.env.PATH = previousPath;
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it('hides the PowerShell 7 module path from Windows PowerShell when extracting', () => {
+    const childProcess = require('child_process');
+    const modulePath = require.resolve('../../../packages/shared-scripts/src/prepare-aioncore');
+    const execFileSync = vi.spyOn(childProcess, 'execFileSync').mockReturnValue('');
+    const tmp = mkdtempSync(join(tmpdir(), 'aionui-extract-'));
+    vi.stubEnv('PSModulePath', 'C:\\Program Files\\PowerShell\\7\\Modules');
+    // The module binds execFileSync when it loads, so load a copy that sees the spy.
+    delete require.cache[modulePath];
+
+    try {
+      require(modulePath).extractArchive(join(tmp, 'a.zip'), join(tmp, 'out'), 'win32');
+
+      expect(execFileSync).toHaveBeenCalledTimes(1);
+      const [file, args, options] = execFileSync.mock.calls[0];
+      expect(file).toBe('powershell');
+      expect(args.at(-1)).toContain("$ErrorActionPreference='Stop'; Expand-Archive");
+      expect(Object.keys(options.env).map((key) => key.toUpperCase())).not.toContain('PSMODULEPATH');
+      expect(options.env.PATH ?? options.env.Path).toBeTruthy();
+    } finally {
+      vi.unstubAllEnvs();
+      execFileSync.mockRestore();
+      delete require.cache[modulePath];
       rmSync(tmp, { recursive: true, force: true });
     }
   });

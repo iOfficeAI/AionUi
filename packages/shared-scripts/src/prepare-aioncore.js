@@ -229,13 +229,24 @@ function getDownloadUrl(assetName, tag) {
   return `https://github.com/${getAioncoreRepository()}/releases/download/${tag}/${assetName}`;
 }
 
+/**
+ * Run a Windows PowerShell 5.1 command and throw when it fails.
+ *
+ * A PowerShell 7 parent leaks its PSModulePath, which makes 5.1 load the 7.x
+ * Archive module: Expand-Archive then extracts nothing and still exits 0.
+ * Without the variable, 5.1 rebuilds its own default.
+ */
+function runWindowsPowerShell(command, options = {}) {
+  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => key.toUpperCase() !== 'PSMODULEPATH'));
+  const script = `$ErrorActionPreference='Stop'; ${command}`;
+  execFileSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', script], { ...options, env });
+}
+
 function downloadFile(url, outputPath) {
   console.log(`  Downloading aioncore from ${url}`);
   if (process.platform === 'win32') {
     const ps = `$ProgressPreference='SilentlyContinue'; Invoke-WebRequest -Uri '${url}' -OutFile '${outputPath.replace(/'/g, "''")}'`;
-    execFileSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', ps], {
-      timeout: 120000,
-    });
+    runWindowsPowerShell(ps, { timeout: 120000 });
     return;
   }
   try {
@@ -250,7 +261,7 @@ function extractArchive(archivePath, outputDir, platform) {
   if (platform === 'win32' || archivePath.endsWith('.zip')) {
     if (platform === 'win32') {
       const ps = `Expand-Archive -LiteralPath '${archivePath.replace(/'/g, "''")}' -DestinationPath '${outputDir.replace(/'/g, "''")}' -Force`;
-      execFileSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', ps]);
+      runWindowsPowerShell(ps);
     } else {
       execFileSync('unzip', ['-o', archivePath, '-d', outputDir]);
     }
@@ -601,6 +612,7 @@ function prepareAioncore(options) {
 }
 
 module.exports = {
+  extractArchive,
   getAioncoreRepository,
   getActionsArtifactMissingMessage,
   getActionsArtifactName,
