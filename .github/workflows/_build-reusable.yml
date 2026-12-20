@@ -376,6 +376,8 @@ jobs:
           # Version is pinned in repo-root package.json (aioncoreVersion).
           # Set AIONUI_BACKEND_VERSION here only to override for ad-hoc builds.
           AIONUI_BACKEND_RUN_ID: ${{ inputs.aioncore_run_id }}
+          # A run id names a run of this owner's AionCore fork; pinned releases stay on the default repository.
+          AIONUI_BACKEND_REPOSITORY: ${{ inputs.aioncore_run_id && format('{0}/AionCore', github.repository_owner) || '' }}
           AIONUI_BACKEND_ARCH: ${{ matrix.arch }}
           GH_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -407,6 +409,8 @@ jobs:
         env:
           WINDOWS_BUILD_COMMAND: ${{ matrix.command }}
           AIONUI_BACKEND_RUN_ID: ${{ inputs.aioncore_run_id }}
+          # A run id names a run of this owner's AionCore fork; pinned releases stay on the default repository.
+          AIONUI_BACKEND_REPOSITORY: ${{ inputs.aioncore_run_id && format('{0}/AionCore', github.repository_owner) || '' }}
           # Node.js memory limit for vite bundling (prevents OOM during build)
           # Node.js 内存限制，防止 vite 打包时内存不足
           NODE_OPTIONS: '--max-old-space-size=8192'
@@ -510,6 +514,8 @@ jobs:
         env:
           NODE_OPTIONS: '--max-old-space-size=8192'
           AIONUI_BACKEND_RUN_ID: ${{ inputs.aioncore_run_id }}
+          # A run id names a run of this owner's AionCore fork; pinned releases stay on the default repository.
+          AIONUI_BACKEND_REPOSITORY: ${{ inputs.aioncore_run_id && format('{0}/AionCore', github.repository_owner) || '' }}
           npm_config_arch: ${{ matrix.arch }}
           APP_ID: ${{ secrets.APP_ID }}
           appleId: ${{ secrets.APPLE_ID }}
@@ -548,6 +554,8 @@ jobs:
         env:
           NODE_OPTIONS: '--max-old-space-size=8192'
           AIONUI_BACKEND_RUN_ID: ${{ inputs.aioncore_run_id }}
+          # A run id names a run of this owner's AionCore fork; pinned releases stay on the default repository.
+          AIONUI_BACKEND_REPOSITORY: ${{ inputs.aioncore_run_id && format('{0}/AionCore', github.repository_owner) || '' }}
           npm_config_arch: ${{ matrix.arch }}
           npm_config_cache: ${{ runner.temp }}/.npm
           ELECTRON_CACHE: ${{ runner.temp }}/.cache/electron

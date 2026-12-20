@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 
 const {
+  getAioncoreRepository,
   getActionsArtifactName,
   getActionsArtifactMissingMessage,
   prepareAioncore,
@@ -51,6 +52,9 @@ printf 'archive' > "$out"
   writeExecutable(
     join(binDir, 'gh'),
     `#!/usr/bin/env bash
+if [[ -n "\${FAKE_GH_LOG:-}" ]]; then
+  printf '%s\\n' "$*" >> "$FAKE_GH_LOG"
+fi
 cat <<'JSON'
 {"artifacts":[{"id":123,"name":"aioncore-manual-linux-x64","archive_download_url":"https://example.invalid/artifact.zip"}]}
 JSON
@@ -98,6 +102,8 @@ chmod +x "$out/aioncore"
 
 afterEach(() => {
   delete process.env.AIONUI_BACKEND_RUN_ID;
+  delete process.env.AIONUI_BACKEND_REPOSITORY;
+  delete process.env.FAKE_GH_LOG;
   delete process.env.AIONUI_BACKEND_LOCAL_BINARY;
   rmSync(join(tmpdir(), 'aioncore-prepare', 'v0.1.46'), { recursive: true, force: true });
   rmSync(join(tmpdir(), 'aioncore-prepare-actions', '123'), { recursive: true, force: true });
@@ -113,6 +119,56 @@ describe('prepare-aioncore GitHub Actions artifact resolver', () => {
     ['linux', 'arm64', 'aioncore-manual-linux-arm64'],
   ])('maps %s-%s to %s', (platform, arch, artifactName) => {
     expect(getActionsArtifactName(platform, arch)).toBe(artifactName);
+  });
+
+  it('downloads from iOfficeAI/AionCore unless AIONUI_BACKEND_REPOSITORY names another repository', () => {
+    expect(getAioncoreRepository()).toBe('iOfficeAI/AionCore');
+
+    process.env.AIONUI_BACKEND_REPOSITORY = '  someone/AionCore  ';
+    expect(getAioncoreRepository()).toBe('someone/AionCore');
+
+    process.env.AIONUI_BACKEND_REPOSITORY = '   ';
+    expect(getAioncoreRepository()).toBe('iOfficeAI/AionCore');
+  });
+
+  it.each(['someone', 'someone/AionCore/extra', 'some one/AionCore', '../AionCore'])(
+    'rejects the repository override %s',
+    (value) => {
+      process.env.AIONUI_BACKEND_REPOSITORY = value;
+      expect(() => getAioncoreRepository()).toThrow(
+        `Invalid AIONUI_BACKEND_REPOSITORY [ ${value} ]: expected owner/name.`
+      );
+    }
+  );
+
+  posixFakeToolchainIt('lists the Actions artifacts of the repository override', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'aionui-actions-repository-'));
+    const fakeBin = createFakeToolchain(tmp);
+    const previousPath = process.env.PATH;
+    const ghLog = join(tmp, 'gh.log');
+    process.env.PATH = `${fakeBin}${delimiter}${previousPath || ''}`;
+    process.env.AIONUI_BACKEND_RUN_ID = '123';
+    process.env.AIONUI_BACKEND_REPOSITORY = 'someone/AionCore';
+    process.env.FAKE_GH_LOG = ghLog;
+
+    try {
+      // The fake artifact has no managed resources, so preparation stops after the download.
+      expect(() =>
+        prepareAioncore({
+          projectRoot: join(tmp, 'project'),
+          platform: 'linux',
+          arch: 'x64',
+          version: 'v0.1.46',
+        })
+      ).toThrow(/managed-resources\/manifest\.json/);
+      const calls = readFileSync(ghLog, 'utf8');
+      expect(calls).toContain('repos/someone/AionCore/actions/runs/123/artifacts');
+      expect(calls).not.toContain('iOfficeAI');
+    } finally {
+      if (previousPath === undefined) delete process.env.PATH;
+      else process.env.PATH = previousPath;
+      rmSync(tmp, { recursive: true, force: true });
+    }
   });
 
   it('explains which AionCore manual artifact is missing for the requested platform', () => {
