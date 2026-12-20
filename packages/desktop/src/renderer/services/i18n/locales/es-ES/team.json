@@ -198,5 +198,22 @@
   "permission": {
     "readOnlyBadge": "Solo lectura",
     "readOnlyTooltip": "Equipo de solo lectura: ediciones y comandos rechazados para Claude, Codex y Antigravity; los demás asistentes piden tu aprobación. Los modos están bloqueados."
+  },
+  "attention": {
+    "badge": "Espera su respuesta",
+    "tooltip": "Este miembro está en pausa hasta que responda. Solicitudes pendientes: {{count}}"
+  },
+  "crossReview": {
+    "name": "Revisión cruzada",
+    "tooltip": "Un líder y dos revisores, en solo lectura. Las instrucciones y la tabla de puntuación se escriben en el cuadro de mensaje del líder tras la creación.",
+    "brief": "Organice una revisión cruzada de este proyecto, en solo lectura.\n1. Enumere los archivos del proyecto y repártalos entre los revisores: cada uno recibe una parte concreta, con las rutas completas. Juntas, las partes cubren todo el alcance.\n2. Cada revisor lee por completo todos los archivos de su parte e indica los que no ha leído.\n3. Cada problema se da con el archivo y la línea, la gravedad (bloqueante, grave, leve) y la prueba.\n4. Cada revisor puntúa su parte de 0 a 10 en: corrección, robustez, rendimiento, legibilidad, pruebas.\n5. Después, cada revisor comprueba los problemas hallados por otro: confirmado, falso o por verificar.\n6. Termine con la tabla de puntuaciones, los problemas confirmados por gravedad y los archivos que nadie leyó.\nAlcance y puntos de atención: ___"
+  },
+  "stats": {
+    "tooltip": "El tiempo de trabajo se estima a partir de la actividad del miembro. No se cuentan los archivos leídos mediante comandos, que es como los lee Codex.",
+    "underOneMinute": "Menos de 1 min",
+    "minutes": "≈ {{value}} min",
+    "actions": "Acciones: {{value}}",
+    "filesRead": "Archivos leídos: {{value}}",
+    "commands": "Comandos: {{value}}"
   }
 }

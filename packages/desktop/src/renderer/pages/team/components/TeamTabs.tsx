@@ -162,7 +162,10 @@ const TeamTabView: React.FC<TeamTabViewProps> = ({
           {pendingCount > 0 && (
             <span
               className='shrink-0 text-14px leading-none animate-wiggle'
-              title={`${pendingCount} pending permission request(s)`}
+              title={t('team.attention.tooltip', {
+                count: pendingCount,
+                defaultValue: 'This member is paused until you answer. Pending requests: {{count}}',
+              })}
             >
               ‼️
             </span>

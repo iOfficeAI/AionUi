@@ -83,6 +83,9 @@ vi.mock('@/common', () => ({
       slotWorkChanged: makeTeamEventChannel('slotWorkChanged'),
       listChanged: makeTeamEventChannel('listChanged'),
     },
+    database: {
+      getConversationMessages: { invoke: vi.fn(async () => ({ items: [], has_more_before: false })) },
+    },
     cron: {
       removeJob: { invoke: vi.fn() },
     },
@@ -91,6 +94,7 @@ vi.mock('@/common', () => ({
     },
     conversation: {
       listChanged: makeTeamEventChannel('conversationListChanged'),
+      responseStream: makeTeamEventChannel('responseStream'),
       confirmation: {
         list: { invoke: vi.fn(async () => []) },
         add: makeTeamEventChannel('confirmationAdd'),

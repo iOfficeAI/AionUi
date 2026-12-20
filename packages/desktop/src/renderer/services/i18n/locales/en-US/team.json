@@ -198,5 +198,22 @@
   "permission": {
     "readOnlyBadge": "Read-only",
     "readOnlyTooltip": "Read-only team: edits and commands are refused for Claude, Codex and Antigravity; other assistants ask for your approval. Modes are locked."
+  },
+  "attention": {
+    "badge": "Waiting for you",
+    "tooltip": "This member is paused until you answer. Pending requests: {{count}}"
+  },
+  "crossReview": {
+    "name": "Cross-review",
+    "tooltip": "One leader and two reviewers, read-only. Their instructions and scoring grid are written in the leader’s message box after creation.",
+    "brief": "Organize a read-only cross-review of this project.\n1. List the project files and split them between the reviewers: each one gets a specific part, with full file paths. Together the parts cover the whole scope.\n2. Each reviewer reads every file of its part in full and names the ones it did not read.\n3. Each problem comes with its file and line, its severity (blocking, major, minor) and the evidence.\n4. Each reviewer scores its part from 0 to 10 on: correctness, robustness, performance, readability, tests.\n5. Each reviewer then checks the problems another one found: confirmed, wrong or to be verified.\n6. Finish with the table of scores, the confirmed problems by severity and the files nobody read.\nScope and points to watch: ___"
+  },
+  "stats": {
+    "tooltip": "Working time is estimated from the member’s activity. Files read through commands are not counted, which is how Codex reads them.",
+    "underOneMinute": "Under 1 min",
+    "minutes": "≈ {{value}} min",
+    "actions": "Actions: {{value}}",
+    "filesRead": "Files read: {{value}}",
+    "commands": "Commands: {{value}}"
   }
 }

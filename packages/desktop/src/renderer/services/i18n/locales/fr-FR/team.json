@@ -198,5 +198,22 @@
   "permission": {
     "readOnlyBadge": "Lecture seule",
     "readOnlyTooltip": "Équipe en lecture seule : modifications et commandes refusées pour Claude, Codex et Antigravity ; les autres IA demandent votre validation. Les modes sont verrouillés."
+  },
+  "attention": {
+    "badge": "Attend votre réponse",
+    "tooltip": "Ce membre est en pause tant que vous n’avez pas répondu. Demandes en attente : {{count}}"
+  },
+  "crossReview": {
+    "name": "Revue croisée",
+    "tooltip": "Un chef et deux relecteurs, en lecture seule. La consigne et la grille de notes sont écrites dans la zone de message du chef après la création.",
+    "brief": "Organisez une revue croisée de ce projet, en lecture seule.\n1. Listez les fichiers du projet et répartissez-les entre les relecteurs : chacun reçoit une partie précise, avec les chemins complets. Ensemble, les parties couvrent tout le périmètre.\n2. Chaque relecteur lit en entier tous les fichiers de sa partie et indique ceux qu’il n’a pas lus.\n3. Chaque problème est donné avec le fichier et la ligne, la gravité (bloquant, majeur, mineur) et la preuve.\n4. Chaque relecteur note sa partie de 0 à 10 sur : exactitude, robustesse, performance, lisibilité, tests.\n5. Chaque relecteur vérifie ensuite les problèmes trouvés par un autre : confirmé, faux ou à vérifier.\n6. Terminez par le tableau des notes, les problèmes confirmés par gravité et les fichiers que personne n’a lus.\nPérimètre et points d’attention : ___"
+  },
+  "stats": {
+    "tooltip": "Le temps de travail est estimé d’après l’activité du membre. Les fichiers lus par des commandes ne sont pas comptés ; c’est ainsi que Codex les lit.",
+    "underOneMinute": "Moins de 1 min",
+    "minutes": "≈ {{value}} min",
+    "actions": "Actions : {{value}}",
+    "filesRead": "Fichiers lus : {{value}}",
+    "commands": "Commandes : {{value}}"
   }
 }

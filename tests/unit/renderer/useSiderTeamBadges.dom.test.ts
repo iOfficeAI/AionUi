@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ipcBridge } from '@/common';
 import type { TTeam } from '@/common/types/team/teamTypes';
@@ -7,6 +7,7 @@ import { useSiderTeamBadges } from '@/renderer/pages/team/hooks/useSiderTeamBadg
 vi.mock('@/common', () => ({
   ipcBridge: {
     conversation: {
+      responseStream: { on: vi.fn() },
       confirmation: {
         list: { invoke: vi.fn() },
         remove: { on: vi.fn() },
@@ -53,6 +54,7 @@ describe('useSiderTeamBadges', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(ipcBridge.conversation.confirmation.remove.on).mockReturnValue(() => {});
+    vi.mocked(ipcBridge.conversation.responseStream.on).mockReturnValue(() => {});
     vi.mocked(ipcBridge.conversation.confirmation.list.invoke).mockResolvedValue([]);
   });
 
@@ -66,5 +68,19 @@ describe('useSiderTeamBadges', () => {
       expect(ipcBridge.conversation.confirmation.remove.on).toHaveBeenCalled();
     });
     expect(ipcBridge.conversation.confirmation.list.invoke).not.toHaveBeenCalled();
+  });
+
+  it('raises the team badge when a new request arrives on the stream', async () => {
+    const { result } = renderHook(() => useSiderTeamBadges([team]));
+    vi.mocked(ipcBridge.conversation.confirmation.list.invoke).mockResolvedValue([
+      { id: 'a', call_id: 'a', description: '', options: [] },
+      { id: 'b', call_id: 'b', description: '', options: [] },
+    ]);
+
+    const onFrame = vi.mocked(ipcBridge.conversation.responseStream.on).mock.calls[0][0];
+    act(() => onFrame({ type: 'permission', data: {}, msg_id: 'm', conversation_id: 'conv-2' }));
+
+    // conv-1 keeps its 2 from the summary; conv-2 goes from 1 to 2.
+    await waitFor(() => expect(result.current.get('team-1')).toBe(4));
   });
 });

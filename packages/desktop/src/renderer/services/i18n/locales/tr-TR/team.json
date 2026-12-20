@@ -198,5 +198,22 @@
   "permission": {
     "readOnlyBadge": "Salt okunur",
     "readOnlyTooltip": "Salt okunur takım: Claude, Codex ve Antigravity için düzenlemeler ve komutlar reddedilir; diğer asistanlar onayınızı ister. Modlar kilitlidir."
+  },
+  "attention": {
+    "badge": "Yanıtınızı bekliyor",
+    "tooltip": "Bu üye siz yanıtlayana kadar duraklatıldı. Bekleyen istekler: {{count}}"
+  },
+  "crossReview": {
+    "name": "Çapraz inceleme",
+    "tooltip": "Bir lider ve iki inceleyici, salt okunur. Talimatlar ve puanlama tablosu, oluşturduktan sonra liderin mesaj kutusuna yazılır.",
+    "brief": "Bu proje için salt okunur bir çapraz inceleme düzenleyin.\n1. Proje dosyalarını listeleyin ve inceleyiciler arasında paylaştırın: her biri tam dosya yollarıyla belirli bir bölüm alır. Bölümler birlikte tüm kapsamı karşılar.\n2. Her inceleyici kendi bölümündeki tüm dosyaları baştan sona okur ve okumadıklarını belirtir.\n3. Her sorun dosya ve satır, önem derecesi (engelleyici, büyük, küçük) ve kanıtla verilir.\n4. Her inceleyici bölümünü 0-10 arası puanlar: doğruluk, sağlamlık, performans, okunabilirlik, testler.\n5. Ardından her inceleyici bir başkasının bulduğu sorunları kontrol eder: doğrulandı, yanlış veya doğrulanacak.\n6. Puan tablosu, önem derecesine göre doğrulanmış sorunlar ve kimsenin okumadığı dosyalarla bitirin.\nKapsam ve dikkat edilecek noktalar: ___"
+  },
+  "stats": {
+    "tooltip": "Çalışma süresi üyenin etkinliğinden tahmin edilir. Komutlarla okunan dosyalar sayılmaz; Codex dosyaları bu şekilde okur.",
+    "underOneMinute": "1 dk’dan az",
+    "minutes": "≈ {{value}} dk",
+    "actions": "Eylemler: {{value}}",
+    "filesRead": "Okunan dosyalar: {{value}}",
+    "commands": "Komutlar: {{value}}"
   }
 }

@@ -104,6 +104,9 @@ vi.mock('@/common', () => ({
       slotWorkChanged: makeTeamEventChannel('slotWorkChanged'),
       listChanged: makeTeamEventChannel('listChanged'),
     },
+    database: {
+      getConversationMessages: { invoke: vi.fn(async () => ({ items: [], has_more_before: false })) },
+    },
     cron: { removeJob: { invoke: vi.fn() } },
     assistant: { list: { invoke: vi.fn(async () => []) } },
     conversation: {
@@ -111,6 +114,7 @@ vi.mock('@/common', () => ({
       // TeamPage subscribes to conversation.listChanged on mount to refetch the
       // leader's dispatch conversation; stub it so the passive effect can run.
       listChanged: makeTeamEventChannel('conversationListChanged'),
+      responseStream: makeTeamEventChannel('responseStream'),
       confirmation: {
         list: { invoke: vi.fn(async () => []) },
         add: makeTeamEventChannel('confirmationAdd'),

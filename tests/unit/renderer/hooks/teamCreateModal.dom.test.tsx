@@ -12,6 +12,7 @@ import type { Assistant } from '@/common/types/agent/assistantTypes';
 const createTeamInvokeMock = vi.fn();
 const resolveDefaultTeamAgentModelMock = vi.fn();
 const messageErrorMock = vi.fn();
+const requestPrefillMock = vi.fn();
 
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
@@ -109,6 +110,10 @@ vi.mock('@renderer/pages/team/components/teamCreateModelResolver', () => ({
   resolveDefaultTeamAgentModel: (...args: unknown[]) => resolveDefaultTeamAgentModelMock(...args),
 }));
 
+vi.mock('@/renderer/hooks/chat/useSendBoxDraft', () => ({
+  requestConversationSendBoxPrefill: (...args: unknown[]) => requestPrefillMock(...args),
+}));
+
 import TeamCreateModal from '@/renderer/pages/team/components/TeamCreateModal';
 import { LayoutContext } from '@/renderer/hooks/context/LayoutContext';
 
@@ -128,6 +133,7 @@ describe('TeamCreateModal', () => {
     resolveDefaultTeamAgentModelMock.mockReset();
     resolveDefaultTeamAgentModelMock.mockResolvedValue(undefined);
     messageErrorMock.mockReset();
+    requestPrefillMock.mockReset();
   });
 
   it('keeps blocked assistants visible and prevents selecting them', () => {
@@ -247,6 +253,43 @@ describe('TeamCreateModal', () => {
     expect(payload.agents[0]).not.toHaveProperty('agent_name');
     expect(payload.agents[0]).not.toHaveProperty('agent_type');
     expect(payload).not.toHaveProperty('assistants');
+  });
+
+  it('fills the form with the cross-review recipe and hands the brief to the leader', async () => {
+    createTeamInvokeMock.mockResolvedValue({
+      id: 'team-1',
+      assistants: [
+        { role: 'leader', conversation_id: 'lead-conv' },
+        { role: 'teammate', conversation_id: 'worker-conv' },
+      ],
+    });
+    render(<TeamCreateModal visible onClose={vi.fn()} onCreated={vi.fn()} />);
+
+    fireEvent.click(screen.getByTestId('team-create-cross-review'));
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm Create' }));
+
+    await waitFor(() => expect(requestPrefillMock).toHaveBeenCalledTimes(1));
+    expect(requestPrefillMock).toHaveBeenCalledWith('lead-conv', 'team.crossReview.brief');
+    const payload = createTeamInvokeMock.mock.calls[0][0];
+    expect(payload.name).toBe('Cross-review');
+    expect(payload.permission_policy).toBe('read_only');
+    expect(payload.agents.map((agent: { role: string }) => agent.role)).toEqual(['leader', 'teammate', 'teammate']);
+  });
+
+  it('leaves the leader message box alone for an ordinary team', async () => {
+    createTeamInvokeMock.mockResolvedValue({
+      id: 'team-1',
+      assistants: [{ role: 'leader', conversation_id: 'lead-conv' }],
+    });
+    const onCreated = vi.fn();
+    render(<TeamCreateModal visible onClose={vi.fn()} onCreated={onCreated} />);
+
+    fireEvent.change(screen.getByPlaceholderText('Team name'), { target: { value: 'Plain Team' } });
+    fireEvent.click(screen.getByTestId('team-create-agent-option-bare-aionrs'));
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm Create' }));
+
+    await waitFor(() => expect(onCreated).toHaveBeenCalledTimes(1));
+    expect(requestPrefillMock).not.toHaveBeenCalled();
   });
 
   it('creates a read-only team unless full access is picked explicitly', async () => {

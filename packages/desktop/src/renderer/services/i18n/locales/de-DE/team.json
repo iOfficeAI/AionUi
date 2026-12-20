@@ -198,5 +198,22 @@
   "permission": {
     "readOnlyBadge": "Nur lesen",
     "readOnlyTooltip": "Schreibgeschütztes Team: Änderungen und Befehle werden für Claude, Codex und Antigravity abgelehnt; andere Assistenten fragen um Ihre Freigabe. Die Modi sind gesperrt."
+  },
+  "attention": {
+    "badge": "Wartet auf Sie",
+    "tooltip": "Dieses Mitglied pausiert, bis Sie antworten. Offene Anfragen: {{count}}"
+  },
+  "crossReview": {
+    "name": "Gegenseitige Prüfung",
+    "tooltip": "Ein Leiter und zwei Prüfer, nur lesend. Anweisungen und Bewertungsraster stehen nach dem Erstellen im Nachrichtenfeld des Leiters.",
+    "brief": "Organisieren Sie eine gegenseitige Prüfung dieses Projekts, nur lesend.\n1. Listen Sie die Projektdateien auf und verteilen Sie sie auf die Prüfer: Jeder erhält einen bestimmten Teil mit vollständigen Dateipfaden. Zusammen decken die Teile den gesamten Umfang ab.\n2. Jeder Prüfer liest alle Dateien seines Teils vollständig und nennt die nicht gelesenen.\n3. Zu jedem Problem gehören Datei und Zeile, Schweregrad (blockierend, schwer, gering) und der Beleg.\n4. Jeder Prüfer bewertet seinen Teil von 0 bis 10: Korrektheit, Robustheit, Leistung, Lesbarkeit, Tests.\n5. Danach prüft jeder Prüfer die Probleme eines anderen: bestätigt, falsch oder zu klären.\n6. Schließen Sie mit der Bewertungstabelle, den bestätigten Problemen nach Schweregrad und den von niemandem gelesenen Dateien ab.\nUmfang und Schwerpunkte: ___"
+  },
+  "stats": {
+    "tooltip": "Die Arbeitszeit wird aus der Aktivität des Mitglieds geschätzt. Über Befehle gelesene Dateien werden nicht gezählt; so liest Codex sie.",
+    "underOneMinute": "Unter 1 Min.",
+    "minutes": "≈ {{value}} Min.",
+    "actions": "Aktionen: {{value}}",
+    "filesRead": "Gelesene Dateien: {{value}}",
+    "commands": "Befehle: {{value}}"
   }
 }

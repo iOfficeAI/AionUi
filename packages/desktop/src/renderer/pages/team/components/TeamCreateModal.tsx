@@ -11,7 +11,10 @@ import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
 import AionModal from '@renderer/components/base/AionModal';
 import { WorkspaceFolderSelect } from '@renderer/components/workspace';
 import { getConversationCreateErrorMessage } from '@renderer/pages/conversation/utils/conversationCreateError';
+import { requestConversationSendBoxPrefill } from '@/renderer/hooks/chat/useSendBoxDraft';
 import { useTeamAssistantOptions } from '../hooks/useTeamAssistantOptions';
+import CrossReviewButton from '../crossReview/CrossReviewButton';
+import { pickCrossReviewMembers } from '../crossReview/crossReviewRecipe';
 import type { TeamAssistantOption } from './assistantSelectUtils';
 import { resolveDefaultTeamAgentModel } from './teamCreateModelResolver';
 import TeamAssistantPicker from './memberPicker/TeamAssistantPicker';
@@ -32,6 +35,11 @@ type Props = {
   onCreated: (team: TTeam) => void;
 };
 
+const createDraft = (assistant: TeamAssistantOption): TeamMemberDraft => ({
+  selectionId: `${assistant.id}-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+  assistant,
+});
+
 const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
   const { t, i18n } = useTranslation();
   const { user } = useAuth();
@@ -44,6 +52,8 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
   const [workspace, setWorkspace] = useState('');
   // Read-only unless the user explicitly picks full access for this team.
   const [permissionPolicy, setPermissionPolicy] = useState<TeamPermissionPolicy>('read_only');
+  // Set by the cross-review recipe: the Leader's message box gets the brief once the team exists.
+  const [isCrossReview, setIsCrossReview] = useState(false);
   const [loading, setLoading] = useState(false);
   // 窄屏专用：助手选择器以下拉列表形式，锚在“添加成员”按钮上按需唤出。
   const [assistantDropdownOpen, setAssistantDropdownOpen] = useState(false);
@@ -60,17 +70,26 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
     setLeaderSelectionId(undefined);
     setWorkspace('');
     setPermissionPolicy('read_only');
+    setIsCrossReview(false);
     setAssistantDropdownOpen(false);
     onClose();
   };
 
   const handleSelectAssistant = (assistant: TeamAssistantOption) => {
-    const draft = {
-      selectionId: `${assistant.id}-${Date.now()}-${Math.random().toString(36).slice(2)}`,
-      assistant,
-    };
+    const draft = createDraft(assistant);
     setSelectedMembers((members) => [...members, draft]);
     setLeaderSelectionId((current) => current ?? draft.selectionId);
+  };
+
+  const crossReviewMembers = useMemo(() => pickCrossReviewMembers(allAssistants), [allAssistants]);
+
+  const handleCrossReview = () => {
+    const drafts = crossReviewMembers.map(createDraft);
+    setSelectedMembers(drafts);
+    setLeaderSelectionId(drafts[0]?.selectionId);
+    setPermissionPolicy('read_only');
+    setIsCrossReview(true);
+    if (!name.trim()) setName(t('team.crossReview.name', { defaultValue: 'Cross-review' }));
   };
 
   const handleRemoveDraft = (selectionId: string) => {
@@ -137,6 +156,11 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
         return;
       }
 
+      const leader = team.assistants.find((assistant) => assistant.role === 'leader');
+      if (isCrossReview && leader) {
+        requestConversationSendBoxPrefill(leader.conversation_id, t('team.crossReview.brief'));
+      }
+
       onCreated(team);
       handleClose();
     } catch (error) {
@@ -161,6 +185,10 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
         />
       )}
     </>
+  );
+
+  const crossReviewButton = (
+    <CrossReviewButton disabled={crossReviewMembers.length === 0} onClick={handleCrossReview} />
   );
 
   // 团队名 + 工作空间：桌面端与窄屏端共用同一份字段（文案、testId、交互一致）。
@@ -242,11 +270,14 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
         className='flex min-h-0 flex-col border-e border-border-3 px-20px pb-18px pt-12px'
         data-testid='team-create-assistant-pane'
       >
-        <div className='mb-12px text-15px font-600 leading-22px text-t-secondary'>
-          {t('team.create.allAssistantsWithCount', {
-            count: allAssistants.length,
-            defaultValue: `All assistants (${allAssistants.length})`,
-          })}
+        <div className='mb-12px flex items-center justify-between gap-8px'>
+          <div className='text-15px font-600 leading-22px text-t-secondary'>
+            {t('team.create.allAssistantsWithCount', {
+              count: allAssistants.length,
+              defaultValue: `All assistants (${allAssistants.length})`,
+            })}
+          </div>
+          {crossReviewButton}
         </div>
         {assistantPicker}
       </section>
@@ -292,6 +323,7 @@ const TeamCreateModal: React.FC<Props> = ({ visible, onClose, onCreated }) => {
   );
   const mobileBody = (
     <div data-testid='team-create-layout-mobile' className='flex min-h-0 flex-col gap-16px px-20px py-16px'>
+      <div className='flex shrink-0'>{crossReviewButton}</div>
       {/* 窄屏无固定高度的父级：给成员列表框一个固定 max-height（同桌面思路），成员变多时框内滚动，
           团队字段区始终留在下方可见。 */}
       <section className='flex min-h-0 flex-col' data-testid='team-create-details-pane'>

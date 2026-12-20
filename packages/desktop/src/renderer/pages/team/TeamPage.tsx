@@ -16,6 +16,9 @@ import {
 import ChatLayout from '@/renderer/pages/conversation/components/ChatLayout';
 import ChatSlider from '@renderer/pages/conversation/components/ChatSlider.tsx';
 import { useTeamPendingPermissions } from './hooks/useTeamPendingPermissions';
+import PendingConfirmationBadge from './attention/PendingConfirmationBadge';
+import MemberStatsBar from './memberStats/MemberStatsBar';
+import { useTeamMemberStats, type MemberStats } from './memberStats/useTeamMemberStats';
 import { buildTeamRetryStartHandler } from './components/teamSendRuntime';
 import AcpModelSelector, { type AcpWarmupStatus } from '@/renderer/components/agent/AcpModelSelector';
 import AcpRuntimeRestartButton, { useAcpRuntimeRestart } from '@/renderer/components/agent/AcpRuntimeRestartButton';
@@ -374,6 +377,9 @@ const AssistantChatSlot: React.FC<{
   fallbackAvailability: TeamContextResetAvailability;
   /** 整队 warming 期间为 true —— 此时不下发手动触发器。 */
   warmupDisabled?: boolean;
+  /** Confirmations this member is waiting on. */
+  pendingCount: number;
+  stats?: MemberStats;
 }> = ({
   assistant,
   team_id,
@@ -388,6 +394,8 @@ const AssistantChatSlot: React.FC<{
   warmupStatus,
   fallbackAvailability,
   warmupDisabled,
+  pendingCount,
+  stats,
 }) => {
   const { t } = useTranslation();
   const layout = useLayoutContext();
@@ -435,7 +443,15 @@ const AssistantChatSlot: React.FC<{
   // 抬头不叠身份色底（避免压低彩色名字的可读性）；成员身份仅由抬头里的“彩色名字”承担。
   // 列身体保留极淡身份色底作弱提示，不影响气泡阅读。
   return (
-    <div className='flex flex-col h-full' style={{ background: `color-mix(in srgb, ${color} 4%, var(--bg-base))` }}>
+    <div
+      className='flex flex-col h-full'
+      style={{
+        background: `color-mix(in srgb, ${color} 4%, var(--bg-base))`,
+        // Inset, so a column waiting for the user stands out without moving its neighbours.
+        outline: pendingCount > 0 ? '2px solid var(--warning)' : undefined,
+        outlineOffset: '-2px',
+      }}
+    >
       <div className='flex items-center justify-between gap-8px px-12px h-40px shrink-0 border-b border-solid border-[color:var(--border-base)] relative z-10 bg-1'>
         <TeamAgentIdentity
           assistant_name={assistant.assistant_name}
@@ -448,6 +464,7 @@ const AssistantChatSlot: React.FC<{
           nameStyle={{ color }}
         />
         <div className='flex items-center gap-8px shrink-0'>
+          <PendingConfirmationBadge count={pendingCount} />
           {conversation && <CronJobManager conversation_id={conversation.id} cron_job_id={cronJobId} />}
           {!isMobile && assistant.conversation_id && !isAionrs && isAcpLike && (
             <div className='min-w-0 max-w-140px [&_button]:max-w-full [&_button_span]:truncate'>
@@ -504,6 +521,7 @@ const AssistantChatSlot: React.FC<{
           </div>
         </div>
       </div>
+      <MemberStatsBar stats={stats} />
       <div className='relative flex flex-col flex-1 min-h-0'>
         {conversation ? (
           <TeamChatView
@@ -757,6 +775,8 @@ const TeamPageContent: React.FC<TeamPageContentProps> = ({
   // Track pending permission confirmation counts per assistant (requirements 5, 6, 7, 8)
   const { pendingCounts } = useTeamPendingPermissions(team.id, allConversationIds);
 
+  const memberStats = useTeamMemberStats(allConversationIds);
+
   // Build slot_id → pendingCount map for tab badge display
   const slotPendingCounts = useMemo(() => {
     const map = new Map<string, number>();
@@ -859,6 +879,8 @@ const TeamPageContent: React.FC<TeamPageContentProps> = ({
                         isLeaderSlot ? teamWarmupPhaseAvailability(warmupPhase) : assistant.context_reset.availability
                       }
                       warmupDisabled={isWarmingUp}
+                      pendingCount={slotPendingCounts.get(assistant.slot_id) ?? 0}
+                      stats={memberStats[assistant.conversation_id]}
                     />
                   </div>
                 );
@@ -929,6 +951,8 @@ const TeamPageContent: React.FC<TeamPageContentProps> = ({
                               : assistant.context_reset.availability
                           }
                           warmupDisabled={isWarmingUp}
+                          pendingCount={slotPendingCounts.get(assistant.slot_id) ?? 0}
+                          stats={memberStats[assistant.conversation_id]}
                         />
                       </div>
                     );

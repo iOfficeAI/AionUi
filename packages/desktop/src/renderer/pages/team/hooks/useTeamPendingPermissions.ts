@@ -1,6 +1,5 @@
-import { ipcBridge } from '@/common';
 import { useCallback, useEffect, useState } from 'react';
-import { removeStack } from '@/renderer/utils/common';
+import { watchPendingConfirmations } from '../attention/watchPendingConfirmations';
 
 const STORAGE_KEY_PREFIX = 'team-pending-permissions-';
 
@@ -8,7 +7,7 @@ const STORAGE_KEY_PREFIX = 'team-pending-permissions-';
  * Track pending permission confirmation counts per conversation (agent slot).
  *
  * - Loads initial counts from localStorage for instant render
- * - Syncs with live IPC events for real-time accuracy
+ * - Re-reads the backend whenever a live event can have changed a count
  * - Persists counts back to localStorage after each change
  */
 export function useTeamPendingPermissions(team_id: string, conversation_ids: string[]) {
@@ -42,50 +41,14 @@ export function useTeamPendingPermissions(team_id: string, conversation_ids: str
     }
   }, [storageKey, pendingCounts, conversation_ids]);
 
-  // Initial load from backend + live subscription
+  // Initial load from backend + live updates
   useEffect(() => {
     if (conversation_ids.length === 0) return;
-
-    const idSet = new Set(conversation_ids);
-
-    // Fetch initial counts from backend
-    const fetchInitial = async () => {
-      const results = await Promise.allSettled(
-        conversation_ids.map(async (cid) => {
-          try {
-            const data = await ipcBridge.conversation.confirmation.list.invoke({ conversation_id: cid });
-            return { cid, count: data.length };
-          } catch {
-            return { cid, count: 0 };
-          }
-        })
-      );
-      const counts: Record<string, number> = {};
-      for (const r of results) {
-        if (r.status === 'fulfilled') {
-          counts[r.value.cid] = r.value.count;
-        }
-      }
-      setPendingCounts((prev) => ({ ...prev, ...counts }));
-    };
-
-    void fetchInitial();
-
-    // Subscribe to real-time events. Only `confirmation.remove` is emitted by
-    // the backend; a new confirmation arrives on `message.stream`, not a
-    // dedicated add event. The live +1 path was removed with the dead
-    // `confirmation.add` emitter; counts are seeded from `confirmation.list`.
-    const unsub = removeStack(
-      ipcBridge.conversation.confirmation.remove.on((data) => {
-        if (!idSet.has(data.conversation_id)) return;
-        setPendingCounts((prev) => ({
-          ...prev,
-          [data.conversation_id]: Math.max(0, (prev[data.conversation_id] ?? 0) - 1),
-        }));
-      })
-    );
-
-    return unsub;
+    const watcher = watchPendingConfirmations(conversation_ids, (conversation_id, count) => {
+      setPendingCounts((prev) => (prev[conversation_id] === count ? prev : { ...prev, [conversation_id]: count }));
+    });
+    for (const conversation_id of conversation_ids) watcher.refresh(conversation_id);
+    return watcher.stop;
   }, [conversation_ids.join(',')]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** Total pending confirmations across all agents in this team */
