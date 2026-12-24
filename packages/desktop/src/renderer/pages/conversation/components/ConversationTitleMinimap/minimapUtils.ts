@@ -7,6 +7,7 @@
 // Pure utility functions for the conversation minimap panel.
 
 import type { IMessageText, TMessage } from '@/common/chat/chatLib';
+import { findIgnoreCase } from '@/renderer/utils/chat/findIgnoreCase';
 import React from 'react';
 import {
   defaultVisualStyle,
@@ -98,9 +99,8 @@ export const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]
 
 export const buildSearchSnippet = (text: string, keyword: string, maxLen = MAX_LINE_LEN) => {
   if (!keyword) return truncate(text, maxLen);
-  const lowerText = text.toLowerCase();
   const lowerKeyword = keyword.toLowerCase();
-  const matchIndex = lowerText.indexOf(lowerKeyword);
+  const matchIndex = findIgnoreCase(text, lowerKeyword);
   if (matchIndex === -1) return truncate(text, maxLen);
 
   const keywordLen = lowerKeyword.length;

@@ -10,6 +10,7 @@ import AionModal from '@/renderer/components/base/AionModal';
 import { AionSearchInput } from '@/renderer/components/base';
 import { formatDateTime } from '@/renderer/services/i18n/format';
 import { usePresetAssistantInfo } from '@/renderer/hooks/agent/usePresetAssistantInfo';
+import { findIgnoreCase } from '@/renderer/utils/chat/findIgnoreCase';
 import { useAgentLogos } from '@/renderer/utils/model/agentLogo';
 import ThemedLogo from '@/renderer/components/agent/ThemedLogo';
 import { resolveConversationLeadingMark } from '@/renderer/pages/conversation/utils/conversationAssistantIdentity';
@@ -40,9 +41,8 @@ const buildSnippet = (text: string, keyword: string, maxLength = SNIPPET_MAX_LEN
     return normalized.length > maxLength ? `${normalized.slice(0, maxLength).trimEnd()}...` : normalized;
   }
 
-  const lowerText = normalized.toLowerCase();
   const lowerKeyword = keyword.trim().toLowerCase();
-  const matchIndex = lowerText.indexOf(lowerKeyword);
+  const matchIndex = findIgnoreCase(normalized, lowerKeyword);
   if (matchIndex === -1) {
     return normalized.length > maxLength ? `${normalized.slice(0, maxLength).trimEnd()}...` : normalized;
   }
