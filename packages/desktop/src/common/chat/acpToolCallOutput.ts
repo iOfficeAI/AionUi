@@ -66,6 +66,17 @@ export const sanitizeAcpToolCallContent = (content: ToolCallUpdate): ToolCallUpd
   update: sanitizeAcpToolUpdate(content.update),
 });
 
+/**
+ * True when a tool call carries an MCP App binding (`update.ui`).
+ *
+ * App-bearing calls must render as their own card (`MessageAcpToolCall`) so
+ * the "open app" action is reachable: grouping them into the compact View
+ * Steps list would drop the binding, because `normalizeAcpToolCall` only
+ * keeps display fields.
+ */
+export const hasAcpMcpAppBinding = (update: ToolCallUpdate['update'] | undefined): boolean =>
+  Boolean(update?.ui && typeof update.ui.tool_name === 'string' && update.ui.tool_name.trim().length > 0);
+
 export const getAcpImagePath = (update: ToolCallUpdate['update']): string | undefined => {
   const rawOutput = update.rawOutput || update.raw_output;
   const imagePath = rawOutput?.image?.path;

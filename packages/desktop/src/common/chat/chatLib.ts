@@ -341,17 +341,40 @@ export interface AcpTerminalOutputContent {
 
 export type IMessageAcpTerminalOutput = IMessage<'acp_terminal_output', AcpTerminalOutputContent>;
 
+const isPlainRecord = (value: unknown): value is Record<string, unknown> =>
+  Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+
+/**
+ * Merge two plain-object trees, later values winning. Keys only present in the
+ * earlier tree survive, which is what keeps live tool-call updates sticky.
+ */
+const mergePlainRecords = (existing: unknown, incoming: unknown): unknown => {
+  if (!isPlainRecord(existing) || !isPlainRecord(incoming)) return incoming;
+  const merged: Record<string, unknown> = { ...existing };
+  for (const [key, value] of Object.entries(incoming)) {
+    merged[key] =
+      isPlainRecord(value) && isPlainRecord(existing[key]) ? mergePlainRecords(existing[key], value) : value;
+  }
+  return merged;
+};
+
 export const mergeAcpToolCallContent = (
   existing: IMessageAcpToolCall['content'],
   incoming: IMessageAcpToolCall['content']
-): IMessageAcpToolCall['content'] => ({
-  ...existing,
-  ...incoming,
-  update: sanitizeAcpToolUpdate({
-    ...existing.update,
-    ...incoming.update,
-  }),
-});
+): IMessageAcpToolCall['content'] => {
+  const update = { ...existing.update, ...incoming.update };
+  // MCP App bindings are sticky: the adapter re-sends `ui` on the final
+  // (completed) update without `_meta.claudeCode.toolResponse`, and a shallow
+  // replace would drop the tool result the view renders from.
+  if (isPlainRecord(existing.update?.ui) && isPlainRecord(incoming.update?.ui)) {
+    update.ui = mergePlainRecords(existing.update.ui, incoming.update.ui) as typeof update.ui;
+  }
+  return {
+    ...existing,
+    ...incoming,
+    update: sanitizeAcpToolUpdate(update),
+  };
+};
 
 export const isTextContentReplacement = (content: IMessageText['content'] | undefined): boolean =>
   content?.replace === true;

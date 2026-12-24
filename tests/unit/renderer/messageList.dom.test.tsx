@@ -179,6 +179,7 @@ type AcpToolCallOptions = {
   status?: IMessageAcpToolCall['content']['update']['status'];
   content?: IMessageAcpToolCall['content']['update']['content'];
   truncated?: boolean;
+  ui?: IMessageAcpToolCall['content']['update']['ui'];
 };
 
 function createAcpToolCall({
@@ -186,6 +187,7 @@ function createAcpToolCall({
   status = 'completed',
   content,
   truncated = false,
+  ui,
 }: AcpToolCallOptions = {}): IMessageAcpToolCall {
   return {
     id,
@@ -211,6 +213,7 @@ function createAcpToolCall({
         title: 'Edit file',
         kind: 'edit',
         content,
+        ...(ui ? { ui } : {}),
       },
     },
     created_at: 2,
@@ -477,6 +480,21 @@ describe('MessageList', () => {
 
     expect(screen.getByTestId('tool-summary')).toHaveTextContent('acp-read-1');
     expect(screen.queryByTestId('acp-tool-call')).not.toBeInTheDocument();
+  });
+
+  it('renders an ACP call that binds an MCP App as a card instead of View Steps', () => {
+    const message = createAcpToolCall({
+      id: 'acp-app-1',
+      ui: { server_name: 'content-patterns', tool_name: 'show_dashboard' },
+    });
+
+    render(<MessageList />, {
+      wrapper: ({ children }) => <Wrapper messages={[message]}>{children}</Wrapper>,
+    });
+
+    // Grouping would drop `update.ui`, hiding the "open app" action.
+    expect(screen.getByTestId('acp-tool-call')).toHaveAttribute('data-message-id', 'acp-app-1');
+    expect(screen.queryByTestId('tool-summary')).not.toBeInTheDocument();
   });
 
   it('keeps malformed ACP diffs in View Steps instead of showing misleading stats', () => {

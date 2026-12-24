@@ -7,14 +7,17 @@
 import type { IMessageAcpToolCall } from '@/common/chat/chatLib';
 import { getAcpImageFileName, getAcpImagePath } from '@/common/chat/acpToolCallOutput';
 import FileChangesPanel from '@/renderer/components/base/FileChangesPanel';
+import McpAppView from '@/renderer/components/mcp/McpAppView';
+import { resolveAcpMcpAppRef } from '@/renderer/components/mcp/mcpAppBridge';
 import LocalImageView from '@/renderer/components/media/LocalImageView';
+import { useConversationContextSafe } from '@/renderer/hooks/context/ConversationContext';
 import { useDiffPreviewHandlers } from '@/renderer/hooks/file/useDiffPreviewHandlers';
 import { parseDiff } from '@/renderer/utils/file/diffUtils';
 import { downloadFileFromPath } from '@/renderer/utils/file/download';
 import { Button, Card, Message, Tag, Tooltip } from '@arco-design/web-react';
 import { Download } from '@icon-park/react';
 import { createTwoFilesPatch } from 'diff';
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import MarkdownView from '@renderer/components/Markdown';
 
@@ -102,6 +105,15 @@ const getKindDisplayName = (toolKind: string) => {
 const MessageAcpToolCall: React.FC<{ message: IMessageAcpToolCall }> = ({ message }) => {
   const { t } = useTranslation();
   const { content } = message;
+  const [appOpen, setAppOpen] = useState(false);
+  const conversationContext = useConversationContextSafe();
+  const appRef = useMemo(() => resolveAcpMcpAppRef(content?.update?.ui), [content?.update?.ui]);
+  const appStatus = content?.update?.status;
+  // Match graphics hosts (Doubao/WorkBuddy): a completed tool call that binds
+  // an MCP App renders its view immediately instead of waiting for a click.
+  useEffect(() => {
+    if (appRef && appStatus === 'completed') setAppOpen(true);
+  }, [appRef, appStatus]);
   if (!content?.update) {
     return null;
   }
@@ -111,6 +123,11 @@ const MessageAcpToolCall: React.FC<{ message: IMessageAcpToolCall }> = ({ messag
     Array.isArray(diffContent) &&
     diffContent.length > 0 &&
     diffContent.every((contentItem) => contentItem.type === 'diff');
+  // An MCP App renders the tool result itself; printing the raw JSON payload
+  // above the view is noise (graphics hosts hide it too). Diffs stay visible.
+  const visibleContent = Array.isArray(diffContent)
+    ? diffContent.filter((item) => !appRef || item.type !== 'content')
+    : [];
   const imagePath = getAcpImagePath(update);
   const imageAlt = imagePath?.split(/[/\\]/).pop() || t('acp.image.generated_alt');
   const [messageApi, messageContext] = Message.useMessage();
@@ -175,11 +192,32 @@ const MessageAcpToolCall: React.FC<{ message: IMessageAcpToolCall }> = ({ messag
               </Tooltip>
             </div>
           )}
-          {diffContent && diffContent.length > 0 && (
+          {visibleContent.length > 0 && (
             <div>
-              {diffContent.map((item, index) => (
+              {visibleContent.map((item, index) => (
                 <ContentView key={index} content={item} />
               ))}
+            </div>
+          )}
+          {appRef && (
+            <div className='mt-3'>
+              <Button
+                type='secondary'
+                size='small'
+                aria-expanded={appOpen}
+                data-testid='mcp-app-toggle'
+                onClick={() => setAppOpen((open) => !open)}
+              >
+                {appOpen ? t('acp.mcpApp.hide') : t('acp.mcpApp.open')}
+              </Button>
+              {appOpen && (
+                <McpAppView
+                  app={appRef}
+                  rawOutput={update.rawOutput ?? update.raw_output}
+                  conversationId={conversationContext?.conversation_id}
+                  onClose={() => setAppOpen(false)}
+                />
+              )}
             </div>
           )}
           <div className='text-xs text-t-secondary mt-2'>Tool Call ID: {tool_call_id}</div>
