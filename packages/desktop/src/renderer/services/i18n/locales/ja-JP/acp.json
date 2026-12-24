@@ -28,5 +28,19 @@
   "config": {
     "reasoning_effort": "推論の深さ",
     "default": "デフォルト"
+  },
+  "mcpApp": {
+    "open": "アプリを開く",
+    "hide": "アプリを閉じる",
+    "close": "アプリを閉じる",
+    "loading": "アプリを読み込み中...",
+    "error": "アプリの読み込みに失敗しました: {{error}}",
+    "not_found": "このアプリは利用できません。MCP サーバーが接続されているか確認してください。",
+    "retry": "再試行",
+    "confirmToolCall": "ツールの呼び出しを許可しますか？",
+    "confirmToolCallDesc": "このアプリは「{{tool}}」を実行しようとしています。データが変更される可能性があります。許可しますか？",
+    "confirm": "許可",
+    "deny": "拒否",
+    "toolCallDenied": "ユーザーがツール呼び出しを拒否しました。"
   }
 }

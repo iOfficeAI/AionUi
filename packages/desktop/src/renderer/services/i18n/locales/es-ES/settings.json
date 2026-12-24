@@ -1414,5 +1414,8 @@
   "crossSessionMessageDesc": "Permite que los agentes envíen mensajes a tus otras conversaciones. Al desactivarlo también se desactiva la mención @@ en el cuadro de texto.",
   "crossSessionMessageDisabledBanner": "Los mensajes entre conversaciones están desactivados, la mención @@ no está disponible.",
   "crossSessionMessageResume": "Volver a activar",
-  "crossSessionMessageUpdateFailed": "No se pudo actualizar el ajuste de mensajes entre conversaciones"
+  "crossSessionMessageUpdateFailed": "No se pudo actualizar el ajuste de mensajes entre conversaciones",
+  "mcpAppsEnabled": "Aplicaciones MCP",
+  "mcpAppsEnabledDesc": "Muestra las vistas interactivas que devuelven los servidores MCP. Si lo desactivas, se ocultan todos los accesos a aplicaciones; las herramientas MCP siguen disponibles.",
+  "mcpAppsUpdateFailed": "No se pudo actualizar la configuración de aplicaciones MCP"
 }

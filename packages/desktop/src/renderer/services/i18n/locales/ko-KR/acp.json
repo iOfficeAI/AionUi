@@ -28,5 +28,19 @@
   "config": {
     "reasoning_effort": "추론 깊이",
     "default": "기본값"
+  },
+  "mcpApp": {
+    "open": "앱 열기",
+    "hide": "앱 숨기기",
+    "close": "앱 닫기",
+    "loading": "앱 불러오는 중...",
+    "error": "앱을 불러오지 못했습니다: {{error}}",
+    "not_found": "이 앱을 사용할 수 없습니다. MCP 서버 연결을 확인하세요.",
+    "retry": "다시 시도",
+    "confirmToolCall": "도구 호출을 허용하시겠습니까?",
+    "confirmToolCallDesc": "이 앱이 \"{{tool}}\"을(를) 실행하려고 하며 데이터가 수정될 수 있습니다. 허용하시겠습니까?",
+    "confirm": "허용",
+    "deny": "거부",
+    "toolCallDenied": "사용자가 도구 호출을 거부했습니다."
   }
 }

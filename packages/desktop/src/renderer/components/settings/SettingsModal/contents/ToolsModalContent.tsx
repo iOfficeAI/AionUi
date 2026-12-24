@@ -6,7 +6,7 @@
 
 import type { ImageGenerationModelSetting } from '@/common/config/clientSettings';
 import { removeImageGenerationEnvKeys, resolveImageGenerationMcpEnv } from '@/common/config/imageGenerationMcpEnv';
-import { mcpService } from '@/common/adapter/ipcBridge';
+import { mcpService, systemSettings } from '@/common/adapter/ipcBridge';
 import { type IMcpServer, BUILTIN_IMAGE_GEN_ID, BUILTIN_IMAGE_GEN_NAME } from '@/common/config/storage';
 import { isImageGenSupported } from '@/common/utils/imageModelAllowlist';
 import { Divider, Form, Tooltip, Message, Modal, Switch } from '@arco-design/web-react';
@@ -483,6 +483,42 @@ const ToolsModalContent: React.FC = () => {
   const navigateToSettingsTab = useSettingsTabNavigate();
   const isImageGenerationModelUnavailable = !imageGenerationModelList.length || !imageGenerationModel?.use_model;
 
+  // MCP Apps host master switch (settings column, migration 045). Defaults on;
+  // a failed read keeps the default because the backend enforces the real gate.
+  const [mcpAppsEnabled, setMcpAppsEnabled] = useState(true);
+  const [isUpdatingMcpApps, setIsUpdatingMcpApps] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    void systemSettings.getMcpAppsEnabled
+      .invoke()
+      .then((settings) => {
+        if (!cancelled) setMcpAppsEnabled(settings.mcp_apps_enabled);
+      })
+      .catch(() => {
+        // Leave the default (on) in place.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  const handleMcpAppsToggle = useCallback(
+    async (checked: boolean) => {
+      setIsUpdatingMcpApps(true);
+      const previous = mcpAppsEnabled;
+      setMcpAppsEnabled(checked);
+      try {
+        await systemSettings.setMcpAppsEnabled.invoke({ enabled: checked });
+      } catch (error) {
+        setMcpAppsEnabled(previous);
+        console.error('Failed to toggle MCP Apps host:', error);
+        mcpMessage.error(t('settings.mcpAppsUpdateFailed'));
+      } finally {
+        setIsUpdatingMcpApps(false);
+      }
+    },
+    [mcpAppsEnabled, mcpMessage, t]
+  );
+
   return (
     <div className='flex flex-col h-full w-full'>
       {mcpMessageContext}
@@ -490,6 +526,16 @@ const ToolsModalContent: React.FC = () => {
       {/* Content Area */}
       <AionScrollArea className='flex-1 min-h-0 pb-16px' disableOverflow={isPageMode}>
         <div className='space-y-16px'>
+          {/* MCP Apps 宿主开关 */}
+          <div className='px-[12px] md:px-[32px] py-[24px] bg-2 rd-12px md:rd-16px border border-border-2'>
+            <div className='flex items-center justify-between'>
+              <div className='flex flex-col gap-4px pe-16px'>
+                <span className='text-14px text-t-primary'>{t('settings.mcpAppsEnabled')}</span>
+                <span className='text-12px text-t-secondary'>{t('settings.mcpAppsEnabledDesc')}</span>
+              </div>
+              <Switch checked={mcpAppsEnabled} loading={isUpdatingMcpApps} onChange={handleMcpAppsToggle} />
+            </div>
+          </div>
           {/* MCP 工具配置 */}
           <div className='px-[12px] md:px-[32px] py-[24px] bg-2 rd-12px md:rd-16px flex flex-col min-h-0 border border-border-2'>
             <div className='flex-1 min-h-0'>

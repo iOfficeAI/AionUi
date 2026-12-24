@@ -139,6 +139,25 @@ export interface AcpRawOutput {
   [key: string]: unknown;
 }
 
+/**
+ * MCP App binding attached to a tool call (AionCore `McpAppRef`).
+ *
+ * Live WS frames use camelCase (`resourceUri`); persisted content is
+ * snake_cased by the relay (`resource_uri`), so both spellings are accepted.
+ */
+export interface AcpMcpAppRef {
+  /** MCP server name parsed from `mcp__<server>__<tool>`. */
+  server_name?: string;
+  /** Defensive camelCase variant (direct payloads). */
+  serverName?: string;
+  tool_name: string;
+  /** `ui://` resource; absent when the adapter dropped the tool `_meta`. */
+  resourceUri?: string;
+  resource_uri?: string;
+  title?: string;
+  meta?: Record<string, unknown>;
+}
+
 /** Tool call session update */
 export interface ToolCallUpdate extends BaseSessionUpdate {
   update: {
@@ -152,6 +171,8 @@ export interface ToolCallUpdate extends BaseSessionUpdate {
     raw_output?: AcpRawOutput;
     content?: ToolCallContentItem[];
     locations?: ToolCallLocationItem[];
+    /** Set when the tool renders an MCP App view. */
+    ui?: AcpMcpAppRef | null;
   };
 }
 

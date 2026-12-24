@@ -1414,5 +1414,8 @@
   "crossSessionMessageDesc": "Aracıların diğer sohbetlerinize mesaj göndermesine izin verir. Kapatmak giriş alanındaki @@ sohbet etiketini de devre dışı bırakır.",
   "crossSessionMessageDisabledBanner": "Sohbetler arası mesajlar kapalı, @@ sohbet etiketi kullanılamıyor.",
   "crossSessionMessageResume": "Yeniden aç",
-  "crossSessionMessageUpdateFailed": "Sohbetler arası mesaj ayarı güncellenemedi"
+  "crossSessionMessageUpdateFailed": "Sohbetler arası mesaj ayarı güncellenemedi",
+  "mcpAppsEnabled": "MCP Uygulamaları",
+  "mcpAppsEnabledDesc": "MCP sunucularının döndürdüğü etkileşimli uygulama görünümlerini işler. Kapatıldığında tüm uygulama giriş noktaları gizlenir; MCP araçları kullanılabilir kalır.",
+  "mcpAppsUpdateFailed": "MCP uygulamaları ayarı güncellenemedi"
 }

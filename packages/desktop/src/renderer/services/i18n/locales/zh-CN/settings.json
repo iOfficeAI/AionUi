@@ -1415,5 +1415,8 @@
   "crossSessionMessageDesc": "允许 Agent 向你的其他会话发送消息。关闭后，输入框的 @@ 会话提及与投递能力同时停用。",
   "crossSessionMessageDisabledBanner": "跨会话消息已关闭，输入框的 @@ 会话提及不可用。",
   "crossSessionMessageResume": "重新开启",
-  "crossSessionMessageUpdateFailed": "跨会话消息设置更新失败"
+  "crossSessionMessageUpdateFailed": "跨会话消息设置更新失败",
+  "mcpAppsEnabled": "MCP 应用",
+  "mcpAppsEnabledDesc": "渲染 MCP 服务器返回的交互式应用视图。关闭后隐藏所有应用入口，MCP 工具本身仍可正常使用。",
+  "mcpAppsUpdateFailed": "更新 MCP 应用设置失败"
 }
