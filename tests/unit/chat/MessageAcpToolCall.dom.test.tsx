@@ -5,7 +5,7 @@
  */
 
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { IMessageAcpToolCall } from '@/common/chat/chatLib';
 import type { FileChangesPanelProps } from '@/renderer/components/base/FileChangesPanel';
@@ -68,6 +68,17 @@ vi.mock('@/renderer/hooks/file/useDiffPreviewHandlers', () => ({
     handleFileClick: vi.fn(),
     handleDiffClick: vi.fn(),
   }),
+}));
+
+vi.mock('@/renderer/hooks/context/ConversationContext', () => ({
+  useConversationContextSafe: () => ({ conversation_id: 'conv-1' }),
+}));
+
+vi.mock('@/renderer/components/mcp/McpAppView', () => ({
+  __esModule: true,
+  default: ({ app, conversationId }: { app: { toolName: string }; conversationId?: string }) => (
+    <div data-testid='mcp-app-view' data-tool={app.toolName} data-conversation={conversationId ?? ''} />
+  ),
 }));
 
 const createMessage = (update: IMessageAcpToolCall['content']['update']): IMessageAcpToolCall => ({
@@ -395,5 +406,105 @@ describe('MessageAcpToolCall image output', () => {
     );
 
     expect(screen.getByTestId('file-changes-panel')).toBeInTheDocument();
+  });
+});
+
+describe('MessageAcpToolCall MCP App entry', () => {
+  it('hides the app entry when the tool call has no ui ref', () => {
+    render(<MessageAcpToolCall message={createMessage({ ...baseUpdate })} />);
+
+    expect(screen.queryByTestId('mcp-app-toggle')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('mcp-app-view')).not.toBeInTheDocument();
+  });
+
+  it('auto-opens the app view once the tool call completes', async () => {
+    render(
+      <MessageAcpToolCall
+        message={createMessage({
+          ...baseUpdate,
+          ui: {
+            server_name: 'demo',
+            tool_name: 'render_demo',
+            resourceUri: 'ui://demo/app.html',
+          },
+        })}
+      />
+    );
+
+    const view = await screen.findByTestId('mcp-app-view');
+    expect(view).toHaveAttribute('data-tool', 'render_demo');
+    expect(view).toHaveAttribute('data-conversation', 'conv-1');
+
+    await act(async () => {
+      screen.getByTestId('mcp-app-toggle').click();
+    });
+    expect(screen.queryByTestId('mcp-app-view')).not.toBeInTheDocument();
+
+    await act(async () => {
+      screen.getByTestId('mcp-app-toggle').click();
+    });
+    expect(screen.getByTestId('mcp-app-view')).toBeInTheDocument();
+  });
+
+  it('does not auto-open while the tool call is still running', () => {
+    render(
+      <MessageAcpToolCall
+        message={createMessage({
+          ...baseUpdate,
+          status: 'in_progress',
+          ui: {
+            server_name: 'demo',
+            tool_name: 'render_demo',
+            resourceUri: 'ui://demo/app.html',
+          },
+        })}
+      />
+    );
+
+    expect(screen.queryByTestId('mcp-app-view')).not.toBeInTheDocument();
+    expect(screen.getByTestId('mcp-app-toggle')).toBeInTheDocument();
+  });
+
+  it('hides the raw tool result text once an app view renders it', () => {
+    render(
+      <MessageAcpToolCall
+        message={createMessage({
+          ...baseUpdate,
+          ui: {
+            server_name: 'demo',
+            tool_name: 'render_demo',
+          },
+          content: [
+            {
+              type: 'content',
+              content: {
+                type: 'text',
+                text: '{"view":"dashboard"}',
+              },
+            },
+          ],
+        })}
+      />
+    );
+
+    expect(screen.queryByText('{"view":"dashboard"}')).not.toBeInTheDocument();
+    expect(screen.getByTestId('mcp-app-view')).toBeInTheDocument();
+  });
+
+  it('normalizes persisted snake_case ui refs', () => {
+    render(
+      <MessageAcpToolCall
+        message={createMessage({
+          ...baseUpdate,
+          ui: {
+            server_name: 'demo',
+            tool_name: 'render_demo',
+            resource_uri: 'ui://demo/app.html',
+          },
+        })}
+      />
+    );
+
+    expect(screen.getByTestId('mcp-app-toggle')).toBeInTheDocument();
   });
 });

@@ -28,5 +28,19 @@
     "download_success": "Download concluído",
     "download_error": "Falha ao baixar",
     "generated_alt": "Imagem gerada"
+  },
+  "mcpApp": {
+    "open": "Abrir aplicativo",
+    "hide": "Ocultar aplicativo",
+    "close": "Fechar aplicativo",
+    "loading": "Carregando aplicativo...",
+    "error": "Falha ao carregar o aplicativo: {{error}}",
+    "not_found": "Este aplicativo não está disponível. Verifique se o servidor MCP está conectado.",
+    "retry": "Tentar novamente",
+    "confirmToolCall": "Permitir chamada de ferramenta?",
+    "confirmToolCallDesc": "O aplicativo deseja executar \"{{tool}}\", o que pode modificar dados. Permitir?",
+    "confirm": "Permitir",
+    "deny": "Negar",
+    "toolCallDenied": "A chamada de ferramenta foi negada pelo usuário."
   }
 }

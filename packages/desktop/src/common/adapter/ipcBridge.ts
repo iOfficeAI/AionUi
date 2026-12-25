@@ -97,6 +97,15 @@ import type {
 import type { AgentMetadata } from '@/renderer/utils/model/agentTypes';
 import type { Theme } from '@/common/theme/types';
 import type { AttachFolderRequest, ProjectDetailDto, ProjectEntryDto } from '@/common/types/project';
+import type {
+  McpAppDescriptor,
+  McpAppResourceResponse,
+  McpAppServerEvent,
+  McpAppsRpcEnvelope,
+  McpAppsRpcResponse,
+  OpenMcpAppViewRequest,
+  OpenMcpAppViewResponse,
+} from '@/common/types/mcp/mcpApps';
 import type { ChatFileRef, ContentEncoding } from '@/common/types/chatFile';
 import type { ProtocolDetectionRequest, ProtocolDetectionResponse } from '../utils/protocolDetector';
 import {
@@ -1269,6 +1278,24 @@ export const mcpService = {
   getAuthenticatedServers: httpGet<string[], void>('/api/mcp/oauth/authenticated'),
 };
 
+// ---------------------------------------------------------------------------
+// MCP Apps Service — routed to /api/mcp/apps/*
+// ---------------------------------------------------------------------------
+
+export const mcpAppsService = {
+  catalog: httpGet<McpAppDescriptor[], { server_id?: string } | undefined>((p) =>
+    p?.server_id ? `/api/mcp/apps/catalog?server_id=${encodeURIComponent(p.server_id)}` : '/api/mcp/apps/catalog'
+  ),
+  openView: httpPost<OpenMcpAppViewResponse, OpenMcpAppViewRequest>('/api/mcp/apps/view'),
+  readResource: httpGet<McpAppResourceResponse, { server_id: string; uri: string }>(
+    (p) => `/api/mcp/apps/resource?server_id=${encodeURIComponent(p.server_id)}&uri=${encodeURIComponent(p.uri)}`
+  ),
+  rpc: httpPost<McpAppsRpcResponse, McpAppsRpcEnvelope>('/api/mcp/apps/rpc'),
+  closeView: httpDelete<void, { view_id: string }>((p) => `/api/mcp/apps/view/${encodeURIComponent(p.view_id)}`),
+  /** Server notifications (`tools/list_changed`, `resources/updated`, …). */
+  serverEvent: wsEmitter<McpAppServerEvent>('mcp.app'),
+};
+
 export const openclawConversation = {
   sendMessage: conversation.sendMessage,
   responseStream: conversation.responseStream,
@@ -1525,6 +1552,12 @@ export const systemSettings = {
   getCrossSessionMessageEnabled: httpGet<{ cross_session_message_enabled: boolean }, void>('/api/settings'),
   setCrossSessionMessageEnabled: httpPatch<void, { enabled: boolean }>('/api/settings', (p) => ({
     cross_session_message_enabled: p.enabled,
+  })),
+  // MCP Apps host master switch (migration 045). Same typed-column channel as
+  // the cross-session switch above.
+  getMcpAppsEnabled: httpGet<{ mcp_apps_enabled: boolean }, void>('/api/settings'),
+  setMcpAppsEnabled: httpPatch<void, { enabled: boolean }>('/api/settings', (p) => ({
+    mcp_apps_enabled: p.enabled,
   })),
   languageChanged: wsEmitter<{ language: string }>('system-settings:language-changed'),
   getSaveUploadToWorkspace: httpGetClientSetting<boolean>('saveUploadToWorkspace'),

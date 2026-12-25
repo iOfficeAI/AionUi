@@ -1416,5 +1416,8 @@
   "crossSessionMessageDesc": "에이전트가 다른 대화로 메시지를 보낼 수 있게 합니다. 끄면 입력창의 @@ 대화 멘션도 비활성화됩니다.",
   "crossSessionMessageDisabledBanner": "대화 간 메시지가 꺼져 있어 입력창의 @@ 대화 멘션을 사용할 수 없습니다.",
   "crossSessionMessageResume": "다시 켜기",
-  "crossSessionMessageUpdateFailed": "대화 간 메시지 설정 업데이트에 실패했습니다"
+  "crossSessionMessageUpdateFailed": "대화 간 메시지 설정 업데이트에 실패했습니다",
+  "mcpAppsEnabled": "MCP 앱",
+  "mcpAppsEnabledDesc": "MCP 서버가 반환하는 대화형 앱 뷰를 렌더링합니다. 끄면 모든 앱 진입점이 숨겨지지만 MCP 도구 자체는 계속 사용할 수 있습니다.",
+  "mcpAppsUpdateFailed": "MCP 앱 설정을 업데이트하지 못했습니다"
 }

@@ -4,7 +4,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { getAcpImageFileName, getAcpImagePath, sanitizeAcpToolCallContent } from '@/common/chat/acpToolCallOutput';
+import {
+  getAcpImageFileName,
+  getAcpImagePath,
+  hasAcpMcpAppBinding,
+  sanitizeAcpToolCallContent,
+} from '@/common/chat/acpToolCallOutput';
 import { composeMessage, mergeAcpToolCallContent } from '@/common/chat/chatLib';
 import type { IMessageAcpToolCall, TMessage } from '@/common/chat/chatLib';
 import { describe, expect, it, vi } from 'vitest';
@@ -262,5 +267,61 @@ describe('ACP tool call image output', () => {
 
   it('falls back to a generated image file name when the path has no file name', () => {
     expect(getAcpImageFileName('/')).toBe('generated-image.png');
+  });
+});
+
+describe('ACP tool call MCP App binding', () => {
+  const createUpdate = (ui?: unknown) =>
+    ({
+      sessionUpdate: 'tool_call_update',
+      tool_call_id: 'call-1',
+      status: 'completed',
+      title: 'content-patterns: show_dashboard',
+      kind: 'execute',
+      ui,
+    }) as unknown as IMessageAcpToolCall['content']['update'];
+
+  it('keeps the tool result when a later binding update re-sends it without one', () => {
+    const binding = { server_name: 'content-patterns', tool_name: 'show_dashboard' };
+    const existing = {
+      sessionId: 'sess-1',
+      update: createUpdate({
+        ...binding,
+        meta: {
+          claude_code: {
+            tool_name: 'mcp__content-patterns__show_dashboard',
+            tool_response: '{"view":"dashboard"}',
+          },
+        },
+      }),
+    };
+    const incoming = {
+      sessionId: 'sess-1',
+      update: createUpdate({
+        ...binding,
+        meta: { claude_code: { tool_name: 'mcp__content-patterns__show_dashboard' } },
+      }),
+    };
+
+    const merged = mergeAcpToolCallContent(existing, incoming);
+
+    expect(merged.update.status).toBe('completed');
+    expect(merged.update.ui?.meta).toMatchObject({
+      claude_code: { tool_response: '{"view":"dashboard"}' },
+    });
+  });
+
+  it('detects a binding that carries a tool name', () => {
+    expect(hasAcpMcpAppBinding(createUpdate({ server_name: 'content-patterns', tool_name: 'show_dashboard' }))).toBe(
+      true
+    );
+  });
+
+  it('rejects missing, null, or nameless bindings', () => {
+    expect(hasAcpMcpAppBinding(undefined)).toBe(false);
+    expect(hasAcpMcpAppBinding(createUpdate(undefined))).toBe(false);
+    expect(hasAcpMcpAppBinding(createUpdate(null))).toBe(false);
+    expect(hasAcpMcpAppBinding(createUpdate({ tool_name: '   ' }))).toBe(false);
+    expect(hasAcpMcpAppBinding(createUpdate({ tool_name: 42 }))).toBe(false);
   });
 });

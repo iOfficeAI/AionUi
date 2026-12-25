@@ -28,5 +28,19 @@
   "config": {
     "reasoning_effort": "Esfuerzo de razonamiento",
     "default": "Predeterminado"
+  },
+  "mcpApp": {
+    "open": "Abrir aplicación",
+    "hide": "Ocultar aplicación",
+    "close": "Cerrar aplicación",
+    "loading": "Cargando aplicación...",
+    "error": "Error al cargar la aplicación: {{error}}",
+    "not_found": "Esta aplicación no está disponible. Comprueba que su servidor MCP esté conectado.",
+    "retry": "Reintentar",
+    "confirmToolCall": "¿Permitir la llamada a la herramienta?",
+    "confirmToolCallDesc": "La aplicación quiere ejecutar «{{tool}}», lo que puede modificar datos. ¿Permitirlo?",
+    "confirm": "Permitir",
+    "deny": "Denegar",
+    "toolCallDenied": "El usuario ha denegado la llamada a la herramienta."
   }
 }

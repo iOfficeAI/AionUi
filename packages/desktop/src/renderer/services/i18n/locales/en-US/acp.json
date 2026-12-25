@@ -28,5 +28,19 @@
   "config": {
     "reasoning_effort": "Reasoning Effort",
     "default": "Default"
+  },
+  "mcpApp": {
+    "open": "Open App",
+    "hide": "Hide App",
+    "close": "Close App",
+    "loading": "Loading app...",
+    "error": "Failed to load app: {{error}}",
+    "not_found": "This app is not available. Check that its MCP server is connected.",
+    "retry": "Retry",
+    "confirmToolCall": "Allow tool call?",
+    "confirmToolCallDesc": "The app wants to run \"{{tool}}\", which may modify data. Allow it?",
+    "confirm": "Allow",
+    "deny": "Deny",
+    "toolCallDenied": "Tool call denied by the user."
   }
 }

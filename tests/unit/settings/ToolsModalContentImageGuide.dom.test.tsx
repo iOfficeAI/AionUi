@@ -13,6 +13,8 @@ const hooks = vi.hoisted(() => ({
   modelListWithImage: [] as unknown[],
   mcpServers: [] as unknown[],
   getClientBusinessSetting: vi.fn(() => Promise.resolve(undefined)),
+  getMcpAppsEnabled: vi.fn(() => Promise.resolve({ mcp_apps_enabled: true })),
+  setMcpAppsEnabled: vi.fn(() => Promise.resolve()),
 }));
 
 vi.mock('react-i18next', () => ({
@@ -91,6 +93,10 @@ vi.mock('@/renderer/services/clientBusinessSettings', () => ({
 
 vi.mock('@/common/adapter/ipcBridge', () => ({
   mcpService: {},
+  systemSettings: {
+    getMcpAppsEnabled: { invoke: hooks.getMcpAppsEnabled },
+    setMcpAppsEnabled: { invoke: hooks.setMcpAppsEnabled },
+  },
 }));
 
 import ToolsModalContent from '@/renderer/components/settings/SettingsModal/contents/ToolsModalContent';
@@ -100,6 +106,10 @@ describe('ToolsModalContent image model guide', () => {
     hooks.modelListWithImage = [];
     hooks.mcpServers = [];
     hooks.getClientBusinessSetting.mockClear();
+    hooks.getMcpAppsEnabled.mockClear();
+    hooks.getMcpAppsEnabled.mockResolvedValue({ mcp_apps_enabled: true });
+    hooks.setMcpAppsEnabled.mockClear();
+    hooks.setMcpAppsEnabled.mockResolvedValue(undefined);
     Object.defineProperty(window, 'matchMedia', {
       writable: true,
       value: vi.fn().mockImplementation((query: string) => ({
@@ -144,5 +154,58 @@ describe('ToolsModalContent image model guide', () => {
       (a) => a.textContent === 'settings.goToModelSettings'
     );
     expect(links).toHaveLength(0);
+  });
+});
+
+describe('ToolsModalContent MCP Apps master switch', () => {
+  beforeEach(() => {
+    hooks.modelListWithImage = [];
+    hooks.mcpServers = [];
+    hooks.getClientBusinessSetting.mockClear();
+    hooks.getMcpAppsEnabled.mockClear();
+    hooks.getMcpAppsEnabled.mockResolvedValue({ mcp_apps_enabled: true });
+    hooks.setMcpAppsEnabled.mockClear();
+    hooks.setMcpAppsEnabled.mockResolvedValue(undefined);
+  });
+
+  afterEach(() => {
+    cleanup();
+  });
+
+  /** The MCP Apps switch is the first switch in the content area. */
+  const findMcpAppsSwitch = async () => (await screen.findAllByRole('switch'))[0];
+
+  it('reflects the persisted setting on load', async () => {
+    hooks.getMcpAppsEnabled.mockResolvedValue({ mcp_apps_enabled: false });
+    render(<ToolsModalContent />);
+
+    await waitFor(async () => {
+      expect((await findMcpAppsSwitch()).getAttribute('aria-checked')).toBe('false');
+    });
+  });
+
+  it('persists a toggle through the settings API', async () => {
+    render(<ToolsModalContent />);
+    const switchEl = await findMcpAppsSwitch();
+    await waitFor(() => expect(switchEl.getAttribute('aria-checked')).toBe('true'));
+
+    fireEvent.click(switchEl);
+
+    await waitFor(() => expect(hooks.setMcpAppsEnabled).toHaveBeenCalledWith({ enabled: false }));
+    expect(switchEl.getAttribute('aria-checked')).toBe('false');
+  });
+
+  it('rolls the switch back when the update fails', async () => {
+    hooks.setMcpAppsEnabled.mockRejectedValue(new Error('backend down'));
+    render(<ToolsModalContent />);
+    const switchEl = await findMcpAppsSwitch();
+    await waitFor(() => expect(switchEl.getAttribute('aria-checked')).toBe('true'));
+
+    fireEvent.click(switchEl);
+
+    await waitFor(() => expect(hooks.setMcpAppsEnabled).toHaveBeenCalled());
+    // The optimistic update is reverted so the UI never claims a state the
+    // backend rejected.
+    await waitFor(() => expect(switchEl.getAttribute('aria-checked')).toBe('true'));
   });
 });

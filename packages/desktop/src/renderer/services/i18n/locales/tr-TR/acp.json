@@ -28,5 +28,19 @@
   "config": {
     "reasoning_effort": "Akıl Yürütme Çabası",
     "default": "Varsayılan"
+  },
+  "mcpApp": {
+    "open": "Uygulamayı aç",
+    "hide": "Uygulamayı gizle",
+    "close": "Uygulamayı kapat",
+    "loading": "Uygulama yükleniyor...",
+    "error": "Uygulama yüklenemedi: {{error}}",
+    "not_found": "Bu uygulama kullanılamıyor. MCP sunucusunun bağlı olduğunu kontrol edin.",
+    "retry": "Yeniden dene",
+    "confirmToolCall": "Araç çağrısına izin verilsin mi?",
+    "confirmToolCallDesc": "Uygulama verileri değiştirebilecek \"{{tool}}\" aracını çalıştırmak istiyor. İzin verilsin mi?",
+    "confirm": "İzin ver",
+    "deny": "Reddet",
+    "toolCallDenied": "Araç çağrısı kullanıcı tarafından reddedildi."
   }
 }

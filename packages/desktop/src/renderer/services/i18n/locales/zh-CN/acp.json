@@ -28,5 +28,19 @@
   "config": {
     "reasoning_effort": "推理深度",
     "default": "默认"
+  },
+  "mcpApp": {
+    "open": "打开应用",
+    "hide": "收起应用",
+    "close": "关闭应用",
+    "loading": "正在加载应用...",
+    "error": "加载应用失败：{{error}}",
+    "not_found": "该应用不可用，请检查其 MCP 服务器是否已连接。",
+    "retry": "重试",
+    "confirmToolCall": "允许调用工具？",
+    "confirmToolCallDesc": "该应用想要运行「{{tool}}」，此操作可能会修改数据。是否允许？",
+    "confirm": "允许",
+    "deny": "拒绝",
+    "toolCallDenied": "用户拒绝了工具调用。"
   }
 }

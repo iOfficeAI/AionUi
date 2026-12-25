@@ -28,5 +28,19 @@
   "config": {
     "reasoning_effort": "Denkaufwand",
     "default": "Standard"
+  },
+  "mcpApp": {
+    "open": "App öffnen",
+    "hide": "App ausblenden",
+    "close": "App schließen",
+    "loading": "App wird geladen...",
+    "error": "App konnte nicht geladen werden: {{error}}",
+    "not_found": "Diese App ist nicht verfügbar. Prüfen Sie, ob der MCP-Server verbunden ist.",
+    "retry": "Erneut versuchen",
+    "confirmToolCall": "Tool-Aufruf zulassen?",
+    "confirmToolCallDesc": "Die App möchte „{{tool}}“ ausführen, was Daten ändern kann. Zulassen?",
+    "confirm": "Zulassen",
+    "deny": "Ablehnen",
+    "toolCallDenied": "Der Tool-Aufruf wurde vom Benutzer abgelehnt."
   }
 }

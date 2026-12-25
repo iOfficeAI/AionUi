@@ -1414,5 +1414,8 @@
   "crossSessionMessageDesc": "به عامل‌ها اجازه می‌دهد به گفتگوهای دیگر شما پیام بفرستند. با خاموش کردن، منشن @@ در کادر ورودی نیز غیرفعال می‌شود.",
   "crossSessionMessageDisabledBanner": "پیام‌های بین گفتگوها خاموش است، منشن @@ در دسترس نیست.",
   "crossSessionMessageResume": "روشن کردن دوباره",
-  "crossSessionMessageUpdateFailed": "به‌روزرسانی تنظیم پیام‌های بین گفتگوها ناموفق بود"
+  "crossSessionMessageUpdateFailed": "به‌روزرسانی تنظیم پیام‌های بین گفتگوها ناموفق بود",
+  "mcpAppsEnabled": "برنامه‌های MCP",
+  "mcpAppsEnabledDesc": "نمایش نماهای تعاملی که سرورهای MCP برمی‌گردانند. با غیرفعال کردن، همه ورودی‌های برنامه پنهان می‌شوند؛ خود ابزارهای MCP در دسترس می‌مانند.",
+  "mcpAppsUpdateFailed": "به‌روزرسانی تنظیمات برنامه‌های MCP ناموفق بود"
 }
