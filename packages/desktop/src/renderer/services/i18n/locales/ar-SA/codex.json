@@ -66,8 +66,8 @@
     "suggestion_4": "امسح ذاكرة التخزين المؤقت والتخزين المحلي في المتصفح"
   },
   "performance": {
-    "virtualization_enabled": "تم تفعيل العرض الافتراضي للقوائم لتحسين الأداء",
-    "virtualization_disabled": "تم تعطيل العرض الافتراضي للقوائم، ويتم عرض جميع العناصر",
+    "virtualization_enabled": "تم تفعيل العرض الجزئي للقوائم (virtualization) لتحسين الأداء",
+    "virtualization_disabled": "تم تعطيل العرض الجزئي للقوائم (virtualization)، ويتم عرض جميع العناصر",
     "debounce_enabled": "تم تفعيل تأجيل الإدخال (تأخير {{delay}}ms)",
     "debounce_disabled": "تم تعطيل تأجيل الإدخال"
   },
