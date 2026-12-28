@@ -1,0 +1,17 @@
+{
+  "promptExamplesHint": "جرّب هذه التعليمات",
+  "defaultPrompts": {
+    "understand": "تعرّف على هذا المشروع واشرح بلغة بسيطة ما يفعله وأين تبدأ",
+    "cleanup": "ابحث عن الملفات المكررة وغير المفيدة في هذا المجلد واعرضها عليّ للتأكيد",
+    "create": "أنشئ لي صفحة رئيسية شخصية جميلة وافتحها لي عند الانتهاء"
+  },
+  "selectAssistantHint": "اختر مساعدًا لبدء مهمة",
+  "workspace": {
+    "workInProject": "العمل في مشروع",
+    "optional": "اختياري",
+    "clearWorkspace": "مسح",
+    "specifyWorkspace": "تحديد مجلد المشروع",
+    "searchPlaceholder": "بحث في المشاريع…",
+    "noProject": "لا يوجد مشروع"
+  }
+}

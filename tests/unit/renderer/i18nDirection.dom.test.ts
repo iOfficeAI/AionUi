@@ -14,9 +14,16 @@ describe('isRtlLanguage / directionForLanguage', () => {
     expect(directionForLanguage('fa-IR')).toBe('rtl');
   });
 
+  it('marks ar-SA as RTL', () => {
+    expect(isRtlLanguage('ar-SA')).toBe(true);
+    expect(directionForLanguage('ar-SA')).toBe('rtl');
+  });
+
   it('normalises regional and underscore variants before deciding', () => {
     expect(isRtlLanguage('fa')).toBe(true);
     expect(isRtlLanguage('fa_IR')).toBe(true);
+    expect(isRtlLanguage('ar')).toBe(true);
+    expect(isRtlLanguage('ar_SA')).toBe(true);
   });
 
   it('treats every other shipped language as LTR', () => {
@@ -38,6 +45,12 @@ describe('applyDocumentDirection', () => {
     applyDocumentDirection('fa-IR');
     expect(document.documentElement.dir).toBe('rtl');
     expect(document.documentElement.lang).toBe('fa-IR');
+  });
+
+  it('sets dir and lang on <html> for ar-SA', () => {
+    applyDocumentDirection('ar-SA');
+    expect(document.documentElement.dir).toBe('rtl');
+    expect(document.documentElement.lang).toBe('ar-SA');
   });
 
   it('switches back to LTR when the language changes away', () => {

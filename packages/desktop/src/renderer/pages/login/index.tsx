@@ -118,6 +118,7 @@ const LoginPage: React.FC = () => {
       { code: 'de-DE', label: 'Deutsch' },
       { code: 'es-ES', label: 'Español' },
       { code: 'fa-IR', label: 'فارسی' },
+      { code: 'ar-SA', label: 'العربية' },
       { code: 'en-US', label: 'English' },
     ],
     []

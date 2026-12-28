@@ -1,0 +1,184 @@
+{
+  "loading": "جارٍ التحميل...",
+  "downloadFile": "تنزيل الملف",
+  "closePreview": "إغلاق المعاينة",
+  "collapsePanel": "طي اللوحة",
+  "maximizePanel": "تكبير",
+  "restorePanel": "استعادة",
+  "source": "المصدر",
+  "code": "الكود",
+  "preview": "معاينة",
+  "editor": "المحرر",
+  "previewEffect": "معاينة",
+  "downloadMarkdown": "تنزيل ملف Markdown",
+  "downloadCode": "تنزيل ملف {{language}}",
+  "downloadDiff": "تنزيل ملف Diff",
+  "addToChat": "إضافة إلى المحادثة",
+  "openSplitScreen": "فتح الشاشة المقسّمة",
+  "closeSplitScreen": "إغلاق الشاشة المقسّمة",
+  "edit": "تعديل",
+  "exitEdit": "إنهاء التعديل",
+  "unsavedChangesTitle": "تغييرات غير محفوظة",
+  "unsavedChangesMessage": "لديك تغييرات غير محفوظة. هل تريد بالتأكيد إنهاء التعديل؟",
+  "confirmExit": "تأكيد الإنهاء",
+  "continueEdit": "متابعة التعديل",
+  "closeTabTitle": "إغلاق علامة التبويب",
+  "closeTabMessage": "لم يُحفظ المحتوى الحالي. هل تريد الحفظ قبل الإغلاق؟",
+  "closeTabsTitle": "إغلاق علامات التبويب",
+  "closeTabsMessage": "عدد علامات التبويب التي بها تغييرات غير محفوظة: {{count}}. هل تريد حفظها قبل الإغلاق؟",
+  "closeTabsMessage_zero": "لا توجد تغييرات غير محفوظة. هل تريد حفظها قبل الإغلاق؟",
+  "closeTabsMessage_one": "علامة تبويب واحدة بها تغييرات غير محفوظة. هل تريد حفظها قبل الإغلاق؟",
+  "closeTabsMessage_two": "علامتا تبويب بهما تغييرات غير محفوظة. هل تريد حفظهما قبل الإغلاق؟",
+  "closeTabsMessage_few": "{{count}} علامات تبويب بها تغييرات غير محفوظة. هل تريد حفظها قبل الإغلاق؟",
+  "closeTabsMessage_many": "عدد علامات التبويب التي بها تغييرات غير محفوظة: {{count}}. هل تريد حفظها قبل الإغلاق؟",
+  "closeTabsMessage_other": "{{count}} علامة تبويب بها تغييرات غير محفوظة. هل تريد حفظها قبل الإغلاق؟",
+  "saveAndClose": "حفظ وإغلاق",
+  "closeWithoutSave": "عدم الحفظ",
+  "pptTitle": "عرض PowerPoint التقديمي",
+  "pptOpenHint": "انقر الزر أدناه للفتح في تطبيق النظام لعرض المحتوى كاملًا",
+  "pptOpenFile": "فتح الملف",
+  "pptShowLocation": "إظهار الموقع",
+  "pptSystemAppHint": "سيُفتح بتطبيق النظام الافتراضي (PowerPoint أو Keynote أو WPS)",
+  "openWithApp": "فتح في {{app}}",
+  "openInSystemApp": "فتح في تطبيق النظام",
+  "openInSystemSuccess": "تم الفتح في تطبيق النظام الافتراضي",
+  "openInSystemFailed": "تعذّر الفتح في تطبيق النظام",
+  "close": "إغلاق",
+  "closeLeft": "إغلاق ما قبلها",
+  "closeRight": "إغلاق ما بعدها",
+  "closeOthers": "إغلاق البقية",
+  "closeAll": "إغلاق الكل",
+  "closeUnmodified": "إغلاق غير المعدّلة",
+  "copyPath": "نسخ المسار",
+  "copyRelativePath": "نسخ المسار النسبي",
+  "openLocation": "إظهار في المجلد",
+  "openLocationFailed": "تعذّر فتح المجلد الذي يحتوي الملف",
+  "readOnlyLabel": "معاينة للقراءة فقط",
+  "pathLabel": "المسار",
+  "missingFile": {
+    "title": "الملف غير موجود",
+    "openInNewTab": "حاول الفتح في علامة تبويب جديدة"
+  },
+  "noTabs": "لا توجد علامات تبويب مفتوحة",
+  "openInPanelTooltip": "عرض في لوحة المعاينة",
+  "mermaidTitle": "مخطط Mermaid",
+  "wavedromTitle": "مخطط WaveDrom",
+  "oversized": {
+    "title": "الملف كبير جدًا للمعاينة",
+    "detail": "حجم الملف {{size}} يتجاوز الحد {{threshold}}. يرجى فتحه في محرر النظام.",
+    "downloadUnavailable": "لا يمكن تنزيل هذا الملف هنا لأنه كبير جدًا. استخدم «فتح في تطبيق النظام» بدلًا من ذلك."
+  },
+  "unsupported": {
+    "title": "المعاينة غير مدعومة لهذا التنسيق",
+    "detail": "لا يمكن معاينة ملفات {{format}} هنا. افتحه في تطبيق النظام بدلًا من ذلك.",
+    "downloadUnavailable": "لا يمكن تنزيل هذا الملف هنا. استخدم «فتح في تطبيق النظام» بدلًا من ذلك."
+  },
+  "aiWriting": "الذكاء الاصطناعي يكتب…",
+  "errors": {
+    "missingFilePath": "مسار الملف مفقود",
+    "openWithoutPath": "تعذّر الفتح: لم يُحدَّد مسار الملف",
+    "conversionFailed": "تعذّر التحويل"
+  },
+  "office": {
+    "installLinkText": "فتح دليل تثبيت officecli",
+    "errors": {
+      "officecliNotFound": "officecli غير مثبّت.",
+      "installFailed": "تعذّر تثبيت officecli تلقائيًا. تحقق من سجلات الخلفية ثم أعد المحاولة.",
+      "portTimeout": "بدأت خدمة المعاينة لكنها لم تصبح جاهزة في الوقت المحدد. أعد المحاولة.",
+      "startFailed": "تعذّر تشغيل خدمة معاينة Office.",
+      "outsideSandbox": "هذا الملف خارج البيئة المعزولة للمشروع الحالي."
+    },
+    "serverInstall": {
+      "hint": "يعمل AionUi على خادم. ثبّت مكوّن المعاينة على هذا الخادم، ثم أعد المحاولة:",
+      "icuNote": "إذا استمر فشل التشغيل، فثبّت مكتبة ICU على الخادم (Debian/Ubuntu: apt-get install -y libicu-dev)."
+    }
+  },
+  "word": {
+    "title": "مستند Word",
+    "loading": "جارٍ تحميل مستند Word...",
+    "invalid": "يرجى التأكد من أن الملف مستند Word صالح",
+    "loadFailed": "تعذّر تحميل مستند Word",
+    "watch": {
+      "loading": "جارٍ تحميل مستند Word...",
+      "installing": "جارٍ تثبيت officecli...",
+      "startFailed": "تعذّر تشغيل معاينة Word",
+      "installHint": "يتطلب officecli، وسيتم تثبيته تلقائيًا."
+    }
+  },
+  "excel": {
+    "title": "جدول Excel",
+    "loading": "جارٍ تحميل مصنف Excel...",
+    "invalid": "يرجى التأكد من أن الملف مصنف Excel صالح",
+    "noSheets": "لا توجد أوراق عمل في ملف Excel هذا",
+    "sheetCount": "عدد أوراق العمل: {{count}}",
+    "convertFailed": "تعذّر تحويل ملف Excel",
+    "loadFailed": "تعذّر تحميل مصنف Excel",
+    "emptySheet": "لا توجد بيانات في ورقة العمل هذه",
+    "emptySheetHint": "تحقق مما إذا كانت ورقة العمل تحتوي على بيانات أو صور",
+    "watch": {
+      "loading": "جارٍ تحميل ملف Excel...",
+      "installing": "جارٍ تثبيت officecli...",
+      "startFailed": "تعذّر تشغيل معاينة Excel",
+      "installHint": "يتطلب officecli، وسيتم تثبيته تلقائيًا."
+    }
+  },
+  "pdf": {
+    "title": "مستند PDF",
+    "pathMissing": "مسار ملف PDF مفقود",
+    "loadFailed": "تعذّر تحميل مستند PDF",
+    "unableDisplay": "تعذّر عرض ملف PDF"
+  },
+  "html": {
+    "elementSelected": "العنصر المحدد: {{path}}",
+    "copySuccess": "تم نسخ مقتطف HTML",
+    "inspectorEnabled": "تم تفعيل أداة فحص العناصر. انقر العناصر في المعاينة لتمييزها.",
+    "inspectorButton": "أداة فحص العناصر",
+    "inspecting": "جارٍ الفحص...",
+    "selectedLabel": "المحدد:",
+    "inspectorTooltip": "انقر عناصر المعاينة لفحص HTML الخاص بها",
+    "downloadHtml": "تنزيل ملف HTML",
+    "copyElementHtml": "نسخ HTML للعنصر",
+    "viewElementInfo": "عرض معلومات العنصر",
+    "printedToConsole": "تم تسجيل معلومات العنصر في وحدة التحكم",
+    "inspectElement": "فحص العنصر",
+    "inspectElementEnable": "تفعيل أداة فحص العناصر",
+    "inspectElementDisable": "تعطيل أداة فحص العناصر"
+  },
+  "ppt": {
+    "loading": "جارٍ بدء معاينة PPT...",
+    "installing": "جارٍ تثبيت مكوّن المعاينة...",
+    "startFailed": "تعذّر بدء معاينة PPT",
+    "installHint": "ثبّت OfficeCLI من صفحة الإصدارات الرسمية في iOfficeAI/OfficeCLI"
+  },
+  "browser": {
+    "newTab": "علامة تبويب جديدة",
+    "addressPlaceholder": "أدخل رابطًا أو عبارة بحث",
+    "agentActiveTooltip": "يتحكم الوكيل في علامة التبويب هذه",
+    "tabLimitReached": "تم بلوغ الحد الأقصى لعلامات التبويب ({{count}})، لذلك أُعيد استخدام أقدم علامة تبويب.",
+    "agentFirstUseTitle": "يستخدم الوكيل المتصفح المدمج",
+    "agentFirstUseContent": "يمكنه فتح الصفحات والنقر على المحتوى وقراءته في هذه اللوحة. تبقى حالة تسجيل دخولك محفوظة بين الجلسات.",
+    "agentFirstUseAction": "فتح الإعدادات"
+  },
+  "saveConflict": "تعذّر الحفظ: تغيّر هذا الملف على القرص منذ فتحه. أعد التحميل لعرض التغييرات الأخرى، وتبقى تعديلاتك هنا غير محفوظة.",
+  "persistQuotaExceeded": "مساحة التخزين المحلي ممتلئة، لذلك لم يعد بالإمكان تذكّر علامات التبويب المفتوحة لهذا المشروع. أغلق بعض علامات التبويب أو امسح بيانات الموقع.",
+  "save": {
+    "tooltip": "حفظ التغييرات (Ctrl/Cmd+S)",
+    "clean": "لا توجد تغييرات غير محفوظة"
+  },
+  "refresh": {
+    "label": "تحديث",
+    "tooltip": "إعادة التحميل من القرص",
+    "hasUpdate": "تغيّر هذا الملف على القرص. أعد التحميل لعرض التغييرات.",
+    "noSignalSource": "هذا الملف ليس ضمن المشروع، لذلك لن تُرصد التغييرات.",
+    "unavailable": "تعذّر تحديد موقع هذا الملف",
+    "failed": "تعذّر إعادة تحميل هذا الملف",
+    "confirmTitle": "هل تريد إعادة التحميل وفقدان التغييرات غير المحفوظة؟",
+    "confirmMessage": "توجد تغييرات غير محفوظة في علامة التبويب هذه. ستستبدلها إعادة التحميل بما هو موجود على القرص.",
+    "discardAndRefresh": "تجاهل التغييرات وإعادة التحميل",
+    "officeNotWired": "تحديث مستندات Office غير متاح بعد. أغلق الملف وأعد فتحه لعرض التغييرات."
+  },
+  "zoomIn": "تكبير",
+  "zoomOut": "تصغير",
+  "zoomReset": "إعادة تعيين العرض",
+  "diagramZoomHint": "التمرير للتكبير • السحب للتحريك • ESC للإغلاق"
+}

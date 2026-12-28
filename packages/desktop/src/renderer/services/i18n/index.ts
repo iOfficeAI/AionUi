@@ -28,6 +28,7 @@ import deDE from './locales/de-DE/index';
 import esES from './locales/es-ES/index';
 import frFR from './locales/fr-FR/index';
 import faIR from './locales/fa-IR/index';
+import arSA from './locales/ar-SA/index';
 export type { I18nKey, I18nModule } from './i18n-keys';
 
 // Re-exports
@@ -50,6 +51,7 @@ const localeData: LocaleData = {
   'es-ES': esES,
   'fr-FR': frFR,
   'fa-IR': faIR,
+  'ar-SA': arSA,
 };
 
 const fallbackLocale = localeData[DEFAULT_LANGUAGE] ?? {};
@@ -169,7 +171,7 @@ i18n.on('languageChanged', async (lang: string) => {
   }
 });
 
-// Keep <html dir>/<html lang> in step with the app language (fa-IR is RTL).
+// Keep <html dir>/<html lang> in step with the app language (fa-IR and ar-SA are RTL).
 // Separate listener: the one above early-returns once the bundle is loaded.
 i18n.on('languageChanged', (lang: string) => {
   applyDocumentDirection(lang);

@@ -154,7 +154,7 @@ const completeArcoLocale = (locale: ArcoLocaleInput): typeof enUS => ({
 });
 
 // Every language AionUi ships that Arco publishes a locale for. Arco has no
-// uk-UA or fa-IR locale; those fall back to English component strings.
+// uk-UA, fa-IR or ar-SA locale; those fall back to English component strings.
 const arcoLocales: Record<string, typeof enUS> = {
   'zh-CN': zhCN,
   'zh-TW': zhTW,

@@ -1,0 +1,69 @@
+{
+  "unknownFile": "ملف غير معروف",
+  "newFile": "ملف جديد",
+  "deletedFile": "ملف محذوف",
+  "modified": "معدَّل",
+  "fileChanges": "تغييرات الملفات",
+  "shell": {
+    "displayName": "أمر الصدفة",
+    "description": "تنفيذ أوامر الصدفة"
+  },
+  "fileOps": {
+    "displayName": "عمليات الملفات",
+    "description": "قراءة الملفات وكتابتها وتعديلها"
+  },
+  "webSearch": {
+    "displayName": "البحث على الويب",
+    "description": "البحث في محتوى الويب"
+  },
+  "mcp": {
+    "generic": {
+      "displayName": "أداة MCP: {{toolName}}",
+      "description": "استدعاء أداة MCP: {{toolName}}"
+    }
+  },
+  "unknown": {
+    "displayName": "أداة غير معروفة",
+    "description": "نوع أداة غير معروف"
+  },
+  "status": {
+    "pending": "قيد الانتظار",
+    "executing": "قيد التنفيذ",
+    "success": "تم بنجاح",
+    "error": "خطأ",
+    "canceled": "ملغى"
+  },
+  "titles": {
+    "web_search_started": "بدء البحث على الويب",
+    "web_search_completed": "اكتمل البحث على الويب",
+    "web_search": "البحث على الويب",
+    "applying_patch": "جارٍ تطبيق التصحيح",
+    "patch_applied": "تم تطبيق التصحيح",
+    "file_patch": "تصحيح الملف",
+    "mcp_tool_starting": "أداة MCP: {{toolName}} (جارٍ البدء)",
+    "mcp_tool": "أداة MCP: {{toolName}}",
+    "execute_command": "تنفيذ: {{command}}",
+    "command_output": "مخرجات الأمر",
+    "command_completed": "اكتمل الأمر",
+    "shell_command": "أمر الصدفة"
+  },
+  "labels": {
+    "search_query": "استعلام البحث:",
+    "file_changes": "تغييرات الملفات:",
+    "tool_details": "تفاصيل الأداة:",
+    "tool": "الأداة",
+    "arguments": "المعاملات:",
+    "result": "النتيجة:",
+    "command": "الأمر:",
+    "working_directory": "مجلد العمل:",
+    "exit_code": "رمز الخروج: {{code}}",
+    "duration": "المدة (بالثواني): {{seconds}}",
+    "auto_approved": "تمت الموافقة تلقائيًا",
+    "manual_approval": "موافقة يدوية"
+  },
+  "actions": {
+    "create": "إنشاء",
+    "modify": "تعديل",
+    "delete": "حذف"
+  }
+}
