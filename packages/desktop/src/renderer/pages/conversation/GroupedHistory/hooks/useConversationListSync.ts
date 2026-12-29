@@ -249,9 +249,13 @@ const persistManualUnread = () => {
   }
 };
 
+const DEFAULT_CONVERSATION_SCOPE_KEY = '__default__';
+
 const listeners = new Set<() => void>();
 
-let isStoreInitialized = false;
+let areStoreListenersRegistered = false;
+let initializedScopeKey: string | null = null;
+let refreshRequestId = 0;
 let conversationsState: TChatConversation[] = [];
 let generatingConversationIdsState = new Set<string>();
 // Per-conversation set of pending confirmation ids (permission / acp_permission
@@ -333,9 +337,13 @@ export const getSnapshotConversationName = (conversation_id: string): string | u
 };
 
 const refreshConversations = () => {
+  const requestId = ++refreshRequestId;
   void ipcBridge.database.getUserConversations
     .invoke({ limit: 10000 })
     .then((result) => {
+      if (requestId !== refreshRequestId) {
+        return;
+      }
       const items = result?.items;
       if (items && Array.isArray(items)) {
         const filteredData = items.filter((conv) => {
@@ -362,6 +370,9 @@ const refreshConversations = () => {
       emitStoreChange();
     })
     .catch((error) => {
+      if (requestId !== refreshRequestId) {
+        return;
+      }
       console.error('[WorkspaceGroupedHistory] Failed to load conversations:', error);
       conversationsState = [];
       conversation_idsState = new Set();
@@ -580,13 +591,37 @@ const setActiveConversationState = (conversation_id: string | null) => {
   activeConversationIdState = conversation_id;
 };
 
-const initializeConversationListSyncStore = () => {
-  if (isStoreInitialized) {
+const clearConversationListSessionState = () => {
+  refreshRequestId += 1;
+  conversationsState = [];
+  generatingConversationIdsState = new Set();
+  waitingConfirmationIdsByConversationState = new Map();
+  waitingConfirmationConversationIdsState = new Set();
+  completionUnreadConversationIdsState = new Set();
+  manualUnreadConversationIdsState = readStoredManualUnread();
+  completedConversationIdsState = new Set();
+  completedTurnIdByConversation.clear();
+  conversation_idsState = new Set();
+  projectIdByIdState = new Map();
+  activeConversationIdState = null;
+};
+
+/**
+ * Reset all session-scoped conversation list state (e.g. on WebUI logout or
+ * account switch) while keeping the one-time IPC/event subscriptions intact.
+ */
+export const resetConversationListSyncStore = (): void => {
+  initializedScopeKey = null;
+  clearConversationListSessionState();
+  emitStoreChange();
+};
+
+const registerConversationListSyncListeners = () => {
+  if (areStoreListenersRegistered) {
     return;
   }
 
-  isStoreInitialized = true;
-  refreshConversations();
+  areStoreListenersRegistered = true;
 
   addEventListener('chat.history.refresh', refreshConversations);
   ipcBridge.conversation.listChanged.on((event) => {
@@ -663,10 +698,27 @@ const initializeConversationListSyncStore = () => {
   });
 };
 
-export const useConversationListSync = () => {
+const syncConversationListStoreForScope = (scopeKey: string) => {
+  registerConversationListSyncListeners();
+  if (initializedScopeKey === scopeKey) {
+    return;
+  }
+
+  if (initializedScopeKey !== null) {
+    clearConversationListSessionState();
+    emitStoreChange();
+  }
+
+  initializedScopeKey = scopeKey;
+  refreshConversations();
+};
+
+export const useConversationListSync = (scopeKey?: string | null) => {
+  const resolvedScopeKey = scopeKey ?? DEFAULT_CONVERSATION_SCOPE_KEY;
+
   useEffect(() => {
-    initializeConversationListSyncStore();
-  }, []);
+    syncConversationListStoreForScope(resolvedScopeKey);
+  }, [resolvedScopeKey]);
 
   const {
     conversations,

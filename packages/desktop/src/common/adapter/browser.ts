@@ -307,6 +307,13 @@ if (win.electronAPI) {
       window.clearTimeout(reconnectTimer);
       reconnectTimer = null;
     }
+    // Tear down any live socket from a previous authenticated session so the
+    // new dial carries the freshly issued session cookie.
+    if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) {
+      const previousSocket = socket;
+      socket = null;
+      previousSocket.close();
+    }
     connect();
   };
 }
