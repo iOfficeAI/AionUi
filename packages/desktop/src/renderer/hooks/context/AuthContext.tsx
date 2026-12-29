@@ -1,5 +1,8 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { PREVIEW_SCOPE_KEY_PREFIX } from '@/renderer/pages/conversation/Preview/context/previewScope';
+import {
+  resetConversationListSyncStore,
+} from '@/renderer/pages/conversation/GroupedHistory/hooks/useConversationListSync';
 import { refreshSession } from '@/common/adapter/sessionRefresh';
 // M6: CSRF removed with legacy webserver — stub functions for compatibility, re-implement in M7
 const withCsrfToken = <T extends Record<string, unknown>>(data: T): T => data;
@@ -291,8 +294,9 @@ export const AuthProvider: React.FC<React.PropsWithChildren> = ({ children }) =>
     } finally {
       setUser(null);
       setStatus('unauthenticated');
-      // Clear cache on logout for security
+      // Clear cache and in-memory session conversation state on logout for security
       clearAuthCache();
+      resetConversationListSyncStore();
     }
   }, []);
 
@@ -318,4 +322,12 @@ export function useAuth(): AuthContextValue {
     throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;
+}
+
+/**
+ * Read the current auth context when mounted inside `AuthProvider`, or
+ * `undefined` in standalone tests that render providers without auth wrapping.
+ */
+export function useOptionalAuth(): AuthContextValue | undefined {
+  return useContext(AuthContext);
 }

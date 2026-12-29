@@ -6,6 +6,7 @@
 
 import React, { createContext, useContext, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useOptionalAuth } from '@/renderer/hooks/context/AuthContext';
 import { useConversationListSync } from '@/renderer/pages/conversation/GroupedHistory/hooks/useConversationListSync';
 import type { GroupedHistoryResult } from '@/renderer/pages/conversation/GroupedHistory/types';
 import { buildGroupedHistory } from '@/renderer/pages/conversation/GroupedHistory/utils/groupingHelpers';
@@ -18,7 +19,8 @@ const ConversationHistoryContext = createContext<ConversationHistoryContextValue
 
 export const ConversationHistoryProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
   const { t } = useTranslation();
-  const conversationListSync = useConversationListSync();
+  const auth = useOptionalAuth();
+  const conversationListSync = useConversationListSync(auth?.user?.id);
 
   const groupedHistory = useMemo(() => {
     return buildGroupedHistory(conversationListSync.conversations, t);

@@ -244,4 +244,21 @@ describe('WebUI browser bridge socket', () => {
     await vi.advanceTimersByTimeAsync(8000);
     expect(FakeWebSocket.instances).toHaveLength(beforeLogin + 1);
   });
+
+  it('replaces an already-open socket when the login flow reconnects after an account switch', async () => {
+    await loadBrowserAdapter();
+
+    const firstAccountSocket = latestSocket();
+    firstAccountSocket.acceptUpgrade();
+    expect(firstAccountSocket.readyState).toBe(FakeWebSocket.OPEN);
+
+    // Switching accounts in the same tab calls __websocketReconnect() after POST /login
+    // while the previous account's socket is still OPEN. It must close the old socket
+    // and dial a fresh one carrying the new session cookie.
+    (window as unknown as { __websocketReconnect?: () => void }).__websocketReconnect?.();
+
+    expect(firstAccountSocket.readyState).toBe(CLOSED);
+    expect(FakeWebSocket.instances).toHaveLength(2);
+    expect(latestSocket()).not.toBe(firstAccountSocket);
+  });
 });
