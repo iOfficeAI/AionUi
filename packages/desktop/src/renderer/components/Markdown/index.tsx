@@ -27,6 +27,9 @@ import { DEFAULT_REHYPE_PLUGINS, MARKDOWN_REMARK_PLUGINS, MarkdownTable, Markdow
 import { resolveLocalFileLinkPath, resolveLocalFileLinkReference } from './markdownUtils';
 import type { LocalFileLinkReference } from './markdownUtils';
 
+// Images inside Markdown links must keep the enclosing link's action.
+const InsideLink = React.createContext(false);
+
 const isLocalFilePath = (src: string): boolean => {
   if (src.startsWith('http://') || src.startsWith('https://')) return false;
   if (src.startsWith('data:')) return false;
@@ -100,25 +103,41 @@ const MarkdownView: React.FC<MarkdownViewProps> = React.memo(
           const anchorProps = rest as React.AnchorHTMLAttributes<HTMLAnchorElement>;
           const rawHref = typeof anchorProps.href === 'string' ? anchorProps.href : '';
           const localFileReference = resolveLocalFileLinkReference(rawHref);
-          if (localFileReference) {
-            return (
-              <LocalFileLink reference={localFileReference} onOpen={onLocalFileLink}>
-                {anchorProps.children}
-              </LocalFileLink>
-            );
-          }
           return (
-            <a {...anchorProps} href={anchorProps.href} target='_blank' rel='noreferrer' onClick={handleLinkClick} />
+            <InsideLink.Provider value>
+              {localFileReference ? (
+                <LocalFileLink reference={localFileReference} onOpen={onLocalFileLink}>
+                  {anchorProps.children}
+                </LocalFileLink>
+              ) : (
+                <a
+                  {...anchorProps}
+                  href={anchorProps.href}
+                  target='_blank'
+                  rel='noreferrer'
+                  onClick={handleLinkClick}
+                />
+              )}
+            </InsideLink.Provider>
           );
         },
         table: MarkdownTable,
         td: MarkdownTd,
-        img: ({ node: _node, ...rest }: Record<string, unknown>) => {
+        img: function MarkdownImage({ node: _node, ...rest }: Record<string, unknown>) {
+          const insideLink = React.useContext(InsideLink);
           const imgProps = rest as React.ImgHTMLAttributes<HTMLImageElement>;
           if (!imgProps.src) return imgProps.alt || null;
           if (isLocalFilePath(imgProps.src)) {
             const src = resolveLocalFileLinkPath(imgProps.src) ?? decodeURIComponent(imgProps.src);
-            return <LocalImageView src={src} alt={imgProps.alt || ''} className={imgProps.className} />;
+            return (
+              <LocalImageView
+                key={src}
+                src={src}
+                alt={imgProps.alt || ''}
+                className={imgProps.className}
+                preview={!insideLink}
+              />
+            );
           }
           return <img {...imgProps} alt={imgProps.alt || ''} />;
         },
