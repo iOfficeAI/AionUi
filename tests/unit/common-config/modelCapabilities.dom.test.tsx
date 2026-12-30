@@ -566,6 +566,58 @@ describe('model capability selectors', () => {
       expect(mocks.onSubmit).toHaveBeenCalledWith(expect.objectContaining({ model_settings: {} }));
     });
   });
+
+  it('prefills Protoface and saves the selected model IDs through the compatible provider form', async () => {
+    const originalModels = [...mocks.availableModels];
+    const modelIds = [
+      'deepseek/deepseek-v4.1-flash-1214',
+      'moonshotai/kimi-k3.1-pro',
+      'z-ai/glm-5.3',
+      'z-ai/glm-5.3-flash',
+    ];
+    mocks.availableModels.splice(
+      0,
+      mocks.availableModels.length,
+      ...modelIds.map((value) => ({ label: value, value }))
+    );
+
+    try {
+      render(
+        <AddPlatformModal
+          deepLinkData={{ api_key: 'test-key', platform: 'custom' }}
+          modalProps={{ visible: true }}
+          modalCtrl={{ close: mocks.close }}
+          onSubmit={mocks.onSubmit}
+        />
+      );
+
+      const platformSelect = screen.getByRole('option', { name: 'Protoface' }).closest('select') as HTMLSelectElement;
+      await waitFor(() => expect(platformSelect).toHaveValue('custom'));
+      fireEvent.change(platformSelect, { target: { value: 'Protoface' } });
+      expect(screen.getByDisplayValue('https://llm.protoface.com/v1')).toBeInTheDocument();
+
+      const modelSelect = screen.getByTestId('model-select') as HTMLSelectElement;
+      Array.from(modelSelect.options).forEach((option) => {
+        option.selected = modelIds.includes(option.value);
+      });
+      fireEvent.change(modelSelect);
+      fireEvent.click(screen.getByRole('button', { name: 'common.confirm' }));
+
+      await waitFor(() => {
+        expect(mocks.onSubmit).toHaveBeenCalledWith(
+          expect.objectContaining({
+            name: 'Protoface',
+            platform: 'custom',
+            base_url: 'https://llm.protoface.com/v1',
+            api_key: 'test-key',
+            models: modelIds,
+          })
+        );
+      });
+    } finally {
+      mocks.availableModels.splice(0, mocks.availableModels.length, ...originalModels);
+    }
+  });
 });
 
 describe('configured model list', () => {
