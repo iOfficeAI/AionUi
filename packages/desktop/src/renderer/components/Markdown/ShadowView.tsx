@@ -247,6 +247,17 @@ export const createInitStyle = (
     max-width: 100%;
     height: auto;
   }
+  .markdown-image-preview {
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+    vertical-align: middle;
+  }
+  .markdown-image-preview img {
+    display: block;
+  }
    /* Table border styles */
   table {
     border-collapse: collapse;
