@@ -13,6 +13,7 @@
  */
 
 import { resolveBackendAssetUrl } from '@/renderer/utils/platform';
+import ProtofaceLogo from '@renderer/assets/logos/brand/protoface.svg';
 
 const buildLogoAssetUrl = (path: string): string => {
   return resolveBackendAssetUrl(`/api/assets/logos/${path}`) ?? `/api/assets/logos/${path}`;
@@ -232,6 +233,13 @@ export const MODEL_PLATFORMS: PlatformConfig[] = [
     logo: buildLogoAssetUrl('ai-cloud/ppio.svg'),
     platform: 'custom',
     base_url: 'https://api.ppinfra.com/v3/openai',
+  },
+  {
+    name: 'Protoface',
+    value: 'Protoface',
+    logo: ProtofaceLogo,
+    platform: 'custom',
+    base_url: 'https://llm.protoface.com/v1',
   },
   {
     name: 'ModelScope',

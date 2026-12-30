@@ -9,7 +9,15 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_PLATFORM_VALUE, MODEL_PLATFORMS } from '@renderer/utils/model/modelPlatforms';
+import {
+  DEFAULT_PLATFORM_VALUE,
+  getPlatformByValue,
+  getPresetProviders,
+  getProviderLogo,
+  isCustomOption,
+  MODEL_PLATFORMS,
+  searchPlatformsByName,
+} from '@renderer/utils/model/modelPlatforms';
 
 describe('MODEL_PLATFORMS ordering', () => {
   it('keeps Custom first and pins both Moonshot entries right after it', () => {
@@ -31,5 +39,29 @@ describe('MODEL_PLATFORMS ordering', () => {
       'https://api.moonshot.cn/v1',
       'https://api.moonshot.ai/v1',
     ]);
+  });
+});
+
+describe('Protoface preset discovery', () => {
+  it('finds the preset by name and uses the OpenAI-compatible platform', () => {
+    expect(searchPlatformsByName('pRoToFaCe')).toEqual([getPlatformByValue('Protoface')]);
+    expect(getPlatformByValue('Protoface')).toMatchObject({
+      name: 'Protoface',
+      platform: 'custom',
+      base_url: 'https://llm.protoface.com/v1',
+    });
+    expect(isCustomOption('Protoface')).toBe(false);
+  });
+
+  it('includes the preset in provider discovery with a bundled logo', () => {
+    const preset = getPlatformByValue('Protoface');
+    expect(getPresetProviders()).toContain(preset);
+    expect(preset?.logo).toBeTruthy();
+    expect(getProviderLogo({ base_url: 'https://llm.protoface.com/v1' })).toBe(preset?.logo);
+  });
+
+  it('does not match an unknown provider', () => {
+    expect(searchPlatformsByName('not-a-provider')).toEqual([]);
+    expect(getPlatformByValue('not-a-provider')).toBeUndefined();
   });
 });
