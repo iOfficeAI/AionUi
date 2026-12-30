@@ -115,8 +115,9 @@ const MarkdownView: React.FC<MarkdownViewProps> = React.memo(
         td: MarkdownTd,
         img: ({ node: _node, ...rest }: Record<string, unknown>) => {
           const imgProps = rest as React.ImgHTMLAttributes<HTMLImageElement>;
-          if (isLocalFilePath(imgProps.src || '')) {
-            const src = decodeURIComponent(imgProps.src || '');
+          if (!imgProps.src) return imgProps.alt || null;
+          if (isLocalFilePath(imgProps.src)) {
+            const src = resolveLocalFileLinkPath(imgProps.src) ?? decodeURIComponent(imgProps.src);
             return <LocalImageView src={src} alt={imgProps.alt || ''} className={imgProps.className} />;
           }
           return <img {...imgProps} alt={imgProps.alt || ''} />;

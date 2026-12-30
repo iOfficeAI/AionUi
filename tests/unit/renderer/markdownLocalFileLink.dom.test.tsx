@@ -70,6 +70,25 @@ describe('MarkdownView local file links', () => {
     copyTextMock.mockClear();
   });
 
+  it.each([
+    [
+      String.raw`C:\Users\tester\AionUi-Dev\aionui\media-chick.png`,
+      String.raw`C:\Users\tester\AionUi-Dev\aionui\media-chick.png`,
+    ],
+    ['C:/art%20work/media-chick.png', 'C:/art work/media-chick.png'],
+    ['file:///D:/art/media-chick.png', 'D:/art/media-chick.png'],
+    ['./media-chick.png', './media-chick.png'],
+  ])('passes the local chat image path %s to the workspace reader', (path, expected) => {
+    render(<MarkdownView>{`![chick](${path})`}</MarkdownView>);
+    expect(screen.getByRole('img', { name: 'chick' })).toHaveAttribute('src', expected);
+  });
+
+  it.each(['javascript:alert%281%29', 'x:unsafe', 'c:relative.png'])('rejects non-file image schemes (%s)', (url) => {
+    render(<MarkdownView>{`![blocked](${url})`}</MarkdownView>);
+    expect(screen.queryByRole('img')).toBeNull();
+    expect(screen.getByText('blocked')).toBeVisible();
+  });
+
   it('renders local file links as app controls instead of browser anchors', () => {
     const onLocalFileLink = vi.fn();
 

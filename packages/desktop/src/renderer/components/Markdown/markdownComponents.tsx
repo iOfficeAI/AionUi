@@ -20,6 +20,10 @@ import remarkMath from 'remark-math';
  */
 export const MARKDOWN_REMARK_PLUGINS = [remarkGfm, remarkMath, remarkBreaks];
 
+// Windows drive letters look like URL schemes to rehype. ReactMarkdown still
+// checks the actual path or protocol in its URL transform after sanitization.
+const driveLetters = [...'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+
 /**
  * Rehype pipeline for surfaces that render raw HTML embedded in semi-trusted
  * document content (the file preview panel reads arbitrary local/agent-authored
@@ -43,13 +47,8 @@ export const SANITIZED_HTML_REHYPE_PLUGINS: ReactMarkdownOptions['rehypePlugins'
       ...defaultSchema,
       protocols: {
         ...defaultSchema.protocols,
-        src: [...(defaultSchema.protocols?.src || []), 'data', 'file'],
-        href: [
-          ...(defaultSchema.protocols?.href || []),
-          'file',
-          // Allow Windows drive letter paths (e.g. C:/path) parsed as protocols
-          ...'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),
-        ],
+        src: [...(defaultSchema.protocols?.src || []), 'data', 'file', ...driveLetters],
+        href: [...(defaultSchema.protocols?.href || []), 'file', ...driveLetters],
       },
     },
   ],
