@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Left, Right, Refresh, Loading } from '@icon-park/react';
 import { ipcBridge } from '@/common';
 import { InternalNavTracker, shouldResetHistoryForUrlProp } from './webviewHistory';
+import { WEBVIEW_CLICK_INTERCEPTOR_SCRIPT } from './webviewInterceptor';
 
 export interface WebviewHostProps {
   /** URL to display */
@@ -210,49 +211,7 @@ const WebviewHost: React.FC<WebviewHostProps> = ({
 
     // Inject script to intercept links / window.open / form submissions
     const injectClickInterceptor = () => {
-      webviewEl
-        .executeJavaScript(
-          `
-        (function() {
-          if (window.__webviewHostInjected) return;
-          window.__webviewHostInjected = true;
-
-          document.addEventListener('click', function(e) {
-            let target = e.target;
-            while (target && target.tagName !== 'A') {
-              target = target.parentElement;
-            }
-            if (target && target.tagName === 'A') {
-              const href = target.href;
-              if (href && /^https?:/i.test(href)) {
-                e.preventDefault();
-                e.stopPropagation();
-                window.postMessage({ type: '__WEBVIEW_HOST_NAVIGATE__', url: href }, '*');
-              }
-            }
-          }, true);
-
-          const originalOpen = window.open;
-          window.open = function(url) {
-            if (url && /^https?:/i.test(url)) {
-              window.postMessage({ type: '__WEBVIEW_HOST_NAVIGATE__', url: url }, '*');
-              return null;
-            }
-            return originalOpen.apply(this, arguments);
-          };
-
-          document.addEventListener('submit', function(e) {
-            const form = e.target;
-            if (form && form.action && /^https?:/i.test(form.action)) {
-              e.preventDefault();
-              window.postMessage({ type: '__WEBVIEW_HOST_NAVIGATE__', url: form.action }, '*');
-            }
-          }, true);
-        })();
-        true;
-      `
-        )
-        .catch(() => {});
+      webviewEl.executeJavaScript(WEBVIEW_CLICK_INTERCEPTOR_SCRIPT).catch(() => {});
     };
 
     const handleConsoleMessage = (event: Electron.ConsoleMessageEvent) => {
